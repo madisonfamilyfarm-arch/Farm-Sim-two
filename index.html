@@ -84,7 +84,7 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 <div id="pauseov" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.72);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:system-ui"><div style="font-size:30px;font-weight:700">Paused</div><div class="btn act" id="pauseGo" style="min-width:140px;font-size:18px">Resume</div><div style="font-size:13px;opacity:.7">Esc or P also resumes</div></div>
 <div id="hhmenu" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:rgba(14,24,18,.92);color:#fff;padding:16px 18px;border-radius:14px;min-width:240px;max-height:80vh;overflow:auto;font-family:system-ui"></div>
 <div id="load"><h1>Real Farm Sim</h1>
- <p>Real Farm Sim v60 - Rome, Indiana</p>
+ <p>Real Farm Sim v61 - Rome, Indiana</p>
  <p id="loadmsg">Loading satellite imagery...</p>
  <p style="font-size:12px;opacity:.75">Walk: WASD / left thumb. Look: mouse / right thumb. Shift: run. E or Action: do things. Arrow keys: left and right turn the view, up and down look up and down (in vehicles and aircraft, up and down are throttle or climb). Computer keys: Z sprint toggle, 4 four-wheel drive, H headlights, B beam, X time, N sound, C and O fishing monitor, V camera. M or Build: move, resize, recolor and add buildings. Walk into the house, barn, hangar and shed. T: season. Space: brake.</p>
  <button id="go" class="hide">Start</button></div>
@@ -1264,7 +1264,7 @@ function jailBuild(){const r=newRoot('jail'),cols=[],wl=M('#9a9a96'),inn=M('#b9b
   box(r,2,.1,.9,36,.8,-4,wood);box(r,.15,.8,.15,35.2,.4,-4.3,post);box(r,.15,.8,.15,36.8,.4,-3.7,post);
   box(r,2.4,6,2.4,60,3,20,M('#6a6e73'));box(r,3.6,.3,3.6,60,6.1,20,M('#2b2f33'));[[-1.6,-1.6],[1.6,-1.6],[-1.6,1.6],[1.6,1.6]].forEach(q=>box(r,.1,1.1,.1,60+q[0],6.7,20+q[1],post));box(r,3.8,.2,3.8,60,8,20,M('#2b2f33'));}
  jail.yd=[18,.5,.3,1.2];cols.push(jail.yd);jail.ydG=dynNode(r,18,0,.5);put(BABYLON.MeshBuilder.CreateBox('dynYD',{width:.2,height:2.5,depth:2.4},scene),jail.ydG,0,1.25,0,M('#8a2a2a'));jail.yo=0;
- finish(r);const o=reg('jail','Perry County Correctional',r,cols,[JAILX,JAILZ(),0],{noTree:40});jail.o=o;
+ finish(r);const o=reg('jail','Perry County Correctional',r,cols,[JAILX,JAILZ(),0],{noTree:40});jail.o=o;{const fx=c=>o.cols.find(q=>q[0]===c[0]&&q[1]===c[1]&&q[2]===c[2]&&q[3]===c[3])||c;jail.gates.forEach(g=>{g.col=fx(g.col);});jail.lobby=fx(jail.lobby);jail.yd=fx(jail.yd);}
  // people
  const guard=jailMan(wp(o,-12,-8.8)[0],wp(o,-12,-8.8)[1],0,'#1f4fb8',1);jail.guard=guard;
  const inm=[[-9,9,3.14,'Ray',['Keep your head down and the days go by.','They let us out for rec in the morning, afternoon and evening. Lockdown at night.','The guard sleeps like a rock around midnight. Not that I said anything.']],[3,9,3.14,'Big Dee',['Speeding? Everybody in here says it was just speeding.','Try the common room table. Folks leave things behind.']],[15,9,3.14,'Tommy',['I rolled a hay bale into a cruiser. Long story.','Nobody has dug out of here in years. Years.']],[-15,9,3.14,'Old Pete',['Hard to get out unless you wait. Real hard.','The wall behind my bunk is cold and thick.']],[-1,-8,1.5,'Marcus',['Cards? Nah. They took the deck.','Rec time ends at ten, then it is lights out.']],[1,-9.5,-1.5,'Walt',['I keep the TV on the farm channel.','You get used to the clanging.']],[12,-9,0,'Gus',['Nine hundred pushups today. Ask me tomorrow.','The bar is bolted in. Believe me, I checked.']]];
@@ -1610,7 +1610,7 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyQ'||/INPUT|TEX
 var flMode=0;function flCycle(){flMode=(flMode+1)%3;const b=$('bFlash');if(b)b.textContent='Flashlight: '+['auto','on','off'][flMode];toast('Flashlight: '+['auto (on at night)','on','off'][flMode],1500);}
 document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyF'||mode!=='walk'||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;flCycle();});
 /* ---------- update check ---------- */
-const VER=60;
+const VER=61;
 (function(){const chk=()=>{try{if(location.protocol==='file:')return;fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/Real Farm Sim v(\d+) - Rome/.exec(t);if(m&&+m[1]>VER&&!document.getElementById('updbar')){const d=document.createElement('div');d.id='updbar';d.textContent='New version v'+m[1]+' is ready. Tap here to reload.';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#e8a21c;color:#222;padding:10px 16px;border-radius:10px;font:600 15px sans-serif;cursor:pointer';d.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());};document.body.appendChild(d);}}).catch(()=>{});}catch(e){}};setTimeout(chk,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});})();
 /* ---------- bubbler ---------- */
 function bubUpdate(dt){const o=objs.pond;if(!o||!o.bub||o.dead||o.hidden)return;const B=o.bub,up=B.on&&o.lvl>.5;
