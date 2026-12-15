@@ -77,14 +77,14 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 </div>
 <div id="btns">
  <div class="row hide" id="rcrow"><div class="btn" id="bThrU">Thr +</div><div class="btn" id="bThrD">Thr -</div><div class="btn" id="bInv">Invert</div><div class="btn" id="bView">View</div><div class="btn" id="bJump">Jump</div></div>
- <div class="row"><div class="btn" id="bSeason">Season</div><div class="btn" id="bSec">Cameras</div><div class="btn" id="bFlash">Flashlight: auto</div><div class="btn" id="bFork" style="display:none">Forks up/down</div><div class="btn" id="bEng" style="display:none">Engine: on</div><div class="btn" id="bPunch" style="display:none">Punch</div><div class="btn" id="bSecN" style="display:none">Next camera</div><div class="btn" id="bTime">Time x1</div><div class="btn act" id="bGetOff" style="display:none">Get off</div><div class="btn" id="bGrab">Move</div><div class="btn" id="bPause">Pause</div><div class="btn" id="bLook">Arrows up/down: inverted</div><div class="btn" id="b4wd" style="display:none">4WD: off</div><div class="btn" id="bLights" style="display:none">Lights: auto</div><div class="btn" id="bBeam" style="display:none">Beam: 3/5</div><div class="btn" id="bMonV" style="display:none">Monitor: Sonar</div><div class="btn" id="bMonS" style="display:none">Monitor: large</div><div class="btn" id="bVR">VR mode</div><div class="btn" id="bSprint">Sprint: off</div><div class="btn" id="bSound">Sound: on</div><div class="btn" id="bMap">Build</div></div>
+ <div class="row"><div class="btn" id="bSeason">Season</div><div class="btn" id="bSec">Cameras</div><div class="btn" id="bFlash">Flashlight: auto</div><div class="btn" id="bFork" style="display:none">Forks up/down</div><div class="btn" id="bEng" style="display:none">Engine: on</div><div class="btn" id="bPunch" style="display:none">Punch</div><div class="btn" id="bMP">Multiplayer</div><div class="btn" id="bMPs" style="display:none">Lights: off</div><div class="btn" id="bSecN" style="display:none">Next camera</div><div class="btn" id="bTime">Time x1</div><div class="btn act" id="bGetOff" style="display:none">Get off</div><div class="btn" id="bGrab">Move</div><div class="btn" id="bPause">Pause</div><div class="btn" id="bLook">Arrows up/down: inverted</div><div class="btn" id="b4wd" style="display:none">4WD: off</div><div class="btn" id="bLights" style="display:none">Lights: auto</div><div class="btn" id="bBeam" style="display:none">Beam: 3/5</div><div class="btn" id="bMonV" style="display:none">Monitor: Sonar</div><div class="btn" id="bMonS" style="display:none">Monitor: large</div><div class="btn" id="bVR">VR mode</div><div class="btn" id="bSprint">Sprint: off</div><div class="btn" id="bSound">Sound: on</div><div class="btn" id="bMap">Build</div></div>
  <div class="btn act" id="bAct">Action</div>
  <div id="gpad" style="display:none;position:fixed;left:10px;bottom:70px;z-index:30;gap:8px;align-items:center"><div class="btn" id="gL">Left</div><div style="display:flex;flex-direction:column;gap:8px"><div class="btn" id="gU">Up</div><div class="btn" id="gD">Down</div></div><div class="btn" id="gR">Right</div><div class="btn" id="gX">Quit</div></div>
 </div>
 <div id="pauseov" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.72);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:system-ui"><div style="font-size:30px;font-weight:700">Paused</div><div class="btn act" id="pauseGo" style="min-width:140px;font-size:18px">Resume</div><div style="font-size:13px;opacity:.7">Esc or P also resumes</div></div>
 <div id="hhmenu" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:rgba(14,24,18,.92);color:#fff;padding:16px 18px;border-radius:14px;min-width:240px;max-height:80vh;overflow:auto;font-family:system-ui"></div>
 <div id="load"><h1>Real Farm Sim</h1>
- <p>Real Farm Sim v63 - Rome, Indiana</p>
+ <p>Real Farm Sim v64 - Rome, Indiana</p>
  <p id="loadmsg">Loading satellite imagery...</p>
  <p style="font-size:12px;opacity:.75">Walk: WASD / left thumb. Look: mouse / right thumb. Shift: run. E or Action: do things. Arrow keys: left and right turn the view, up and down look up and down (in vehicles and aircraft, up and down are throttle or climb). Computer keys: Z sprint toggle, 4 four-wheel drive, H headlights, B beam, X time, N sound, C and O fishing monitor, V camera. M or Build: move, resize, recolor and add buildings. Walk into the house, barn, hangar and shed. T: season. Space: brake.</p>
  <button id="go" class="hide">Start</button></div>
@@ -1206,7 +1206,7 @@ function depBuild(){const n=new BABYLON.TransformNode('dynDep',scene),bx=(w,h,d,
  bx(1.9,.75,4.8,0,.65,0,'#1f4fb8');bx(1.7,.6,2.4,0,1.25,-.2,'#1f4fb8');bx(1.72,.45,2.2,0,1.28,-.2,'#2a3a4a');bx(1.92,.5,1.3,0,.7,1.7,'#1c1c1c');bx(1.92,.5,1.2,0,.7,-1.8,'#1c1c1c');bx(1.95,.2,.3,0,.9,.4,'#f2f2f2');bx(1.3,.08,.45,0,1.58,-.2,'#111');
  for(const x of[-.95,.95])for(const z of[-1.5,1.5])bx(.25,.6,.6,x,.3,z,'#111');
  n.bar1=bx(.62,.2,.38,-.34,1.7,-.2,'#e22','#ff2020');n.bar2=bx(.62,.2,.38,.34,1.7,-.2,'#22e','#2040ff');n.setEnabled(false);return n;}
-function depStart(v,why){if(dep.on)return;dep.reason=why||'speeding';dep.grace=2;if(!dep.n)dep.n=depBuild();const fx=Math.sin(v.rot),fz=Math.cos(v.rot);dep.x=v.x-fx*75;dep.z=v.z-fz*75;dep.h=v.rot;dep.sp=Math.max(30,Math.abs(v.sp)+8);dep.on=1;dep.st=0;dep.t=0;dep.stop=0;dep.gone=0;dep.veh=v;dep.n.setEnabled(true);if(onHwy(v.x,v.z))depAmbush(v);else toast('Sirens! A Perry County deputy is chasing you. Pull over and stop! You have two seconds.',5000);}
+function depStart(v,why){if(dep.on)return;if(MP.on&&(MP.role==='deputy'||(MP.rs&&MP.rs.r==='deputy')))return;dep.reason=why||'speeding';dep.grace=2;if(!dep.n)dep.n=depBuild();const fx=Math.sin(v.rot),fz=Math.cos(v.rot);dep.x=v.x-fx*75;dep.z=v.z-fz*75;dep.h=v.rot;dep.sp=Math.max(30,Math.abs(v.sp)+8);dep.on=1;dep.st=0;dep.t=0;dep.stop=0;dep.gone=0;dep.veh=v;dep.n.setEnabled(true);if(onHwy(v.x,v.z))depAmbush(v);else toast('Sirens! A Perry County deputy is chasing you. Pull over and stop! You have two seconds.',5000);}
 function depAmbush(v){const dir=Math.sin(v.rot)>=0?1:-1,x=v.x+dir*190,side=dir>0?1:-1;dep.amb=1;dep.dir=dir;dep.x=x;dep.z=hwyZ(x)+side*17;dep.h=side>0?Math.PI:0;dep.sp=0;dep.amT=0;dep.n.position.set(dep.x,0,dep.z);dep.n.rotation.y=dep.h;dep.n.bar1.setEnabled(false);dep.n.bar2.setEnabled(false);}
 function depAmb(dt){const v=cur;dep.amT+=dt;if(mode!=='drive'||!v||dep.amT>90||Math.abs(v.x-dep.x)>700){depEnd();return;}const ahead=(v.x-dep.x)*dep.dir;if(ahead>20){dep.amb=0;dep.grace=2;dep.st=0;dep.t=0;dep.stop=0;dep.h=dep.dir>0?Math.PI/2:-Math.PI/2;dep.sp=6;toast('A deputy pulls out of a hidden spot on the roadside, sirens blaring! You have two seconds to stop.',5500);try{AU.horn(.5,true);}catch(e){}}}
 function depEnd(msg){dep.on=0;if(dep.n)dep.n.setEnabled(false);if(msg)toast(msg,5000);}
@@ -1275,22 +1275,25 @@ function jailBuild(){const r=newRoot('jail'),cols=[],wl=M('#9a9a96'),inn=M('#b9b
   const ex={Ray:['Yard time is the only time the sun hits my face.'],'Big Dee':['Shoot some hoops with us, farm kid.','I have not missed a free throw since Tuesday.'],Tommy:['I walk laps. Forty a day. The fence is farther than it looks.'],'Old Pete':['Watch the tower guard. He never blinks in daylight.'],Marcus:['Bench press. Two plates. Do not bump the bar.'],Walt:['Laps the other way. Keeps the legs honest.'],Gus:['Pushups. You in?']};
   jail.npcs.forEach((q,i)=>{const v=inm[i],a=acts[i];q.home=[v[0],v[1]];q.l=[v[0],v[1]];q.out=rt(q.home);q.act=a[0];q.spot=a[0]==='walk'?(i===2?LA[0].slice():LA[2].slice()):[a[1],a[2]];q.loop=i===2?LA:LA.slice().reverse();q.pts=[];q.w=false;q.lines=q.lines.concat(ex[q.name]||[]);});
   const mkg=(lx,lz,loop)=>{const w=wp(o,lx,lz),n=jailMan(w[0],w[1],0,'#1f4fb8',1);return{n,l:[lx,lz],pts:[],loop,i:0};};
-  jail.pg=[mkg(30,-8,[[30,-8],[56,-8],[56,6],[30,6]]),mkg(-14,.5,[[-16,.5],[16,.5]])];
+  jail.gobj={n:jail.guard,g:1,l:null};jail.pg=[mkg(30,-8,[[30,-8],[56,-8],[56,6],[30,6]]),mkg(-14,.5,[[-16,.5],[16,.5]])];
   {const w=wp(o,60,20),n=jailMan(w[0],w[1],0,'#1f4fb8',1);n.position.y=6;jail.tg=n;}}
  // actions
  const nearL=(lx,lz,r)=>()=>{if(!jail.on)return 1e9;const w=wp(o,lx,lz),d=Math.hypot(P.x-w[0],P.z-w[1]);return d<r?d:1e9;};
  const hrsLeft=()=>Math.max(0,Math.ceil(jail.end-tAbs));
  A(()=>{if(!jail.on)return 1e9;let b=1e9;jail.npcs.concat([{n:jail.guard,g:1}]).forEach(q=>{const d=Math.hypot(P.x-q.n.position.x,P.z-q.n.position.z);if(d<b)b=d;});return b<2.6?b:1e9;},()=>{const q=jailNear();return q?(q.g?'Talk to the guard (P: punch)':'Talk to '+q.name+' (P: punch)'):'';},()=>{const q=jailNear();if(!q)return;
-  if(q.g){const night=hour>=23||hour<5;if(!night&&!jail.released)jailSay({n:jail.guard,g:1},'Rec is eight to ten, two to four, and six to eight. Behave.');toast(night?'The guard is slumped over the desk, snoring.':jail.released?'The guard: "You are free to go."':'The guard: "'+hrsLeft()+' hours left. Rec is 8 to 10, 2 to 4 and 6 to 8. Behave."',3500);}
+  if(q.g){const night=hour>=23||hour<5;if(!night&&!jail.released)jailSay({n:jail.guard,g:1},'Rec starts at eight, two and six, and lasts about five minutes. Behave.');toast(night?'The guard is slumped over the desk, snoring.':jail.released?'The guard: "You are free to go."':'The guard: "'+hrsLeft()+' hours left. Rec starts at 8, 2 and 6 and lasts about five minutes. Behave."',3500);}
   else{const ln=q.lines[q.k%q.lines.length];toast(q.name+': "'+ln+'"',4200);jailSay(q,ln);q.k++;}});
- A(nearL(-3-1.6,10.7,2.6),()=>jail.end>tAbs?'Sleep on the bunk (skip ahead until morning)':'',()=>{if(tAbs>=jail.end)return;let d=(7-hour+24)%24;if(d<1)d+=24;d=Math.min(d,jail.end-tAbs);hour=(hour+d)%24;tAbs+=d;toast('You sleep. Hours pass.',2500);});
+ A(nearL(-3-1.6,10.7,2.6),()=>jail.end>tAbs?'Sleep on the bunk (skip ahead until morning)':'',()=>{if(tAbs>=jail.end)return;let d=(7-hour+24)%24;if(d<1)d+=24;d=Math.min(d,jail.end-tAbs);hour=(hour+d)%24;tAbs+=d;jail.alarm=0;toast('You pull the blanket up and play dead. The guards check the cells and move on. Hours pass.',3500);});
  A(nearL(-3,4.6,2.8),()=>{const g=jail.gates[2];return g&&g.col&&jail.o.cols.indexOf(g.col)>=0?'Rattle the cell door':'';},()=>{jail.rattle++;try{AU.thud();}catch(e){}if(jail.rattle>=8&&!(jail.hT>0)&&!jail.helpOpen){jail.hT=22;toast('The noise carries. Somewhere in the building, someone starts working their way toward your cell...',6000);return;}toast(jail.rattle<4?'Locked tight.':jail.rattle<7?'The guard yells: "Knock it off!"':'No way out that way. Wait for rec time or find another route.',2500);});
- A(nearL(0,-8.2,2.8),()=>!jail.spoon?'Search the common room table':'Watch the TV',()=>{if(!jail.spoon){jail.spoon=1;toast('Under the table: a bent metal spoon. You pocket it.',4000);}else toast(['The TV shows the weather in Perry County.','A game show. Nobody is watching it.','The farm report. Eggs are up.'][Math.floor(Math.random()*3)],3000);});
+ A(nearL(0,-8.2,2.8),()=>!jail.spoon?'Search the common room table':'Watch the TV',()=>{if(!jail.spoon){jail.spoon=1;toast('Under the table: a bent metal spoon. You pocket it.',4000);}else if(((jail.tv=(jail.tv||0)+1))>=4&&!jail.tvp){jail.tvp=1;toast('You notice the TV stand is not bolted down. Behind it, a panel in the wall is loose.',5000);}else toast(['The TV shows the weather in Perry County.','A game show. Nobody is watching it.','The farm report. Eggs are up.'][Math.floor(Math.random()*3)],3000);});
  A(()=>{if(!jail.on||jail.released||jail.cgt||!jail.o)return 1e9;const d=jailFenceD(jailLoc());return d<2.4?d:1e9;},()=>jailWatch()?'Climb the fence (a guard is watching!)':'Climb the fence',()=>{const o=jail.o,l=jailLoc();
   if(jailWatch()){jailCaught('A guard spots you on the fence and fires a stun round. You drop. You wake up locked in your cell. Six more hours, and the doors stay shut for two hours.');return;}
   const x=l[0],z=l[1],dd=[62-x,22-z,z+14,(z>12||z<-12)?x-18:1e9],m=Math.min(...dd),k=dd.indexOf(m),out=k===0?[67,z]:k===1?[x,27]:k===2?[x,-19]:[13,z];
   jail.on=0;jail.end=0;inv.fugit=1;huntStart();jailFade();setTimeout(()=>{const w=wp(o,out[0],out[1]);P.x=w[0];P.z=w[1];P.y=0;toast('You drop over the fence and run. You escaped, but now you are wanted. Get far away. If they catch you again it is 24 extra hours.',7000);},700);});
- A(nearL(14,-8,3),()=>'Work out in the gym',()=>{hour=(hour+.5)%24;tAbs+=.5;toast('You do pull-ups and pushups. Half an hour passes.',2500);});
+ A(()=>{if(!jail.on||jail.keys||!jail.pg)return 1e9;let b=1e9;jail.pg.concat([jail.gobj]).forEach(g=>{if(g.ko>0||(g.g&&jail.gko>0)){const d=Math.hypot(P.x-g.n.position.x,P.z-g.n.position.z);if(d<b)b=d;}});return b<2.4?b-1:1e9;},()=>"Take the knocked out guard's keys",()=>{jail.keys=1;const k=jail.o.cols.indexOf(jail.lobby);if(k>=0)jail.o.cols.splice(k,1);toast('You take the keys. The front door and the yard door are unlocked. Run, before he wakes up!',6000);});
+ A(nearL(-2,-11,1.8),()=>jail.tvp?'Squeeze through the loose panel behind the TV stand':'',()=>{if(jailWatch())return jailCaught('A guard catches you crawling behind the TV. You wake up locked in your cell. Six more hours, and the doors stay shut for two hours.');jailEscape([-2,-17],'You wriggle through the panel, drop into a drainage ditch and run. You escaped, but now you are wanted.');});
+ A(nearL(16,-11,1.8),()=>jail.vent?(jail.spoon?'Pry the loose vent cover with the spoon':'A loose vent cover. You need something to pry it'):'',()=>{if(!jail.spoon)return toast('You need something to pry it. The common room table might have something.',3000);if(jailWatch())return jailCaught('A guard hears the vent clang and stuns you. You wake up locked in your cell. Six more hours, and the doors stay shut for two hours.');jailEscape([16,-17],'You crawl through the vent to the roof, climb down a drainpipe and run. You escaped, but now you are wanted.');});
+ A(nearL(14,-8,3),()=>'Work out in the gym',()=>{hour=(hour+.5)%24;tAbs+=.5;jail.gy=(jail.gy||0)+1;toast(jail.gy>=3&&!jail.vent?(jail.vent=1,'Mid pull-up you notice a vent cover above the bench rattling in the draft. It looks loose.'):'You do pull-ups and pushups. Half an hour passes.',4000);});
  A(nearL(-3,11.2,2.2),()=>{if(!jail.spoon)return 'The wall behind the bunk is cold concrete';return jail.dig>=6?'Crawl through the tunnel':'Dig at the wall with the spoon ('+jail.dig+'/6)';},()=>{
   if(!jail.spoon)return toast('You would need something to dig with.',2500);
   if(jail.dig>=6){jail.on=0;jail.end=0;inv.fugit=1;huntStart();jailFade();setTimeout(()=>{const w=wp(o,-3,17);P.x=w[0];P.z=w[1];P.y=0;toast('You crawl out behind the building. You escaped, but now you are wanted. Get far away. If they catch you again it is 24 extra hours.',7000);},700);return;}
@@ -1320,8 +1323,9 @@ function jrEnd(){if(!jr.on)return;jr.on=0;jailCamFix();if(jr.dp)jr.dp.setEnabled
  setTimeout(()=>{const o=jail.o,ci=2,w=wp(o,-3,8);P.x=w[0];P.z=w[1];P.y=0;P.yaw=Math.atan2(wp(o,-3,0)[0]-w[0],wp(o,-3,0)[1]-w[1]);P.pitch=.05;jail.on=1;jail.released=0;jail.end=tAbs+jail.hrs;jail.rattle=0;jail.spoon=0;jail.dig=0;
   jail.lobby&&jail.o.cols.indexOf(jail.lobby)<0&&jail.o.cols.push(jail.lobby);jail.gates.forEach(g=>{g.g.setEnabled(true);if(jail.o.cols.indexOf(g.col)<0)jail.o.cols.push(g.col);});jail.rec=0;},700);}
 function jailUpdate(dt){if(!jail.on||!jail.o)return;const o=jail.o;
- const yc=(hour>=12&&hour<13)||(hour>=17&&hour<18);const rec=((hour>=8&&hour<10)||(hour>=14&&hour<16)||(hour>=18&&hour<20)||tAbs>=jail.end)&&!(tAbs<(jail.lock||0)&&tAbs<jail.end);
- if(rec!==!!jail.rec){jail.rec=rec?1:0;if(!rec)jail.helpOpen=0;jail.gates.forEach(g=>{g.g.setEnabled(!rec);const k=o.cols.indexOf(g.col);if(rec&&k>=0)o.cols.splice(k,1);if(!rec&&k<0)o.cols.push(g.col);});toast(tAbs>=jail.end?'Cells unlocked.':rec?'Rec time. The cell doors open.':'Lockdown. Back in your cells.',3500);if(!rec&&Math.hypot(P.x-wp(o,0,0)[0],P.z-wp(o,0,0)[1])<30){const w=wp(o,-3,8),k=P.z>wp(o,0,4)[1];if(!k){/* in corridor at lockdown: guard walks you back */P.x=w[0];P.z=w[1];}}}
+ {const a1=[8,14,18].some(h=>hour>=h&&hour<h+.5),a2=[12,17].some(h=>hour>=h&&hour<h+.5);if(a1&&!jail.recArm){jail.recArm=1;jail.recT=300;}if(!a1)jail.recArm=0;if(a2&&!jail.ycArm){jail.ycArm=1;jail.ycT=150;}if(!a2)jail.ycArm=0;if(jail.recT>0)jail.recT-=dt;if(jail.ycT>0)jail.ycT-=dt;}
+ const yc=jail.ycT>0;const rec=(jail.recT>0||tAbs>=jail.end)&&!(tAbs<(jail.lock||0)&&tAbs<jail.end);
+ if(rec!==!!jail.rec){jail.rec=rec?1:0;if(!rec)jail.helpOpen=0;jail.gates.forEach(g=>{g.g.setEnabled(!rec);const k=o.cols.indexOf(g.col);if(rec&&k>=0)o.cols.splice(k,1);if(!rec&&k<0)o.cols.push(g.col);});toast(tAbs>=jail.end?'Cells unlocked.':rec?'Rec time. The cell doors open.':'Lockdown. Back in your cells.',3500);if(!rec&&Math.hypot(P.x-wp(o,0,0)[0],P.z-wp(o,0,0)[1])<30){const w=wp(o,-3,8),k=P.z>wp(o,0,4)[1];if(!k){jailFade();toast('A guard marches you back to your cell.',3000);setTimeout(()=>{P.x=w[0];P.z=w[1];},700);}}}
  jailLive(dt,rec,yc);if(scene.activeCamera!==cam&&mode!=='map'){scene.activeCamera=cam;cam.rotation.z=0;}if(tAbs>=jail.end&&!jail.released){jail.released=1;const k=o.cols.indexOf(jail.lobby);if(k>=0)o.cols.splice(k,1);inv.fugit=0;toast('You have served your time. The guard unlocks the front door: you are free to go.',6500);}
  if(jail.guard){const night=hour>=23||hour<5;jail.guard.rotation.x=night?.7:0;}
  if(jail.released&&Math.hypot(P.x-wp(o,0,0)[0],P.z-wp(o,0,0)[1])>45)jail.on=0;}
@@ -1386,25 +1390,29 @@ function jailSay(q,txt){try{if(!window.speechSynthesis||(typeof AU!=='undefined'
 function jailCamFix(){try{if(sec.on)secToggle();}catch(e){}tw.on=0;drvView=0;if(mode!=='map'){mode='walk';scene.activeCamera=cam;}cam.rotationQuaternion=null;cam.upVector.copyFromFloats(0,1,0);cam.rotation.z=0;}
 function jailPunch(){if(!jail.on||!jail.o||jail.cgt||mode!=='walk'||jr.on||!jail.pg)return;const now=performance.now();if(now<(jail.pc||0))return;jail.pc=now+600;
  let b=null,bd=2.6,isG=0;jail.npcs.forEach(q=>{const d=Math.hypot(P.x-q.n.position.x,P.z-q.n.position.z);if(d<bd){bd=d;b=q;isG=0;}});
- jail.pg.concat([{n:jail.guard,g:1,l:null}]).forEach(g=>{const d=Math.hypot(P.x-g.n.position.x,P.z-g.n.position.z);if(d<bd){bd=d;b=g;isG=1;}});
+ jail.pg.concat([jail.gobj]).forEach(g=>{const d=Math.hypot(P.x-g.n.position.x,P.z-g.n.position.z);if(d<bd){bd=d;b=g;isG=1;}});
  try{AU.thud();}catch(e){}
  if(!b){toast('You swing at the air.',1200);return;}
  const o=jail.o,w0=wp(o,0,0),w1=wp(o,1,0),w2=wp(o,0,1),dx=b.n.position.x-P.x,dz=b.n.position.z-P.z,l=Math.hypot(dx,dz)||1,ux=dx/l*.8,uz=dz/l*.8;
  if(b.l){b.l[0]+=ux*(w1[0]-w0[0])+uz*(w1[1]-w0[1]);b.l[1]+=ux*(w2[0]-w0[0])+uz*(w2[1]-w0[1]);}
  b.stg=.6;
- if(isG||jailWatch()){jailCaught(isG?'You punch a guard. He hits you with a stun round. You wake up locked in your cell. Six more hours, and the doors stay shut for two hours.':'A guard sees the fight and stuns you. You wake up locked in your cell. Six more hours, and the doors stay shut for two hours.');return;}
+ if(isG){if(jailWatch(b.g?jail.gobj:b)){jailCaught('Another guard sees you hit a guard and stuns you. You wake up locked in your cell. Six more hours, and the doors stay shut for two hours.');return;}jailKO(b,!!b.g);return;}if(jailWatch()){jailCaught('A guard sees the fight and stuns you. You wake up locked in your cell. Six more hours, and the doors stay shut for two hours.');return;}
  const hit=['Ow! Watch it!','Hey, what is your problem?','Oh, you want some?','Not cool, farm kid.'][Math.floor(Math.random()*4)];jailSay(b,hit);
  toast(b.name+': "'+hit+'"'+(Math.random()<.4?' He shoves you back. Walk it off.':''),3000);}
 function jailLoc(){const o=jail.o,w0=wp(o,0,0),w1=wp(o,1,0),w2=wp(o,0,1),dx=P.x-w0[0],dz=P.z-w0[1];return [dx*(w1[0]-w0[0])+dz*(w1[1]-w0[1]),dx*(w2[0]-w0[0])+dz*(w2[1]-w0[1])];}
 function jailFenceD(l){const x=l[0],z=l[1];if(x<18||x>62||z<-14||z>22)return 1e9;return Math.min(62-x,22-z,z+14,(z>12||z<-12)?x-18:1e9);}
-function jailWatch(){if(!jail.pg)return false;const l=jailLoc(),night=hour>=23||hour<5,d=n=>Math.hypot(P.x-n.position.x,P.z-n.position.z);return d(jail.pg[0].n)<16||d(jail.pg[1].n)<(night?8:12)||(l[0]>18&&d(jail.tg)<(night?15:30))||(!night&&d(jail.guard)<8);}
+function jailHide(){const k=collide(P.x,P.z,1.3),pu=Math.hypot(k[0]-P.x,k[1]-P.z);return pu>.7?.35:pu>.15?.55:1;}
+function jailWatch(ex){if(!jail.pg)return false;const l=jailLoc(),night=hour>=23||hour<5,fl=flash&&flash.intensity>.5,m=(fl?1.7:1)*jailHide(),d=n=>Math.hypot(P.x-n.position.x,P.z-n.position.z);
+ const a=jail.pg[0],b=jail.pg[1];return (!(a.ko>0)&&a!==ex&&d(a.n)<16*m)||(!(b.ko>0)&&b!==ex&&d(b.n)<(night?8:12)*m)||(l[0]>18&&d(jail.tg)<(night?15:30)*m)||(!night&&!(jail.gko>0)&&ex!==jail.gobj&&d(jail.guard)<8*m);}
+function jailEscape(out,msg){const o=jail.o;jail.on=0;jail.end=0;inv.fugit=1;jail.keys=0;jail.alarm=0;huntStart();jailFade();setTimeout(()=>{const w=wp(o,out[0],out[1]);P.x=w[0];P.z=w[1];P.y=0;toast(msg||'You get away. You escaped, but now you are wanted. Get far away. If they catch you again it is 24 extra hours.',7000);},700);}
+function jailKO(g,isDesk){if(isDesk){jail.gko=300;}else g.ko=300;jail.alarm=90;jail.recT=0;jail.ycT=0;jail.als=jail.als||{};toast('The guard drops like a sack. ALARM! The prison is on lockdown. Hide until it dies down, or grab his keys.',7000);try{AU.thud();}catch(e){}}
 function jailCaught(msg){if(jail.cgt)return;jail.cgt=1;toast(msg,7000);try{AU.thud();AU.burst(900,3,.3,.2);}catch(e){}
  if(!jail.zap){const z=document.createElement('div');z.style.cssText='position:fixed;inset:0;background:#fff;z-index:75;opacity:0;pointer-events:none;transition:opacity .5s';document.body.appendChild(z);jail.zap=z;}jail.zap.style.transition='none';jail.zap.style.opacity=.9;setTimeout(()=>{jail.zap.style.transition='opacity .5s';jail.zap.style.opacity=0;},60);
- setTimeout(()=>{jailFade();setTimeout(()=>{const w=wp(jail.o,-3,8);P.x=w[0];P.z=w[1];P.y=0;jail.end+=6;jail.lock=tAbs+2;jail.helpOpen=0;jail.hT=0;jail.rattle=0;jail.sn=0;jail.cgt=0;},700);},600);}
+ setTimeout(()=>{jailFade();setTimeout(()=>{const w=wp(jail.o,-3,8);P.x=w[0];P.z=w[1];P.y=0;jail.end+=6;jail.lock=tAbs+2;jail.helpOpen=0;jail.alarm=0;if(jail.keys){jail.keys=0;if(jail.o.cols.indexOf(jail.lobby)<0)jail.o.cols.push(jail.lobby);}jail.gko=0;jail.guard.rotation.x=0;jail.guard.position.y=0;jail.pg.forEach(g=>{g.ko=0;g.n.rotation.x=0;g.n.position.y=0;});jail.hT=0;jail.rattle=0;jail.sn=0;jail.cgt=0;},700);},600);}
 function jMove(n,q,dt,sp){let mv=0;if(q.pts&&q.pts.length){const t=q.pts[0],dx=t[0]-q.l[0],dz=t[1]-q.l[1],d=Math.hypot(dx,dz);if(d<.15)q.pts.shift();else{const st=Math.min(d,sp*dt),w0=wp(jail.o,q.l[0],q.l[1]);q.l[0]+=dx/d*st;q.l[1]+=dz/d*st;const w=wp(jail.o,q.l[0],q.l[1]);n.rotation.y=Math.atan2(w[0]-w0[0],w[1]-w0[1]);mv=1;}}
  const w=wp(jail.o,q.l[0],q.l[1]);n.position.x=w[0];n.position.z=w[1];return mv;}
 function jailLive(dt,rec,yc){const o=jail.o;if(!o||jail.cgt||!jail.pg)return;const tt=performance.now()/1000;
- const yo=(rec||yc||jail.helpOpen)?1:0;if(yo!==(jail.yo||0)){jail.yo=yo;const k=o.cols.indexOf(jail.yd);if(yo&&k>=0)o.cols.splice(k,1);if(!yo&&k<0)o.cols.push(jail.yd);jail.ydG.setEnabled(!yo);}
+ const yo=(rec||yc||jail.helpOpen||jail.keys)?1:0;if(yo!==(jail.yo||0)){jail.yo=yo;const k=o.cols.indexOf(jail.yd);if(yo&&k>=0)o.cols.splice(k,1);if(!yo&&k<0)o.cols.push(jail.yd);jail.ydG.setEnabled(!yo);}
  const l=jailLoc();
  if(yc&&!jail.ycP&&l[0]<18&&!jail.released){toast('Guard: "Yard time. Move it, everybody out."',4000);jailFade();setTimeout(()=>{const w=wp(o,24,3),w2=wp(o,40,3);P.x=w[0];P.z=w[1];P.y=0;P.yaw=Math.atan2(w2[0]-w[0],w2[1]-w[1]);},700);}
  if(!yc&&jail.ycP&&l[0]>18&&!rec&&!jail.released){toast('Guard: "Yard time is over. Back inside."',4000);jailFade();setTimeout(()=>{const w=wp(o,-3,8);P.x=w[0];P.z=w[1];P.y=0;},700);}
@@ -1413,7 +1421,13 @@ function jailLive(dt,rec,yc){const o=jail.o;if(!o||jail.cgt||!jail.pg)return;con
  const inCell=l[0]>-6&&l[0]<0&&l[1]>4&&l[1]<12,sneak=!rec&&!yc&&!inCell&&!jail.released;
  if(sneak&&jailWatch()){jail.sn=(jail.sn||0)+dt;if(jail.sn>1.6){jailCaught('A guard spots you out of your cell and fires a stun round. You wake up locked in your cell. Six more hours, and the doors stay shut for two hours.');return;}}else jail.sn=Math.max(0,(jail.sn||0)-dt);
  jail.sayT=(jail.sayT||6)-dt;if(jail.sayT<=0){jail.sayT=9+Math.random()*9;let b=null,bd=10;jail.npcs.forEach(q=>{const d=Math.hypot(P.x-q.n.position.x,P.z-q.n.position.z);if(d<bd){bd=d;b=q;}});if(b){const ln=b.lines[Math.floor(Math.random()*b.lines.length)];jailSay(b,ln);toast(b.name+': "'+ln+'"',3500);}}
- jail.pg.forEach(g=>{if(!g.pts.length){g.pts=[g.loop[g.i++%g.loop.length].slice()];}jMove(g.n,g,dt,1.5);});
+ if(jail.gko>0){jail.gko-=dt;jail.guard.rotation.x=1.45;jail.guard.position.y=.25;if(jail.gko<=0){jail.guard.rotation.x=0;jail.guard.position.y=0;}}
+ if(jail.alarm>0){jail.alarm-=dt;sirenStep(jail.als,dt,.09);if(jail.alarm<=0){toast('The alarm stops. The guards go back to their posts.',4000);}}
+ const wt=jailWatch();if(wt)jail.ls=l.slice();
+ jail.pg.forEach(g=>{if(g.ko>0){g.ko-=dt;g.n.rotation.x=1.45;g.n.position.y=.25;if(g.ko<=0){g.n.rotation.x=0;g.n.position.y=0;}return;}
+  if(jail.alarm>0&&jail.ls){g.pts=[jail.ls.slice()];jMove(g.n,g,dt,3.2);if(wt&&Math.hypot(l[0]-g.l[0],l[1]-g.l[1])<2.2&&!inCell){jailCaught('The guards tackle you and drag you back to your cell. Six more hours, and the doors stay shut for two hours.');}return;}
+  if(!g.pts.length){g.pts=[g.loop[g.i++%g.loop.length].slice()];}jMove(g.n,g,dt,1.5);});
+ if(jail.keys&&l[1]<-14.5&&Math.abs(l[0])<22){jailEscape([l[0],-19],'You stroll out the front door with the guard\'s keys and run. You escaped, but now you are wanted.');return;}
  const want=(rec||yc)&&yo?true:false;
  jail.npcs.forEach(q=>{if(want!==q.w){q.w=want;if(want){q.pts=q.out.map(a=>a.slice());q.pts.push(q.spot.slice());}else{q.pts=q.out.slice().reverse().map(a=>a.slice());q.pts.push(q.home.slice());}q.wi=0;}
   const mv=jMove(q.n,q,dt,1.7);let y=0;
@@ -1453,6 +1467,52 @@ function erUpdate(er,dt){const o=er.o;if(!o||mode!=='walk')return;const l=er.loc
  if(!inside&&(l[1]<-6.5||Math.abs(l[0])>7||l[1]>7)){er.ent=0;if(er.done){er.reset();}}}
 function erInit(){erDone=1;const r=newRoot('erhwy'),cols=[],er=erRoom(r,cols,0,0,'+$60.',()=>{inv.money+=60;});finish(r);const o=reg('erhwy','Highway escape room',r,cols,[300,hwyZ(300)+45,0],{noTree:16});er.fix(o);
  {const rr=newRoot('erhwyS');box(rr,.4,3,.4,-8,1.5,-12,M('#6a4a2a'));box(rr,3.2,1.1,.2,-8,3,-12,M('#6a3fa0'));box(rr,2.8,.7,.1,-8,3,-12.12,M('#f1e8c9'));finish(rr);const o2=reg('erhwys','Escape room sign',rr,[],[300,hwyZ(300)+45,0],{noTree:1});}}
+
+/* ---------- multiplayer (peer to peer) ---------- */
+var MP={on:0,peer:null,conn:null,role:'farmer',name:'',host:0,code:'',rs:null,av:null,pan:null,sir:0,sx:0,tm:0,st:'',sirA:{},sirB:{}};
+function mpLoad(cb){if(window.Peer)return cb();const sc=document.createElement('script');sc.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';sc.onload=cb;sc.onerror=()=>mpStatus('Could not load the multiplayer helper. Check your internet.');document.head.appendChild(sc);}
+function mpStatus(t){MP.st=t;if(MP.pan&&MP.pan.q)MP.pan.q('#mpst').textContent=t;}
+function mpPanel(){if(!MP.pan){const d=document.createElement('div');d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:80;background:rgba(20,24,28,.94);color:#fff;font:600 14px sans-serif;padding:16px;border-radius:12px;width:min(340px,90vw);display:none';
+  d.innerHTML='<div style="font-size:17px;margin-bottom:8px">Multiplayer</div><div style="font-weight:400;margin-bottom:8px">Two people share one farm. Pick a role, then one hosts and the other joins with the 4 letter code.</div><div>Your name<br><input id="mpn" value="Farmer" maxlength="12" style="width:100%;margin:4px 0 8px;padding:6px;border-radius:6px;border:0"></div><div>Role<br><select id="mpr" style="width:100%;margin:4px 0 8px;padding:6px;border-radius:6px"><option value="farmer">Farmer</option><option value="deputy">Deputy</option></select></div><div style="display:flex;gap:8px;margin-bottom:8px"><div class="btn" id="mph" style="flex:1;text-align:center">Host a game</div></div><div style="display:flex;gap:8px;margin-bottom:8px"><input id="mpc" placeholder="CODE" maxlength="4" style="flex:1;padding:6px;border-radius:6px;border:0;text-transform:uppercase"><div class="btn" id="mpj" style="flex:1;text-align:center">Join</div></div><div id="mpst" style="font-weight:400;min-height:34px;margin-bottom:8px"></div><div style="display:flex;gap:8px"><div class="btn" id="mpd" style="flex:1;text-align:center">Disconnect</div><div class="btn" id="mpx" style="flex:1;text-align:center">Close</div></div>';
+  document.body.appendChild(d);d.q=x=>d.querySelector(x);['pointerdown','keydown'].forEach(ev=>d.addEventListener(ev,e=>e.stopPropagation()));
+  d.q('#mph').onclick=()=>mpStart(1);d.q('#mpj').onclick=()=>mpStart(0);d.q('#mpd').onclick=()=>mpStop('Disconnected.');d.q('#mpx').onclick=()=>{d.style.display='none';};MP.pan=d;}
+ MP.pan.style.display=MP.pan.style.display==='block'?'none':'block';mpStatus(MP.st);}
+function mpStart(host){const q=MP.pan.q;MP.role=q('#mpr').value;MP.name=(q('#mpn').value||'Farmer').trim().slice(0,12);MP.host=host;mpStop();mpStatus('Connecting...');
+ mpLoad(()=>{try{
+  if(host){MP.code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');MP.peer=new Peer('mfarm-'+MP.code);
+   MP.peer.on('open',()=>mpStatus('Hosting. Tell your friend this code: '+MP.code));
+   MP.peer.on('connection',c=>{mpAttach(c);});}
+  else{const code=(q('#mpc').value||'').toUpperCase().trim();if(code.length!==4)return mpStatus('Type the 4 letter code first.');MP.code=code;MP.peer=new Peer();
+   MP.peer.on('open',()=>{const c=MP.peer.connect('mfarm-'+code);mpAttach(c);setTimeout(()=>{if(!MP.on)mpStatus('Could not reach that game. Check the code and that the host is online.');},9000);});}
+  MP.peer.on('error',e=>mpStatus('Connection problem: '+(e&&e.type||e)));
+ }catch(e){mpStatus('Multiplayer failed: '+e.message);}});}
+function mpAttach(c){MP.conn=c;c.on('open',()=>{MP.on=1;mpStatus('Connected! You are the '+MP.role+'.');setTimeout(()=>{if(MP.pan)MP.pan.style.display='none';},1500);mpSend({t:'hi'});$('bMPs').style.display=MP.role==='deputy'?'':'none';toast('Multiplayer connected. You are the '+MP.role+'.',4000);});
+ c.on('data',mpRecv);c.on('close',()=>mpStop('Your friend left.'));c.on('error',()=>mpStop('Connection lost.'));}
+function mpStop(msg){const was=MP.on;MP.on=0;try{if(MP.conn)MP.conn.close();}catch(e){}try{if(MP.peer)MP.peer.destroy();}catch(e){}MP.conn=null;MP.peer=null;MP.rs=null;if(MP.av)MP.av.setEnabled(false);MP.sir=0;$('bMPs').style.display='none';if(msg){mpStatus(msg);if(was)toast(msg,3000);}}
+function mpSend(m){try{if(MP.conn&&MP.conn.open!==false)MP.conn.send(m);}catch(e){}}
+function mpSiren(){if(MP.role!=='deputy')return;MP.sir=MP.sir?0:1;$('bMPs').textContent='Lights: '+(MP.sir?'on':'off');if(MP.sir)toast('Lights and siren on. Get close to a farmer and use Arrest.',3500);}
+function mpAvatar(role){if(MP.av&&MP.avRole===role)return MP.av;if(MP.av)MP.av.dispose();const n=jailMan(0,0,0,role==='deputy'?'#1f4fb8':'#3a7d44',role==='deputy'?1:0);MP.av=n;MP.avRole=role;
+ const mk=(x,c)=>{const m=BABYLON.MeshBuilder.CreateBox('dynMpL',{width:.18,height:.1,depth:.18},scene);m.parent=n;m.position.set(x,2.3,0);m.material=M(c,{e:c});m.isPickable=false;m.setEnabled(false);return m;};n.l1=mk(-.12,'#f22');n.l2=mk(.12,'#22f');
+ const pl=BABYLON.MeshBuilder.CreatePlane('dynMpN',{width:1.6,height:.4},scene);pl.parent=n;pl.position.y=2.6;pl.billboardMode=BABYLON.Mesh.BILLBOARDMODE_ALL;pl.isPickable=false;n.pl=pl;n.nm='';return n;}
+function mpName(n,txt){if(n.nm===txt)return;n.nm=txt;const dt=new BABYLON.DynamicTexture('mpn',{width:256,height:64},scene,false),c=dt.getContext();c.fillStyle='rgba(0,0,0,.55)';c.fillRect(0,0,256,64);c.fillStyle='#fff';c.font='bold 34px sans-serif';c.textAlign='center';c.fillText(txt,128,44);dt.update();dt.hasAlpha=true;const mt=new BABYLON.StandardMaterial('mpnm',scene);mt.diffuseTexture=dt;mt.emissiveColor=new BABYLON.Color3(1,1,1);mt.disableLighting=true;mt.backFaceCulling=false;n.pl.material=mt;}
+function mpRecv(m){if(!m)return;
+ if(m.t==='s')MP.rs=m;
+ else if(m.t==='arrest'){if(!jail.on&&!jr.on&&!dep.on){toast('The deputy arrests you!',3000);if(mode==='drive'&&cur)try{exitVeh();}catch(e){}jailStart('speeding');}}
+ else if(m.t==='hi'&&MP.host){mpSend({t:'hi2'});}}
+function mpUpdate(dt){if(!MP.on)return;MP.tm-=dt;
+ if(MP.tm<=0){MP.tm=.12;const v=(mode==='drive'&&cur)?cur:null;let vid=null;if(v)for(const k in objs)if(objs[k]===v){vid=k;break;}
+  mpSend({t:'s',n:MP.name,r:MP.role,x:P.x,z:P.z,y:P.yaw,m:mode,v:vid,vx:v?v.x:0,vz:v?v.z:0,vr:v?v.rot:0,h:hour,se:season,w:wx.type,sl:MP.sir,jl:jail.on?1:0});}
+ const r=MP.rs;if(!r)return;
+ if(!MP.host){if(Math.abs(r.h-hour)>.05)hour=r.h;}
+ const av=mpAvatar(r.r==='deputy'?'deputy':'farmer');mpName(av,r.n||'Friend');
+ const drv=r.m==='drive'&&r.v&&objs[r.v];
+ if(drv&&cur!==objs[r.v]){const o=objs[r.v];o.x=r.vx;o.z=r.vz;o.rot=r.vr;o.root.position.set(o.x,0,o.z);o.root.rotation.y=o.rot;}
+ av.setEnabled(!drv&&r.m!=='map');av.position.x+=(r.x-av.position.x)*Math.min(1,dt*10);av.position.z+=(r.z-av.position.z)*Math.min(1,dt*10);if(Math.hypot(av.position.x-r.x,av.position.z-r.z)>30){av.position.x=r.x;av.position.z=r.z;}
+ av.position.y=r.m==='sky'||r.m==='cub'||r.m==='hov'?8:0;av.rotation.y=r.y;
+ const sirOn=r.sl&&r.r==='deputy',fl=Math.floor(performance.now()/160)%2===0;av.l1.setEnabled(!!sirOn&&fl);av.l2.setEnabled(!!sirOn&&!fl);
+ if(sirOn){const d=Math.hypot(P.x-r.x,P.z-r.z);sirenStep(MP.sirA,dt,Math.max(.02,.12*(1-d/300)));if(!MP.warned&&MP.role!=='deputy'){MP.warned=1;toast('A deputy has turned on his lights. Pull over!',3500);}}else MP.warned=0;
+ if(MP.sir){sirenStep(MP.sirB,dt,.05);}}
+A(()=>{if(!MP.on||MP.role!=='deputy'||!MP.rs||MP.rs.r==='deputy'||mode!=='walk'&&mode!=='drive')return 1e9;const d=Math.hypot(P.x-MP.rs.x,P.z-MP.rs.z);return d<9?d:1e9;},()=>'Arrest '+(MP.rs&&MP.rs.n||'the farmer'),()=>{mpSend({t:'arrest'});toast('You arrest '+(MP.rs&&MP.rs.n||'them')+'. They go to jail.',3000);});
 /* ---------- crashes into traffic ---------- */
 function crashUpdate(dt){if(mode!=='drive'||!cur||cur===objs.ebike)return;const v=cur;dep.cr=dep.cr||[];
  for(const c of cars){if(!c.n||tClock<(c._ck||0))continue;const q=c.n.position,d=Math.hypot(q.x-v.x,q.z-v.z);if(d<2.9&&(Math.abs(v.sp)>3||c.v>3)){c._ck=tClock+4;v.sp*=-.3;dep.cr.push(tClock);try{AU.thud();}catch(e){}toast('Crash! You hit a car.',1800);}}
@@ -1642,7 +1702,7 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyQ'||/INPUT|TEX
 var flMode=0;function flCycle(){flMode=(flMode+1)%3;const b=$('bFlash');if(b)b.textContent='Flashlight: '+['auto','on','off'][flMode];toast('Flashlight: '+['auto (on at night)','on','off'][flMode],1500);}
 document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyF'||mode!=='walk'||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;flCycle();});
 /* ---------- update check ---------- */
-const VER=63;
+const VER=64;
 (function(){const chk=()=>{try{if(location.protocol==='file:')return;fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/Real Farm Sim v(\d+) - Rome/.exec(t);if(m&&+m[1]>VER&&!document.getElementById('updbar')){const d=document.createElement('div');d.id='updbar';d.textContent='New version v'+m[1]+' is ready. Tap here to reload.';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#e8a21c;color:#222;padding:10px 16px;border-radius:10px;font:600 15px sans-serif;cursor:pointer';d.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());};document.body.appendChild(d);}}).catch(()=>{});}catch(e){}};setTimeout(chk,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});})();
 /* ---------- bubbler ---------- */
 function bubUpdate(dt){const o=objs.pond;if(!o||!o.bub||o.dead||o.hidden)return;const B=o.bub,up=B.on&&o.lvl>.5;
@@ -1936,7 +1996,7 @@ function buildTraffic(){const cols=['#b3402b','#2f5da8','#e8e4da','#3a3d40','#d8
   bx(1.8,.7,4.4,0,.65,0,c);bx(1.6,.6,suv?2.8:2.2,0,1.25,suv?-.3:-.2,c);bx(1.62,.4,suv?2.6:2,0,1.28,suv?-.3:-.2,'#3a4a5a');for(const x of[-.9,.9])for(const z of[-1.4,1.4])bx(.25,.6,.6,x,.3,z,'#1a1a1a');
   cars.push({n,s:Math.random()*total,dir:i%2?1:-1,v:13+Math.random()*16,lane:7.6});}}
 function anim3(dt){
- if(undoSt.last===null&&objs.house)undoBase();utvHomeInit();if(!erDone&&objs.house&&objs.barn)erInit();ers.forEach(e=>erUpdate(e,dt));hayUpdate(dt);wxUpdate(dt);secUpdate(dt);if(!pgs.on&&objs.hangar&&cats.on)pgInit();if(pgs.on)pgs.th.forEach(c=>c.setEnabled(pgDay()));
+ if(undoSt.last===null&&objs.house)undoBase();utvHomeInit();if(!erDone&&objs.house&&objs.barn)erInit();ers.forEach(e=>erUpdate(e,dt));mpUpdate(dt);hayUpdate(dt);wxUpdate(dt);secUpdate(dt);if(!pgs.on&&objs.hangar&&cats.on)pgInit();if(pgs.on)pgs.th.forEach(c=>c.setEnabled(pgDay()));
  hhUpdate(dt);depUpdate(dt);crashUpdate(dt);jailUpdate(dt);huntUpdate(dt);torUpdate(dt);catsUpdate(dt);bubUpdate(dt);birdsUpdate(dt);
  if(barge.n){barge.x+=barge.dir*3.6*dt;if(barge.x>2800)barge.dir=-1;if(barge.x<-2800)barge.dir=1;barge.n.position.set(barge.x,0,riverMidZ(barge.x)+(barge.dir>0?60:-60));barge.n.rotation.y=barge.dir>0?0:Math.PI;
   if(!anim3.bh)anim3.bh=0;anim3.bh-=dt;if(anim3.bh<=0){anim3.bh=40+Math.random()*60;try{const d=Math.hypot(P.x-barge.x,P.z-barge.n.position.z);if(d<1400)AU.horn(Math.max(.1,1-d/1400));}catch(e){}}}
@@ -2142,7 +2202,7 @@ addEventListener('pointermove',e=>{
 const up=e=>{if(mode==='map'){mapUp(e);return;}if(e.pointerId===joyId){joyId=null;mv.x=mv.y=0;$('joy').style.display='none';$('knob').style.transform='';}if(e.pointerId===lookId)lookId=null;};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 addEventListener('wheel',e=>{if(mode==='map'){mapZoom(e.deltaY>0?1.15:.87);}});
-$('bAct').onclick=interact;$('bMap').onclick=toggleMap;$('bSeason').onclick=cycleSeason;$('bSec').onclick=()=>secToggle();$('bFork').onclick=hayQ;$('bEng').onclick=engToggle;$('bPunch').onclick=()=>jailPunch();$('bFlash').onclick=flCycle;$('bSecN').onclick=()=>secSel(sec.i+1);
+$('bAct').onclick=interact;$('bMap').onclick=toggleMap;$('bSeason').onclick=cycleSeason;$('bSec').onclick=()=>secToggle();$('bFork').onclick=hayQ;$('bEng').onclick=engToggle;$('bPunch').onclick=()=>jailPunch();$('bMP').onclick=mpPanel;$('bMPs').onclick=mpSiren;$('bFlash').onclick=flCycle;$('bSecN').onclick=()=>secSel(sec.i+1);
 $('bTime').onclick=()=>{timeMul=timeMul===1?6:timeMul===6?0:1;$('bTime').textContent=timeMul===0?'Time paused':'Time x'+timeMul;};
 {const hb=(id,k)=>{const e=$(id);const on=()=>{if(mode==='hov')hov[k]=1;},off=()=>{hov[k]=0;};e.addEventListener('pointerdown',on);e.addEventListener('pointerup',off);e.addEventListener('pointerleave',off);e.addEventListener('pointercancel',off);};hb('bThrU','bu');hb('bThrD','bd');}
 $('bThrU').onclick=()=>{if(mode==='hov')return;if(mode==='cub')cub.thr=Math.min(1,cub.thr+.15);else rcs.thr=Math.min(1,rcs.thr+.15);};$('bThrD').onclick=()=>{if(mode==='hov')return;if(mode==='cub')cub.thr=Math.max(0,cub.thr-.15);else rcs.thr=Math.max(0,rcs.thr-.15);};
@@ -2475,7 +2535,7 @@ function vrUpdate(dt){if(!vr.on)return;const wr=a=>{while(a>Math.PI)a-=2*Math.PI
 scene.onBeforeRenderObservable.add(()=>{if(!vr.on)return;const t=cam.getTarget(),pos=cam.position,f=t.subtract(pos).normalize(),r=V3.Cross(V3.Up(),f).normalize();
  for(const [c,sd] of[[vrL,-1],[vrR,1]]){c.position.copyFrom(pos).addInPlace(r.scale(sd*.032));c.setTarget(c.position.add(f.scale(10)));}});
 engine.runRenderLoop(()=>scene.render());
-window.G={ers,getLock:()=>shLock,tor,torStart,hunt,huntStart,impound,utvHome,tw,jr,gmStart,gmStep,gmDraw,jail,jailStart,depMenu,hay,hayQ,undoDo,undoSt,undoCommit,sec,secToggle,secSel,wx,wxPick,snowAt,pgs,sk,bf,wp,hwyZ,dep,depStart,cats,catsInit,hhS:hwyS,hh,hhStart,hhNearHwy,cars,hovS:()=>hovS,hovInit,startHov,hov,hovAway,mudAt,mudInit,mudP:()=>mudP,gm:()=>gm,gIn,nearTree,fellTree,lt,logs,falling,felled,mowMeadows,customs,fm,BABYLON,cf,tvNext,hwyZ,setHour:h=>{hour=h;},tvNext,AU,rcJump,startRC,sk,toast,objs,P,rcs,scene,acts,GOALS,inv,cub,coon,customs,mowAt,goal,setMode:m=>{mode=m;},tilesDone:()=>tilesDone,trees:()=>treeData.length};
+window.G={MP,mpRecv,ers,getLock:()=>shLock,tor,torStart,hunt,huntStart,impound,utvHome,tw,jr,gmStart,gmStep,gmDraw,jail,jailStart,depMenu,hay,hayQ,undoDo,undoSt,undoCommit,sec,secToggle,secSel,wx,wxPick,snowAt,pgs,sk,bf,wp,hwyZ,dep,depStart,cats,catsInit,hhS:hwyS,hh,hhStart,hhNearHwy,cars,hovS:()=>hovS,hovInit,startHov,hov,hovAway,mudAt,mudInit,mudP:()=>mudP,gm:()=>gm,gIn,nearTree,fellTree,lt,logs,falling,felled,mowMeadows,customs,fm,BABYLON,cf,tvNext,hwyZ,setHour:h=>{hour=h;},tvNext,AU,rcJump,startRC,sk,toast,objs,P,rcs,scene,acts,GOALS,inv,cub,coon,customs,mowAt,goal,setMode:m=>{mode=m;},tilesDone:()=>tilesDone,trees:()=>treeData.length};
 }
 </script>
 <script>
