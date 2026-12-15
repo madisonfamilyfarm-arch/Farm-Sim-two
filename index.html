@@ -84,7 +84,7 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 <div id="pauseov" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.72);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:system-ui"><div style="font-size:30px;font-weight:700">Paused</div><div class="btn act" id="pauseGo" style="min-width:140px;font-size:18px">Resume</div><div style="font-size:13px;opacity:.7">Esc or P also resumes</div></div>
 <div id="hhmenu" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:rgba(14,24,18,.92);color:#fff;padding:16px 18px;border-radius:14px;min-width:240px;max-height:80vh;overflow:auto;font-family:system-ui"></div>
 <div id="load"><h1>Real Farm Sim</h1>
- <p>Real Farm Sim v64 - Rome, Indiana</p>
+ <p>Real Farm Sim v65 - Rome, Indiana</p>
  <p id="loadmsg">Loading satellite imagery...</p>
  <p style="font-size:12px;opacity:.75">Walk: WASD / left thumb. Look: mouse / right thumb. Shift: run. E or Action: do things. Arrow keys: left and right turn the view, up and down look up and down (in vehicles and aircraft, up and down are throttle or climb). Computer keys: Z sprint toggle, 4 four-wheel drive, H headlights, B beam, X time, N sound, C and O fishing monitor, V camera. M or Build: move, resize, recolor and add buildings. Walk into the house, barn, hangar and shed. T: season. Space: brake.</p>
  <button id="go" class="hide">Start</button></div>
@@ -1340,13 +1340,15 @@ function impound(v){if(!v||v===objs.ebike||!v.label)return '';let id=Object.keys
  v.x=x;v.z=z;v.rot=r;v.sp=0;v.imp=1;v.home=[x,z,r];v.hidden=true;applyObj(v);const nm=(v.name||id||'vehicle').replace(/^The /,'');return ' Your '+nm+' is impounded. Pay the $40 fee at its '+(v===objs.utv?'spot in the barn':'parking pad')+' to get it back.';}
 function inBld(){for(const k of['house','barn','hangar']){const o=objs[k];if(o&&Math.hypot(P.x-o.x,P.z-o.z)<(k==='house'?7:9))return k;}return '';}
 function sirenStep(o,dt,vol){o.sm=(o.sm||0)+dt;o.sq=(o.sq||0)-dt;if(o.sq>0)return;const ph=Math.floor(o.sm/5)%3;try{if(ph===0){o.sq=.9;o.up=!o.up;AU.tone(o.up?620:1450,o.up?1450:620,.9,vol*.7,'sawtooth');}else if(ph===1){o.sq=.17;AU.tone(750,1600,.16,vol*.7,'sawtooth');}else{o.sq=.46;o.hl=!o.hl;const f=o.hl?960:720;AU.tone(f,f,.45,vol*.6,'square');}}catch(e){}}
-function huntStart(){if(!hunt.n)hunt.n=depBuild();Object.assign(hunt,{on:1,delay:14,end:tAbs+6,x:JAILX-40,z:hwyZ(JAILX-40),h:-Math.PI/2,fl:0,rt:0,jx:0,jz:0,seen:0,srch:0,bed:0,sir:0,warn:0});hunt.n.setEnabled(false);toast('The prison alarm is sounding. The deputy is coming to look for you. Hide inside a building, or get in your bed, and stay quiet.',8000);}
-function huntEnd(m){hunt.on=0;if(hunt.n)hunt.n.setEnabled(false);if(m)toast(m,6000);}
-function huntCaught(){hunt.on=0;hunt.n.setEnabled(false);toast('The deputy found you!',2500);if(mode==='drive'&&cur)depStart(cur,'fled');else jailStart('fled');}
+function huntStart(){if(!hunt.n)hunt.n=depBuild();Object.assign(hunt,{on:1,delay:50,end:tAbs+6,x:JAILX-40,z:hwyZ(JAILX-40),h:-Math.PI/2,fl:0,rt:0,jx:0,jz:0,seen:0,srch:0,bed:0,sir:0,warn:0});hunt.n.setEnabled(false);toast('You have 50 seconds before the deputy comes looking. Stay away from the tower, flag down a ride on the highway, or hide.',8000);}
+function huntEnd(m){hunt.on=0;if(hunt.lbl)hunt.lbl.style.display='none';if(hunt.n)hunt.n.setEnabled(false);if(m)toast(m,6000);}
+function huntCaught(){hunt.on=0;if(hunt.lbl)hunt.lbl.style.display='none';hunt.n.setEnabled(false);toast('The deputy found you!',2500);if(mode==='drive'&&cur)depStart(cur,'fled');else jailStart('fled');}
 function huntUpdate(dt){if(!hunt.on)return;const n=hunt.n;
  if(tAbs>=hunt.end){huntEnd('The deputy gave up the search for tonight. You are still wanted, so keep a low profile.');return;}
  if(jail.on||jr.on||dep.on||(mode!=='walk'&&mode!=='drive')){n.setEnabled(false);return;}
- if(hunt.delay>0){hunt.delay-=dt;return;}
+ if(hunt.delay>0){hunt.delay-=dt;if(!hunt.lbl){const l=document.createElement('div');l.style.cssText='position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:25;background:rgba(0,0,0,.55);color:#fff;font:600 13px sans-serif;padding:5px 12px;border-radius:8px;pointer-events:none';document.body.appendChild(l);hunt.lbl=l;}hunt.lbl.style.display='block';hunt.lbl.textContent='Deputy arrives in '+Math.max(0,Math.ceil(hunt.delay))+' s';
+  if(jail.tg&&Math.hypot(P.x-jail.tg.position.x,P.z-jail.tg.position.z)<55){hunt.delay=0;toast('The tower guard spots you and radios the deputy!',4000);}return;}
+ if(hunt.lbl)hunt.lbl.style.display='none';
  n.setEnabled(true);hunt.fl+=dt;const f=Math.floor(hunt.fl*6)%2===0;n.bar1.setEnabled(f);n.bar2.setEnabled(!f);
  hunt.rt-=dt;if(hunt.rt<=0){hunt.rt=12;hunt.jx=(Math.random()-.5)*140;hunt.jz=(Math.random()-.5)*140;}
  if(hunt.bed&&Math.hypot(P.x-hunt.bp[0],P.z-hunt.bp[1])>2.5)hunt.bed=0;
@@ -1702,7 +1704,7 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyQ'||/INPUT|TEX
 var flMode=0;function flCycle(){flMode=(flMode+1)%3;const b=$('bFlash');if(b)b.textContent='Flashlight: '+['auto','on','off'][flMode];toast('Flashlight: '+['auto (on at night)','on','off'][flMode],1500);}
 document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyF'||mode!=='walk'||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;flCycle();});
 /* ---------- update check ---------- */
-const VER=64;
+const VER=65;
 (function(){const chk=()=>{try{if(location.protocol==='file:')return;fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/Real Farm Sim v(\d+) - Rome/.exec(t);if(m&&+m[1]>VER&&!document.getElementById('updbar')){const d=document.createElement('div');d.id='updbar';d.textContent='New version v'+m[1]+' is ready. Tap here to reload.';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#e8a21c;color:#222;padding:10px 16px;border-radius:10px;font:600 15px sans-serif;cursor:pointer';d.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());};document.body.appendChild(d);}}).catch(()=>{});}catch(e){}};setTimeout(chk,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});})();
 /* ---------- bubbler ---------- */
 function bubUpdate(dt){const o=objs.pond;if(!o||!o.bub||o.dead||o.hidden)return;const B=o.bub,up=B.on&&o.lvl>.5;
@@ -1759,7 +1761,7 @@ A(()=>{if(mode!=='walk'||!cats.on)return 1e9;const q=catNear();return q.d<2.6?q.
 const hh={st:0,car:null,v0:14};
 function hwyNearS(x,z){let b=0,bd=1e12;for(let i=0;i<hwyPts.length;i++){const d=(hwyPts[i][0]-x)**2+(hwyPts[i][1]-z)**2;if(d<bd){bd=d;b=i;}}return hwyCum[b];}
 function hwyS(x){let b=0,bd=1e9;for(let i=0;i<=hwyN0;i++){const d=Math.abs(hwyPts[i][0]-x);if(d<bd){bd=d;b=i;}}return hwyCum[b];}
-function hhNearHwy(){return mode==='walk'&&!jr.on&&!jail.on&&Math.abs(P.z-hwyZ(P.x))<16&&P.x>-1900&&P.x<1200;}
+function hhNearHwy(){return mode==='walk'&&!jr.on&&!jail.on&&Math.abs(P.z-hwyZ(P.x))<16&&P.x>-1900&&P.x<(inv.fugit?2000:1200);}
 function hhCancel(){try{$('hhmenu').style.display='none';}catch(e){}if(hh.car)hh.car.v=hh.v0;hh.car=null;hh.st=0;}
 function hhDest(){return P.x<-700?'the farm':'Rome';}
 function hhStart(){const total=hwyCum[hwyCum.length-1],ps=hwyS(P.x);let c=cars.reduce((a,b)=>Math.abs(a.s-ps)<Math.abs(b.s-ps)?a:b);
