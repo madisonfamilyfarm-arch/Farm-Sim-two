@@ -84,7 +84,7 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 <div id="pauseov" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.72);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:system-ui"><div style="font-size:30px;font-weight:700">Paused</div><div class="btn act" id="pauseGo" style="min-width:140px;font-size:18px">Resume</div><div style="font-size:13px;opacity:.7">Esc or P also resumes</div></div>
 <div id="hhmenu" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:rgba(14,24,18,.92);color:#fff;padding:16px 18px;border-radius:14px;min-width:240px;max-height:80vh;overflow:auto;font-family:system-ui"></div>
 <div id="load"><h1>Real Farm Sim</h1>
- <p>Real Farm Sim v62 - Rome, Indiana</p>
+ <p>Real Farm Sim v63 - Rome, Indiana</p>
  <p id="loadmsg">Loading satellite imagery...</p>
  <p style="font-size:12px;opacity:.75">Walk: WASD / left thumb. Look: mouse / right thumb. Shift: run. E or Action: do things. Arrow keys: left and right turn the view, up and down look up and down (in vehicles and aircraft, up and down are throttle or climb). Computer keys: Z sprint toggle, 4 four-wheel drive, H headlights, B beam, X time, N sound, C and O fishing monitor, V camera. M or Build: move, resize, recolor and add buildings. Walk into the house, barn, hangar and shed. T: season. Space: brake.</p>
  <button id="go" class="hide">Start</button></div>
@@ -1258,24 +1258,24 @@ function jailBuild(){const r=newRoot('jail'),cols=[],wl=M('#9a9a96'),inn=M('#b9b
   const fx=(z,x1,x2)=>{for(let x=x1;x<=x2+.01;x+=3)box(r,.12,3,.12,x,1.5,z,post);box(r,x2-x1,2.8,.05,(x1+x2)/2,1.4,z,fm);box(r,x2-x1,.14,.14,(x1+x2)/2,3,z,post);};
   box(r,44,.1,36,40,.05,4,M('#85836f'));fz(62,-14,22);fx(22,18,62);fx(-14,18,62);fz(18,12,22);fz(18,-14,-12);
   cols.push([62,4,.2,18],[40,22,22,.2],[40,-14,22,.2],[18,17,.2,5],[18,-13,.2,1],[60,20,1.3,1.3]);
-  box(r,.25,3.4,.25,47,1.7,12,post);box(r,.1,1,1.6,47.5,3.2,12,wh);box(r,.5,.06,.5,48,2.9,12,M('#e44'));box(r,.08,.02,12,43,.12,10,wh);
+  box(r,.25,3.4,.25,53,1.7,12,post);box(r,.1,1,1.6,53.5,3.2,12,wh);box(r,.5,.06,.5,54,2.9,12,M('#e44'));box(r,.08,.02,12,49,.12,10,wh);jail.er=erRoom(r,cols,40,13,'The guard knocks two hours off your sentence.',()=>{jail.end=Math.max(tAbs+.5,jail.end-2);});
   [[29,-10.5],[29,16]].forEach(b=>{box(r,2.2,.12,.6,b[0],.5,b[1],wood);box(r,.12,.5,.5,b[0]-.9,.25,b[1],post);box(r,.12,.5,.5,b[0]+.9,.25,b[1],post);});
   box(r,1.6,.4,.6,50,.4,-9.5,M('#444'));box(r,2.4,.08,.08,50,1.1,-9.5,M('#999'));box(r,.1,.5,.5,48.9,1.1,-9.5,M('#222'));box(r,.1,.5,.5,51.1,1.1,-9.5,M('#222'));
   box(r,2,.1,.9,36,.8,-4,wood);box(r,.15,.8,.15,35.2,.4,-4.3,post);box(r,.15,.8,.15,36.8,.4,-3.7,post);
   box(r,2.4,6,2.4,60,3,20,M('#6a6e73'));box(r,3.6,.3,3.6,60,6.1,20,M('#2b2f33'));[[-1.6,-1.6],[1.6,-1.6],[-1.6,1.6],[1.6,1.6]].forEach(q=>box(r,.1,1.1,.1,60+q[0],6.7,20+q[1],post));box(r,3.8,.2,3.8,60,8,20,M('#2b2f33'));}
  jail.yd=[18,.5,.3,1.2];cols.push(jail.yd);jail.ydG=dynNode(r,18,0,.5);put(BABYLON.MeshBuilder.CreateBox('dynYD',{width:.2,height:2.5,depth:2.4},scene),jail.ydG,0,1.25,0,M('#8a2a2a'));jail.yo=0;
- finish(r);const o=reg('jail','Perry County Correctional',r,cols,[JAILX,JAILZ(),0],{noTree:40});jail.o=o;{const fx=c=>o.cols.find(q=>q[0]===c[0]&&q[1]===c[1]&&q[2]===c[2]&&q[3]===c[3])||c;jail.gates.forEach(g=>{g.col=fx(g.col);});jail.lobby=fx(jail.lobby);jail.yd=fx(jail.yd);}
+ finish(r);const o=reg('jail','Perry County Correctional',r,cols,[JAILX,JAILZ(),0],{noTree:40});jail.o=o;jail.er.fix(o);{const fx=c=>o.cols.find(q=>q[0]===c[0]&&q[1]===c[1]&&q[2]===c[2]&&q[3]===c[3])||c;jail.gates.forEach(g=>{g.col=fx(g.col);});jail.lobby=fx(jail.lobby);jail.yd=fx(jail.yd);}
  // people
  const guard=jailMan(wp(o,-12,-8.8)[0],wp(o,-12,-8.8)[1],0,'#1f4fb8',1);jail.guard=guard;
  const inm=[[-9,9,3.14,'Ray',['Keep your head down and the days go by.','They let us out for rec in the morning, afternoon and evening. Lockdown at night.','The guard sleeps like a rock around midnight. Not that I said anything.']],[3,9,3.14,'Big Dee',['Speeding? Everybody in here says it was just speeding.','Try the common room table. Folks leave things behind.']],[15,9,3.14,'Tommy',['I rolled a hay bale into a cruiser. Long story.','Nobody has dug out of here in years. Years.']],[-15,9,3.14,'Old Pete',['Hard to get out unless you wait. Real hard.','The wall behind my bunk is cold and thick.']],[-1,-8,1.5,'Marcus',['Cards? Nah. They took the deck.','Rec time ends at ten, then it is lights out.']],[1,-9.5,-1.5,'Walt',['I keep the TV on the farm channel.','You get used to the clanging.']],[12,-9,0,'Gus',['Nine hundred pushups today. Ask me tomorrow.','The bar is bolted in. Believe me, I checked.']]];
  jail.npcs=inm.map(v=>{const w=wp(o,v[0],v[1]);const n=jailMan(w[0],w[1],v[2],'#e8761a',0);return{n,name:v[3],lines:v[4],k:0};});
  // yard life
  {const rt=h=>{const x=h[0],z=h[1],p=[];if(z>4){const cx=[-15,-9,-3,3,9,15].reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a);p.push([cx,5.5],[cx,.5]);}else if(z<-3){const dx=[-12,0,12].reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a);p.push([dx,-4],[dx,.5]);}p.push([17,.5],[23,.5]);return p;};
-  const acts=[['sit',30,-10],['ball',45,10],['walk'],['sit',29,15.5],['lift',50,-8.6],['walk'],['push',38,2]],LA=[[24,-9],[56,-9],[56,16],[24,16]];
+  const acts=[['sit',30,-10],['ball',50,10],['walk'],['sit',29,15.5],['lift',50,-8.6],['walk'],['push',38,2]],LA=[[24,-9],[56,-9],[56,6],[24,6]];
   const ex={Ray:['Yard time is the only time the sun hits my face.'],'Big Dee':['Shoot some hoops with us, farm kid.','I have not missed a free throw since Tuesday.'],Tommy:['I walk laps. Forty a day. The fence is farther than it looks.'],'Old Pete':['Watch the tower guard. He never blinks in daylight.'],Marcus:['Bench press. Two plates. Do not bump the bar.'],Walt:['Laps the other way. Keeps the legs honest.'],Gus:['Pushups. You in?']};
   jail.npcs.forEach((q,i)=>{const v=inm[i],a=acts[i];q.home=[v[0],v[1]];q.l=[v[0],v[1]];q.out=rt(q.home);q.act=a[0];q.spot=a[0]==='walk'?(i===2?LA[0].slice():LA[2].slice()):[a[1],a[2]];q.loop=i===2?LA:LA.slice().reverse();q.pts=[];q.w=false;q.lines=q.lines.concat(ex[q.name]||[]);});
   const mkg=(lx,lz,loop)=>{const w=wp(o,lx,lz),n=jailMan(w[0],w[1],0,'#1f4fb8',1);return{n,l:[lx,lz],pts:[],loop,i:0};};
-  jail.pg=[mkg(30,-8,[[30,-8],[56,-8],[56,16],[30,16]]),mkg(-14,.5,[[-16,.5],[16,.5]])];
+  jail.pg=[mkg(30,-8,[[30,-8],[56,-8],[56,6],[30,6]]),mkg(-14,.5,[[-16,.5],[16,.5]])];
   {const w=wp(o,60,20),n=jailMan(w[0],w[1],0,'#1f4fb8',1);n.position.y=6;jail.tg=n;}}
  // actions
  const nearL=(lx,lz,r)=>()=>{if(!jail.on)return 1e9;const w=wp(o,lx,lz),d=Math.hypot(P.x-w[0],P.z-w[1]);return d<r?d:1e9;};
@@ -1417,10 +1417,42 @@ function jailLive(dt,rec,yc){const o=jail.o;if(!o||jail.cgt||!jail.pg)return;con
  const want=(rec||yc)&&yo?true:false;
  jail.npcs.forEach(q=>{if(want!==q.w){q.w=want;if(want){q.pts=q.out.map(a=>a.slice());q.pts.push(q.spot.slice());}else{q.pts=q.out.slice().reverse().map(a=>a.slice());q.pts.push(q.home.slice());}q.wi=0;}
   const mv=jMove(q.n,q,dt,1.7);let y=0;
-  if(!mv&&want){if(q.act==='walk'){q.pts=[q.loop[(q.wi++)%q.loop.length].slice()];}else if(q.act==='ball'){y=Math.abs(Math.sin(tt*6+q.l[0]))*.28;const w=wp(o,47,12);q.n.rotation.y=Math.atan2(w[0]-q.n.position.x,w[1]-q.n.position.z);}else if(q.act==='lift')y=Math.sin(tt*2)*.04;else if(q.act==='push')y=-.35+Math.abs(Math.sin(tt*3))*.3;else if(q.act==='sit')y=-.3;}
+  if(!mv&&want){if(q.act==='walk'){q.pts=[q.loop[(q.wi++)%q.loop.length].slice()];}else if(q.act==='ball'){y=Math.abs(Math.sin(tt*6+q.l[0]))*.28;const w=wp(o,53,12);q.n.rotation.y=Math.atan2(w[0]-q.n.position.x,w[1]-q.n.position.z);}else if(q.act==='lift')y=Math.sin(tt*2)*.04;else if(q.act==='push')y=-.35+Math.abs(Math.sin(tt*3))*.3;else if(q.act==='sit')y=-.3;}
   else if(mv)y=Math.abs(Math.sin(tt*7))*.04;
   q.n.position.y=y;});
  jail.npcs.concat(jail.pg).forEach(q=>{if(q.stg>0){q.stg-=dt;q.n.rotation.x=Math.sin(q.stg*22)*.45;}else if(q.n.rotation.x)q.n.rotation.x=0;});}
+
+/* ---------- escape rooms ---------- */
+var ers=[],erDone=0;
+function erRoom(r,cols,cx,cz,rewardTxt,rewardFn){const er={cx,cz,o:null,stage:0,pi:0,dial:[0,0,0],locked:0,done:0,give:0,dc:null,reward:rewardFn,rtxt:rewardTxt};ers.push(er);
+ const wl=M('#8a7a9a'),fl=M('#5a5262'),rf=M('#4a3f58'),b=(w,h,d,x,y,z,c)=>box(r,w,h,d,cx+x,y,cz+z,c);
+ er.reset=()=>{const cs=['Blue','Green','Red'],wd={Blue:'the sky',Green:'a leaf',Red:'a flame'};for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cs[i],cs[j]]=[cs[j],cs[i]];}er.order=cs;er.riddle='Touch '+wd[cs[0]]+', then '+wd[cs[1]]+', then '+wd[cs[2]]+'.';er.code=[1+Math.floor(Math.random()*9),Math.floor(Math.random()*10),Math.floor(Math.random()*10)];er.stage=0;er.pi=0;er.dial=[0,0,0];er.give=0;er.done=0;if(er.lamp)er.lamp.material=M('#c22',{e:'#a00'});};
+ b(10,.1,10,0,.07,0,fl);b(10.6,.3,10.6,0,3.15,0,rf);
+ wallH(r,cols,cx-5,cx+5,cz-5,3,.3,wl,[[cx,1.8,2.4]]);wallH(r,cols,cx-5,cx+5,cz+5,3,.3,wl);wallV(r,cols,cz-5,cz+5,cx-5,3,.3,wl);wallV(r,cols,cz-5,cz+5,cx+5,3,.3,wl);
+ b(2.2,.25,.3,0,2.6,-5.05,M('#6a3fa0'));
+ b(.05,1,1.4,-4.8,1.8,0,M('#e8d8a0'));b(.04,.7,1,-4.78,1.8,0,M('#7a5a35'));
+ [['#d33',-2],['#36d',0],['#3b3',2]].forEach(q=>b(.12,.35,.35,4.8,1.3,q[1],M(q[0],{e:q[0]})));
+ er.lampNode=dynNode(r,cx+4.8,2.3,cz);er.lamp=BABYLON.MeshBuilder.CreateBox('dynErL',{width:.1,height:.3,depth:.3},scene);er.lamp.parent=er.lampNode;er.lamp.isPickable=false;
+ b(1.6,1,.5,-2,.5,4.4,M('#6a4a2a'));b(.3,.1,.05,-2,.7,4.1,M('#c9a24a'));
+ b(2.2,1.3,.7,2,.65,4.4,M('#2a2d33'));[1.2,2,2.8].forEach(x=>b(.35,.35,.1,x,1.0,4.02,M('#c9c9c9')));
+ er.door=dynNode(r,cx,0,cz-5);put(BABYLON.MeshBuilder.CreateBox('dynErD',{width:1.8,height:2.4,depth:.18},scene),er.door,0,1.2,0,M('#6a3fa0'));er.door.setEnabled(false);
+ er.dc=[cx,cz-5,.9,.2];cols.push(er.dc);cols.pop();
+ er.fix=o=>{er.o=o;const q=o.cols.find(c=>c[0]===er.dc[0]&&c[1]===er.dc[1]&&c[2]===er.dc[2]&&c[3]===er.dc[3]);er.dcr=q||null;};
+ er.loc=()=>{const o=er.o,w0=wp(o,0,0),w1=wp(o,1,0),w2=wp(o,0,1),dx=P.x-w0[0],dz=P.z-w0[1];return [dx*(w1[0]-w0[0])+dz*(w1[1]-w0[1])-cx,dx*(w2[0]-w0[0])+dz*(w2[1]-w0[1])-cz];};
+ const nl=(lx,lz,rad)=>()=>{if(mode!=='walk'||!er.o||jr.on||tw.on)return 1e9;const l=er.loc(),d=Math.hypot(l[0]-lx,l[1]-lz);return d<rad?d:1e9;};
+ const lamp=(c)=>{er.lamp.material=M(c,{e:c});};
+ er.setLock=on=>{er.locked=on?1:0;er.door.setEnabled(!!on);if(er.dcr){const k=er.o.cols.indexOf(er.dcr);if(on&&k<0)er.o.cols.push(er.dcr);if(!on&&k>=0)er.o.cols.splice(k,1);}};
+ A(nl(-4,0,2.4),()=>'Read the poster',()=>toast('The poster reads: "'+er.riddle+'"',5000));
+ [['Red',-2],['Blue',0],['Green',2]].forEach(q=>A(nl(4,q[1],1.0),()=>'Press the '+q[0].toLowerCase()+' button',()=>{if(er.stage>0)return toast('The buttons are dead. The lamp is green.',2200);try{AU.tick();}catch(e){}if(er.order[er.pi]===q[0]){er.pi++;if(er.pi>=3){er.stage=1;lamp('#2c2');toast('The lamp turns green. Something clicks open near the bookshelf.',4000);}else toast('Click.',1200);}else{er.pi=0;lamp('#c22');try{AU.thud();}catch(e){}toast('Buzz. Wrong order. Start again.',2500);}}));
+ A(nl(-2,3.6,1.6),()=>er.stage<1?'The drawer is locked':er.stage===1?'Open the drawer':'The drawer is empty',()=>{if(er.stage<1)return toast('Locked. Something in the room opens it.',2500);if(er.stage===1){er.stage=2;toast('A sticky note in the drawer: "Safe code: '+er.code.join('-')+'"',7000);}else toast('Safe code: '+er.code.join('-'),4000);});
+ [1.2,2,2.8].forEach((x,i)=>A(nl(x,3.5,.45),()=>er.stage<3?'Safe dial '+(i+1)+' (showing '+er.dial[i]+')':'The safe is open',()=>{if(er.stage>=3)return;er.dial[i]=(er.dial[i]+1)%10;try{AU.tick();}catch(e){}if(er.stage>=2&&er.dial.every((v,k)=>v===er.code[k])){er.stage=3;toast('The safe swings open. Inside: a brass key.',4500);}else toast('Dial '+(i+1)+': '+er.dial[i],900);}));
+ A(nl(0,-3.8,2.4),()=>{if(!er.locked)return '';return er.stage>=3?'Unlock the door with the brass key':'The door is locked (press E 6 times for staff override)';},()=>{if(!er.locked)return;if(er.stage>=3){er.setLock(false);er.done=1;toast('The door opens. Escape room cleared! '+er.rtxt,5000);try{er.reward();}catch(e){}return;}er.give++;if(er.give>=6){er.setLock(false);er.done=2;toast('Staff override: the door opens. No prize for that one.',4000);}else toast('Locked tight. Look around: the poster, the buttons, the bookshelf and the safe.',3000);});
+ er.reset();return er;}
+function erUpdate(er,dt){const o=er.o;if(!o||mode!=='walk')return;const l=er.loc(),inside=Math.abs(l[0])<4.2&&l[1]>-4&&l[1]<4.5;
+ if(inside&&!er.locked&&!er.done&&!er.ent){er.ent=1;er.setLock(true);toast('The door slams shut behind you. Escape room! Find a way out.',4500);try{AU.thud();}catch(e){}}
+ if(!inside&&(l[1]<-6.5||Math.abs(l[0])>7||l[1]>7)){er.ent=0;if(er.done){er.reset();}}}
+function erInit(){erDone=1;const r=newRoot('erhwy'),cols=[],er=erRoom(r,cols,0,0,'+$60.',()=>{inv.money+=60;});finish(r);const o=reg('erhwy','Highway escape room',r,cols,[300,hwyZ(300)+45,0],{noTree:16});er.fix(o);
+ {const rr=newRoot('erhwyS');box(rr,.4,3,.4,-8,1.5,-12,M('#6a4a2a'));box(rr,3.2,1.1,.2,-8,3,-12,M('#6a3fa0'));box(rr,2.8,.7,.1,-8,3,-12.12,M('#f1e8c9'));finish(rr);const o2=reg('erhwys','Escape room sign',rr,[],[300,hwyZ(300)+45,0],{noTree:1});}}
 /* ---------- crashes into traffic ---------- */
 function crashUpdate(dt){if(mode!=='drive'||!cur||cur===objs.ebike)return;const v=cur;dep.cr=dep.cr||[];
  for(const c of cars){if(!c.n||tClock<(c._ck||0))continue;const q=c.n.position,d=Math.hypot(q.x-v.x,q.z-v.z);if(d<2.9&&(Math.abs(v.sp)>3||c.v>3)){c._ck=tClock+4;v.sp*=-.3;dep.cr.push(tClock);try{AU.thud();}catch(e){}toast('Crash! You hit a car.',1800);}}
@@ -1610,7 +1642,7 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyQ'||/INPUT|TEX
 var flMode=0;function flCycle(){flMode=(flMode+1)%3;const b=$('bFlash');if(b)b.textContent='Flashlight: '+['auto','on','off'][flMode];toast('Flashlight: '+['auto (on at night)','on','off'][flMode],1500);}
 document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyF'||mode!=='walk'||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;flCycle();});
 /* ---------- update check ---------- */
-const VER=62;
+const VER=63;
 (function(){const chk=()=>{try{if(location.protocol==='file:')return;fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/Real Farm Sim v(\d+) - Rome/.exec(t);if(m&&+m[1]>VER&&!document.getElementById('updbar')){const d=document.createElement('div');d.id='updbar';d.textContent='New version v'+m[1]+' is ready. Tap here to reload.';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#e8a21c;color:#222;padding:10px 16px;border-radius:10px;font:600 15px sans-serif;cursor:pointer';d.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());};document.body.appendChild(d);}}).catch(()=>{});}catch(e){}};setTimeout(chk,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});})();
 /* ---------- bubbler ---------- */
 function bubUpdate(dt){const o=objs.pond;if(!o||!o.bub||o.dead||o.hidden)return;const B=o.bub,up=B.on&&o.lvl>.5;
@@ -1904,7 +1936,7 @@ function buildTraffic(){const cols=['#b3402b','#2f5da8','#e8e4da','#3a3d40','#d8
   bx(1.8,.7,4.4,0,.65,0,c);bx(1.6,.6,suv?2.8:2.2,0,1.25,suv?-.3:-.2,c);bx(1.62,.4,suv?2.6:2,0,1.28,suv?-.3:-.2,'#3a4a5a');for(const x of[-.9,.9])for(const z of[-1.4,1.4])bx(.25,.6,.6,x,.3,z,'#1a1a1a');
   cars.push({n,s:Math.random()*total,dir:i%2?1:-1,v:13+Math.random()*16,lane:7.6});}}
 function anim3(dt){
- if(undoSt.last===null&&objs.house)undoBase();utvHomeInit();hayUpdate(dt);wxUpdate(dt);secUpdate(dt);if(!pgs.on&&objs.hangar&&cats.on)pgInit();if(pgs.on)pgs.th.forEach(c=>c.setEnabled(pgDay()));
+ if(undoSt.last===null&&objs.house)undoBase();utvHomeInit();if(!erDone&&objs.house&&objs.barn)erInit();ers.forEach(e=>erUpdate(e,dt));hayUpdate(dt);wxUpdate(dt);secUpdate(dt);if(!pgs.on&&objs.hangar&&cats.on)pgInit();if(pgs.on)pgs.th.forEach(c=>c.setEnabled(pgDay()));
  hhUpdate(dt);depUpdate(dt);crashUpdate(dt);jailUpdate(dt);huntUpdate(dt);torUpdate(dt);catsUpdate(dt);bubUpdate(dt);birdsUpdate(dt);
  if(barge.n){barge.x+=barge.dir*3.6*dt;if(barge.x>2800)barge.dir=-1;if(barge.x<-2800)barge.dir=1;barge.n.position.set(barge.x,0,riverMidZ(barge.x)+(barge.dir>0?60:-60));barge.n.rotation.y=barge.dir>0?0:Math.PI;
   if(!anim3.bh)anim3.bh=0;anim3.bh-=dt;if(anim3.bh<=0){anim3.bh=40+Math.random()*60;try{const d=Math.hypot(P.x-barge.x,P.z-barge.n.position.z);if(d<1400)AU.horn(Math.max(.1,1-d/1400));}catch(e){}}}
@@ -2443,7 +2475,7 @@ function vrUpdate(dt){if(!vr.on)return;const wr=a=>{while(a>Math.PI)a-=2*Math.PI
 scene.onBeforeRenderObservable.add(()=>{if(!vr.on)return;const t=cam.getTarget(),pos=cam.position,f=t.subtract(pos).normalize(),r=V3.Cross(V3.Up(),f).normalize();
  for(const [c,sd] of[[vrL,-1],[vrR,1]]){c.position.copyFrom(pos).addInPlace(r.scale(sd*.032));c.setTarget(c.position.add(f.scale(10)));}});
 engine.runRenderLoop(()=>scene.render());
-window.G={getLock:()=>shLock,tor,torStart,hunt,huntStart,impound,utvHome,tw,jr,gmStart,gmStep,gmDraw,jail,jailStart,depMenu,hay,hayQ,undoDo,undoSt,undoCommit,sec,secToggle,secSel,wx,wxPick,snowAt,pgs,sk,bf,wp,hwyZ,dep,depStart,cats,catsInit,hhS:hwyS,hh,hhStart,hhNearHwy,cars,hovS:()=>hovS,hovInit,startHov,hov,hovAway,mudAt,mudInit,mudP:()=>mudP,gm:()=>gm,gIn,nearTree,fellTree,lt,logs,falling,felled,mowMeadows,customs,fm,BABYLON,cf,tvNext,hwyZ,setHour:h=>{hour=h;},tvNext,AU,rcJump,startRC,sk,toast,objs,P,rcs,scene,acts,GOALS,inv,cub,coon,customs,mowAt,goal,setMode:m=>{mode=m;},tilesDone:()=>tilesDone,trees:()=>treeData.length};
+window.G={ers,getLock:()=>shLock,tor,torStart,hunt,huntStart,impound,utvHome,tw,jr,gmStart,gmStep,gmDraw,jail,jailStart,depMenu,hay,hayQ,undoDo,undoSt,undoCommit,sec,secToggle,secSel,wx,wxPick,snowAt,pgs,sk,bf,wp,hwyZ,dep,depStart,cats,catsInit,hhS:hwyS,hh,hhStart,hhNearHwy,cars,hovS:()=>hovS,hovInit,startHov,hov,hovAway,mudAt,mudInit,mudP:()=>mudP,gm:()=>gm,gIn,nearTree,fellTree,lt,logs,falling,felled,mowMeadows,customs,fm,BABYLON,cf,tvNext,hwyZ,setHour:h=>{hour=h;},tvNext,AU,rcJump,startRC,sk,toast,objs,P,rcs,scene,acts,GOALS,inv,cub,coon,customs,mowAt,goal,setMode:m=>{mode=m;},tilesDone:()=>tilesDone,trees:()=>treeData.length};
 }
 </script>
 <script>
