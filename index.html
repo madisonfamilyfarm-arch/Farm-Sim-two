@@ -77,14 +77,14 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 </div>
 <div id="btns">
  <div class="row hide" id="rcrow"><div class="btn" id="bThrU">Thr +</div><div class="btn" id="bThrD">Thr -</div><div class="btn" id="bInv">Invert</div><div class="btn" id="bView">View</div><div class="btn" id="bJump">Jump</div></div>
- <div class="row"><div class="btn" id="bSeason">Season</div><div class="btn" id="bTraf">Traffic: on</div><div class="btn" id="bSec">Cameras</div><div class="btn" id="bFlash">Flashlight: auto</div><div class="btn" id="bFork" style="display:none">Forks up/down</div><div class="btn" id="bEng" style="display:none">Engine: on</div><div class="btn" id="bLim" style="display:none">Speed limiter: off</div><div class="btn" id="bPunch" style="display:none">Punch</div><div class="btn" id="bMP">Multiplayer</div><div class="btn" id="bMPs" style="display:none">Lights: off</div><div class="btn" id="bSecN" style="display:none">Next camera</div><div class="btn" id="bTime">Time x1</div><div class="btn act" id="bGetOff" style="display:none">Get off</div><div class="btn" id="bGrab">Move</div><div class="btn" id="bPause">Pause</div><div class="btn" id="bLook">Arrows up/down: inverted</div><div class="btn" id="b4wd" style="display:none">4WD: off</div><div class="btn" id="bLights" style="display:none">Lights: auto</div><div class="btn" id="bBeam" style="display:none">Beam: 3/5</div><div class="btn" id="bMonV" style="display:none">Monitor: Sonar</div><div class="btn" id="bMonS" style="display:none">Monitor: large</div><div class="btn" id="bVR">VR mode</div><div class="btn" id="bSprint">Sprint: off</div><div class="btn" id="bSound">Sound: on</div><div class="btn" id="bMap">Build</div></div>
+ <div class="row"><div class="btn" id="bSeason">Season</div><div class="btn" id="bTraf">Traffic: on</div><div class="btn" id="bRec">Record 360</div><div class="btn" id="bSec">Cameras</div><div class="btn" id="bFlash">Flashlight: auto</div><div class="btn" id="bFork" style="display:none">Forks up/down</div><div class="btn" id="bEng" style="display:none">Engine: on</div><div class="btn" id="bLim" style="display:none">Speed limiter: off</div><div class="btn" id="bPunch" style="display:none">Punch</div><div class="btn" id="bMP">Multiplayer</div><div class="btn" id="bMPs" style="display:none">Lights: off</div><div class="btn" id="bSecN" style="display:none">Next camera</div><div class="btn" id="bTime">Time x1</div><div class="btn act" id="bGetOff" style="display:none">Get off</div><div class="btn" id="bGrab">Move</div><div class="btn" id="bPause">Pause</div><div class="btn" id="bLook">Arrows up/down: inverted</div><div class="btn" id="b4wd" style="display:none">4WD: off</div><div class="btn" id="bLights" style="display:none">Lights: auto</div><div class="btn" id="bBeam" style="display:none">Beam: 3/5</div><div class="btn" id="bMonV" style="display:none">Monitor: Sonar</div><div class="btn" id="bMonS" style="display:none">Monitor: large</div><div class="btn" id="bVR">VR mode</div><div class="btn" id="bSprint">Sprint: off</div><div class="btn" id="bSound">Sound: on</div><div class="btn" id="bMap">Build</div></div>
  <div class="btn act" id="bAct">Action</div>
  <div id="gpad" style="display:none;position:fixed;left:10px;bottom:70px;z-index:30;gap:8px;align-items:center"><div class="btn" id="gL">Left</div><div style="display:flex;flex-direction:column;gap:8px"><div class="btn" id="gU">Up</div><div class="btn" id="gD">Down</div></div><div class="btn" id="gR">Right</div><div class="btn" id="gX">Quit</div></div>
 </div>
 <div id="pauseov" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.72);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:system-ui"><div style="font-size:30px;font-weight:700">Paused</div><div class="btn act" id="pauseGo" style="min-width:140px;font-size:18px">Resume</div><div style="font-size:13px;opacity:.7">Esc or P also resumes</div></div>
 <div id="hhmenu" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:rgba(14,24,18,.92);color:#fff;padding:16px 18px;border-radius:14px;min-width:240px;max-height:80vh;overflow:auto;font-family:system-ui"></div>
 <div id="load"><h1>Real Farm Sim</h1>
- <p>Real Farm Sim v72 - Rome, Indiana</p>
+ <p>Real Farm Sim v73 - Rome, Indiana</p>
  <p id="loadmsg">Loading satellite imagery...</p>
  <p style="font-size:12px;opacity:.75">Walk: WASD / left thumb. Look: mouse / right thumb. Shift: run. E or Action: do things. Arrow keys: left and right turn the view, up and down look up and down (in vehicles and aircraft, up and down are throttle or climb). Computer keys: Z sprint toggle, 4 four-wheel drive, H headlights, B beam, X time, N sound, C and O fishing monitor, V camera. M or Build: move, resize, recolor and add buildings. Walk into the house, barn, hangar and shed. T: season. Space: brake.</p>
  <button id="go" class="hide">Start</button></div>
@@ -1338,7 +1338,7 @@ function impVeh(){let b=null,bd=14;for(const k in objs){const v=objs[k];if(v&&v.
 function utvHomeInit(){if(utvDone||!objs.barn||!objs.utv||!objs.house)return;utvDone=1;A(()=>{if(mode!=='walk')return 1e9;const v=impVeh();return v?Math.hypot(P.x-v.home[0],P.z-v.home[1])-3:1e9;},()=>{const v=impVeh();return v?'Pay the $40 impound fee to get the '+(v.name||'vehicle')+' back':'';},()=>{const v=impVeh();if(!v)return;if(inv.money<40)return toast('You need $40 to get it out of impound.');inv.money-=40;v.imp=0;v.hidden=false;v.x=v.home[0];v.z=v.home[1];v.rot=v.home[2];applyObj(v);toast('Fee paid: -$40. Your vehicle is back.',3500);});const u=objs.utv;{const h=utvHome();if(h){u.x=h[0];u.z=h[1];u.rot=h[2];applyObj(u);}}}
 function impound(v){if(!v||v===objs.ebike||!v.label)return '';let id=Object.keys(objs).find(k=>objs[k]===v),L=id&&DEFAULT_LAYOUT.objs[id],x,z,r,where='to its parking spot';if(L){x=L[0];z=L[1];r=L[2]||0;}else{x=v.def[0];z=v.def[1];r=v.def[2]||0;}
  if(v===objs.utv){const h=utvHome();if(h){x=h[0];z=h[1];r=h[2];where='to the barn';}}
- v.x=x;v.z=z;v.rot=r;v.sp=0;v.imp=1;v.home=[x,z,r];v.hidden=true;applyObj(v);const nm=(v.name||id||'vehicle').replace(/^The /,'');return ' Your '+nm+' is impounded. Pay the $40 fee at its '+(v===objs.utv?'spot in the barn':'parking pad')+' to get it back.';}
+ v.x=x;v.z=z;v.rot=r;v.sp=0;v.imp=1;v.home=[x,z,r];v.hidden=false;applyObj(v);const nm=(v.name||id||'vehicle').replace(/^The /,'');return ' Your '+nm+' is impounded. Pay the $40 fee at its '+(v===objs.utv?'spot in the barn':'parking pad')+' to get it back.';}
 function inBld(){for(const k of['house','barn','hangar']){const o=objs[k];if(o&&Math.hypot(P.x-o.x,P.z-o.z)<(k==='house'?7:9))return k;}return '';}
 function sirenStep(o,dt,vol){o.sm=(o.sm||0)+dt;o.sq=(o.sq||0)-dt;if(o.sq>0)return;const ph=Math.floor(o.sm/5)%3;try{if(ph===0){o.sq=.9;o.up=!o.up;AU.tone(o.up?620:1450,o.up?1450:620,.9,vol*.7,'sawtooth');}else if(ph===1){o.sq=.17;AU.tone(750,1600,.16,vol*.7,'sawtooth');}else{o.sq=.46;o.hl=!o.hl;const f=o.hl?960:720;AU.tone(f,f,.45,vol*.6,'square');}}catch(e){}}
 function huntStart(){if(!hunt.n)hunt.n=depBuild();Object.assign(hunt,{on:1,delay:50,end:tAbs+6,x:JAILX-40,z:hwyZ(JAILX-40),h:-Math.PI/2,fl:0,rt:0,jx:0,jz:0,seen:0,srch:0,bed:0,sir:0,warn:0});hunt.n.setEnabled(false);toast('You have 50 seconds before the deputy comes looking. Stay away from the tower, flag down a ride on the highway, or hide.',8000);}
@@ -1512,11 +1512,12 @@ function jailLive(dt,rec,yc){const o=jail.o;if(!o||jail.cgt||!jail.pg)return;con
 var ers=[],erDone=0;
 function erRoom(r,cols,cx,cz,rewardTxt,rewardFn){const er={cx,cz,o:null,stage:0,pi:0,dial:[0,0,0],locked:0,done:0,give:0,dc:null,reward:rewardFn,rtxt:rewardTxt};ers.push(er);
  const wl=M('#8a7a9a'),fl=M('#5a5262'),rf=M('#4a3f58'),b=(w,h,d,x,y,z,c)=>box(r,w,h,d,cx+x,y,cz+z,c);
- er.reset=()=>{const cs=['Blue','Green','Red'],wd={Blue:'the sky',Green:'a leaf',Red:'a flame'};for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cs[i],cs[j]]=[cs[j],cs[i]];}er.order=cs;er.riddle='Touch '+wd[cs[0]]+', then '+wd[cs[1]]+', then '+wd[cs[2]]+'.';er.code=[1+Math.floor(Math.random()*9),Math.floor(Math.random()*10),Math.floor(Math.random()*10)];er.stage=0;er.pi=0;er.dial=[0,0,0];er.give=0;er.done=0;if(er.lamp)er.lamp.material=M('#c22',{e:'#a00'});};
+ er.reset=()=>{const cs=['Blue','Green','Red'],wd={Blue:'the sky',Green:'a leaf',Red:'a flame'};for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cs[i],cs[j]]=[cs[j],cs[i]];}er.order=cs;er.riddle='Touch '+wd[cs[0]]+', then '+wd[cs[1]]+', then '+wd[cs[2]]+'.';er.code=[1+Math.floor(Math.random()*9),Math.floor(Math.random()*10),1+Math.floor(Math.random()*9)];er.dir=Math.random()<.5?0:1;er.bi=0;er.s2=0;er.clkM=10+Math.floor(Math.random()*49);er.hint=0;er.tin=0;er.stage=0;er.pi=0;er.dial=[0,0,0];er.give=0;er.done=0;if(er.lamp)er.lamp.material=M('#c22',{e:'#a00'});};
  b(10,.1,10,0,.07,0,fl);b(10.6,.3,10.6,0,3.15,0,rf);
  wallH(r,cols,cx-5,cx+5,cz-5,3,.3,wl,[[cx,1.8,2.4]]);wallH(r,cols,cx-5,cx+5,cz+5,3,.3,wl);wallV(r,cols,cz-5,cz+5,cx-5,3,.3,wl);wallV(r,cols,cz-5,cz+5,cx+5,3,.3,wl);
  b(2.2,.25,.3,0,2.6,-5.05,M('#6a3fa0'));
  b(.05,1,1.4,-4.8,1.8,0,M('#e8d8a0'));b(.04,.7,1,-4.78,1.8,0,M('#7a5a35'));
+  b(.5,2.2,1.9,-4.7,1.1,-3.2,M('#5a3d28'));[['#c33',.5,-3.75],['#36c',.35,-3.2],['#3a3',.22,-2.65]].forEach(q=>b(.3,q[1],.3,-4.4,1.7+q[1]/2-.25,q[2],M(q[0])));b(3.4,.02,2.4,0,.14,0,M('#8a3a3a'));b(.05,.9,.9,4.8,2.1,-3.8,M('#e8e4d8'));b(.04,.7,.1,4.77,2.1,-3.8,M('#222'));b(.04,.1,.4,4.77,2.1,-3.65,M('#222'));
  [['#d33',-2],['#36d',0],['#3b3',2]].forEach(q=>b(.12,.35,.35,4.8,1.3,q[1],M(q[0],{e:q[0]})));
  er.lampNode=dynNode(r,cx+4.8,2.3,cz);er.lamp=BABYLON.MeshBuilder.CreateBox('dynErL',{width:.1,height:.3,depth:.3},scene);er.lamp.parent=er.lampNode;er.lamp.isPickable=false;
  b(1.6,1,.5,-2,.5,4.4,M('#6a4a2a'));b(.3,.1,.05,-2,.7,4.1,M('#c9a24a'));
@@ -1530,13 +1531,17 @@ function erRoom(r,cols,cx,cz,rewardTxt,rewardFn){const er={cx,cz,o:null,stage:0,
  er.setLock=on=>{er.locked=on?1:0;er.door.setEnabled(!!on);if(er.dcr){const k=er.o.cols.indexOf(er.dcr);if(on&&k<0)er.o.cols.push(er.dcr);if(!on&&k>=0)er.o.cols.splice(k,1);}};
  A(nl(-4,0,2.4),()=>'Read the poster',()=>toast('The poster reads: "'+er.riddle+'"',5000));
  [['Red',-2],['Blue',0],['Green',2]].forEach(q=>A(nl(4,q[1],1.0),()=>'Press the '+q[0].toLowerCase()+' button',()=>{if(er.stage>0)return toast('The buttons are dead. The lamp is green.',2200);try{AU.tick();}catch(e){}if(er.order[er.pi]===q[0]){er.pi++;if(er.pi>=3){er.stage=1;lamp('#2c2');toast('The lamp turns green. Something clicks open near the bookshelf.',4000);}else toast('Click.',1200);}else{er.pi=0;lamp('#c22');try{AU.thud();}catch(e){}toast('Buzz. Wrong order. Start again.',2500);}}));
- A(nl(-2,3.6,1.6),()=>er.stage<1?'The drawer is locked':er.stage===1?'Open the drawer':'The drawer is empty',()=>{if(er.stage<1)return toast('Locked. Something in the room opens it.',2500);if(er.stage===1){er.stage=2;toast('A sticky note in the drawer: "Safe code: '+er.code.join('-')+'"',7000);}else toast('Safe code: '+er.code.join('-'),4000);});
+ A(nl(-2,3.6,1.6),()=>er.stage<1?'The drawer is locked':er.stage===1?'Open the drawer':'The drawer is empty',()=>{if(er.stage<1)return toast('Locked. Something in the room opens it.',2500);if(er.stage===1){er.stage=2;toast('A sticky note in the drawer: "Safe code: '+er.code[0]+' - ? - ?. The second number is in the bookshelf. Pull the books from '+(er.dir?'shortest to tallest':'tallest to shortest')+'. The third is on the clock."',9000);}else toast('Note: code '+er.code[0]+' - ? - ?. Books: '+(er.dir?'shortest to tallest':'tallest to shortest')+'. Third number: the clock.',6000);});
+ [['Red',-3.75,.5],['Blue',-3.2,.35],['Green',-2.65,.22]].forEach(q=>A(nl(-4.4,q[1],.6),()=>er.s2?'The bookshelf panel is open':'Pull the '+q[0].toLowerCase()+' book',()=>{if(er.s2)return toast('Behind the panel: a scratched number '+er.code[1]+'.',3500);if(er.stage<2)return toast('The books are jammed. Maybe something in the room explains them.',3000);const h={Red:3,Blue:2,Green:1},seq=er.dir?[1,2,3]:[3,2,1];if(h[q[0]]===seq[er.bi]){er.bi++;if(er.bi>=3){er.s2=1;toast('A hidden panel slides open. A number is scratched inside: '+er.code[1]+'.',6000);}else toast('Click.',1200);}else{er.bi=0;try{AU.thud();}catch(e){}toast('The books shuffle back into place. Try again.',2500);}}));
+ A(nl(4.4,-3.8,1.6),()=>'Look at the clock',()=>toast('The clock is stopped at '+er.code[2]+':'+String(er.clkM).padStart(2,'0')+'. Someone wanted you to notice the hour.',5000));
+ A(nl(0,0,1.8),()=>er.locked?'Ask the speaker for a hint':'',()=>{const hs=['A speaker crackles: Start with the poster and the colored buttons.','The speaker whispers: After the lamp turns green, try the drawer by the safe.','The speaker: The drawer note explains the books. The clock gives the last digit.','The speaker: Enter the code on the three dials by the safe, then use the brass key on the door.'];const k=Math.min(er.stage,3);er.hint++;toast(hs[k],5000);});
  [1.2,2,2.8].forEach((x,i)=>A(nl(x,3.5,.45),()=>er.stage<3?'Safe dial '+(i+1)+' (showing '+er.dial[i]+')':'The safe is open',()=>{if(er.stage>=3)return;er.dial[i]=(er.dial[i]+1)%10;try{AU.tick();}catch(e){}if(er.stage>=2&&er.dial.every((v,k)=>v===er.code[k])){er.stage=3;toast('The safe swings open. Inside: a brass key.',4500);}else toast('Dial '+(i+1)+': '+er.dial[i],900);}));
- A(nl(0,-3.8,2.4),()=>{if(!er.locked)return '';return er.stage>=3?'Unlock the door with the brass key':'The door is locked (press E 6 times for staff override)';},()=>{if(!er.locked)return;if(er.stage>=3){er.setLock(false);er.done=1;toast('The door opens. Escape room cleared! '+er.rtxt,5000);try{er.reward();}catch(e){}return;}er.give++;if(er.give>=6){er.setLock(false);er.done=2;toast('Staff override: the door opens. No prize for that one.',4000);}else toast('Locked tight. Look around: the poster, the buttons, the bookshelf and the safe.',3000);});
+ A(nl(0,-3.8,2.4),()=>{if(!er.locked)return '';return er.stage>=3?'Unlock the door with the brass key':'The door is locked (emergency override: press E 25 times)';},()=>{if(!er.locked)return;if(er.stage>=3){er.setLock(false);er.done=1;toast('The door opens. Escape room cleared! '+er.rtxt,5000);try{er.reward();}catch(e){}return;}er.give++;if(er.give>=25){er.setLock(false);er.done=2;toast('Staff override: the door opens. No prize for that one.',4000);}else toast('Locked tight. Look around: the poster, buttons, bookshelf, clock and safe.',3000);});
  er.reset();return er;}
 function erUpdate(er,dt){const o=er.o;if(!o||mode!=='walk')return;const l=er.loc(),inside=Math.abs(l[0])<4.2&&l[1]>-4&&l[1]<4.5;
- if(inside&&!er.locked&&!er.done&&!er.ent){er.ent=1;er.setLock(true);toast('The door slams shut behind you. Escape room! Find a way out.',4500);try{AU.thud();}catch(e){}}
- if(!inside&&(l[1]<-6.5||Math.abs(l[0])>7||l[1]>7)){er.ent=0;if(er.done){er.reset();}}}
+ if(er.locked){const lx=Math.max(-4.55,Math.min(4.55,l[0])),lz=Math.max(-4.55,Math.min(4.55,l[1]));if(lx!==l[0]||lz!==l[1]){const w=wp(o,er.cx+lx,er.cz+lz);P.x=w[0];P.z=w[1];}er.tin=(er.tin||0)+dt;if(er.tin>240&&!er.hintOffered){er.hintOffered=1;toast('Stuck? Walk to the middle of the room and ask the speaker for a hint.',5000);}}
+ if(inside&&!er.locked&&!er.done&&!er.ent){er.ent=1;er.setLock(true);toast('The door slams shut and locks behind you. You are stuck in. Solve the room to get out.',5500);try{AU.thud();}catch(e){}}
+ if(!inside&&(l[1]<-6.5||Math.abs(l[0])>7||l[1]>7)){er.ent=0;if(er.done){er.reset();er.hintOffered=0;}}}
 function erInit(){erDone=1;const r=newRoot('erhwy'),cols=[],er=erRoom(r,cols,0,0,'+$60.',()=>{inv.money+=60;});finish(r);const o=reg('erhwy','Highway escape room',r,cols,[300,hwyZ(300)+45,0],{noTree:16});er.fix(o);
  {const rr=newRoot('erhwyS');box(rr,.4,3,.4,-8,1.5,-12,M('#6a4a2a'));box(rr,3.2,1.1,.2,-8,3,-12,M('#6a3fa0'));box(rr,2.8,.7,.1,-8,3,-12.12,M('#f1e8c9'));finish(rr);const o2=reg('erhwys','Escape room sign',rr,[],[300,hwyZ(300)+45,0],{noTree:1});}}
 
@@ -1775,7 +1780,7 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyQ'||/INPUT|TEX
 var flMode=0;function flCycle(){flMode=(flMode+1)%3;const b=$('bFlash');if(b)b.textContent='Flashlight: '+['auto','on','off'][flMode];toast('Flashlight: '+['auto (on at night)','on','off'][flMode],1500);}
 document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyF'||mode!=='walk'||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;flCycle();});
 /* ---------- update check ---------- */
-const VER=72;
+const VER=73;
 (function(){const chk=()=>{try{if(location.protocol==='file:')return;fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/Real Farm Sim v(\d+) - Rome/.exec(t);if(m&&+m[1]>VER&&!document.getElementById('updbar')){const d=document.createElement('div');d.id='updbar';d.textContent='New version v'+m[1]+' is ready. Tap here to reload.';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#e8a21c;color:#222;padding:10px 16px;border-radius:10px;font:600 15px sans-serif;cursor:pointer';d.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());};document.body.appendChild(d);}}).catch(()=>{});}catch(e){}};setTimeout(chk,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});})();
 /* ---------- bubbler ---------- */
 function bubUpdate(dt){const o=objs.pond;if(!o||!o.bub||o.dead||o.hidden)return;const B=o.bub,up=B.on&&o.lvl>.5;
@@ -2448,7 +2453,7 @@ $('cT').oninput=()=>{if(mapSel&&!mapSel.custom)tintObj(mapSel,$('cT').value==='#
 $('mAdd').onclick=()=>{const am=$('addmenu');am.style.display=am.style.display==='flex'?'none':'flex';};
 $('mDel').onclick=()=>{const o=mapSel;if(!o)return toast('Tap a building label first.');
  if(o.custom){o.dead=true;(o.bees||[]).forEach(b=>b.m.dispose());o.root.dispose();delete objs[o.id];customs.splice(customs.indexOf(o.custom),1);mapSel=null;refreshLabs();syncPanel();toast('Removed.');}
- else{o.hidden=!o.hidden;applyObj(o);syncPanel();toast(o.hidden?o.name+' hidden. Tap Delete again to bring it back.':o.name+' restored.');}};
+ else{if(PROT.includes(o.id)&&!o.hidden){toast(o.name+' cannot be hidden. Move it instead.',2500);return;}o.hidden=!o.hidden;applyObj(o);syncPanel();toast(o.hidden?o.name+' hidden. Tap Delete again to bring it back.':o.name+' restored.');}};
 $('mCopy').onclick=()=>{const o=mapSel;if(!o||!o.custom)return toast('Select one of the buildings you added to copy it.');
  const n=addCustom(o.custom.type,{wall:o.custom.wall,roof:o.custom.roof,x:o.x+12,z:o.z+12,rot:o.rot,sx:o.sx,sy:o.sy,sz:o.sz});applyObj(n);};
 $('mRotL').onclick=()=>{if(mapSel){mapSel.rot-=Math.PI/24;applyObj(mapSel);}};
@@ -2456,9 +2461,10 @@ $('mRotR').onclick=()=>{if(mapSel){mapSel.rot+=Math.PI/24;applyObj(mapSel);}};
 $('mZin').onclick=()=>mapZoom(.8);$('mZout').onclick=()=>mapZoom(1.25);$('mClose').onclick=toggleMap;
 function layoutData(){const o={};for(const id in objs){const b=objs[id];o[id]=[+b.x.toFixed(2),+b.z.toFixed(2),+b.rot.toFixed(3),+b.sx.toFixed(2),+b.sy.toFixed(2),+b.sz.toFixed(2),b.hidden?1:0,b.tint||''];}
  const cs=customs.map(c=>{const b=objs[c.id];return Object.assign({},c,{x:+b.x.toFixed(2),z:+b.z.toFixed(2),rot:+b.rot.toFixed(3),sx:b.sx,sy:b.sy,sz:b.sz});});return {v:2,fd:1,objs:o,customs:cs};}
+const PROT=['town','truck','tractor','utv','house','barn','hangar'];
 function loadLayout(){let sv=null;try{sv=JSON.parse(localStorage.getItem('mff_layout_v2')||'null');}catch(e){}if(!sv)sv=DEFAULT_LAYOUT;if(!sv||sv.v!==2)return false;
  (sv.customs||[]).forEach(c=>{cuid=Math.max(cuid,(+String(c.id).slice(1)||0)+1);customs.push(c);instCustom(c);});
- for(const id in sv.objs){const o=objs[id],a=sv.objs[id];if(!o)continue;o.x=a[0];o.z=a[1];o.rot=a[2];o.sx=a[3]||1;o.sy=a[4]||1;o.sz=a[5]||1;o.hidden=!!a[6];applyObj(o);if(a[7])tintObj(o,a[7]);}if(!sv.fd)addDefaultForests();return true;}
+ for(const id in sv.objs){const o=objs[id],a=sv.objs[id];if(!o)continue;o.x=a[0];o.z=a[1];o.rot=a[2];o.sx=a[3]||1;o.sy=a[4]||1;o.sz=a[5]||1;o.hidden=!!a[6]&&!PROT.includes(id);applyObj(o);if(a[7])tintObj(o,a[7]);}if(!sv.fd)addDefaultForests();return true;}
 $('mSave').onclick=()=>{try{localStorage.setItem('mff_layout_v2',JSON.stringify(layoutData()));toast('Layout saved on this device.');}catch(e){toast('Could not save in this viewer. Use Export and paste it to me.');}};
 $('mReset').onclick=()=>{customs.slice().forEach(c=>{const o=objs[c.id];if(o){o.root.dispose();delete objs[c.id];}});customs.length=0;
  for(const id in objs){const o=objs[id];o.x=o.def[0];o.z=o.def[1];o.rot=o.def[2]||0;o.sx=o.sy=o.sz=1;o.hidden=false;applyObj(o);if(o.tint)tintObj(o,'');}
@@ -2490,7 +2496,7 @@ function env(){
 function angTo(a,b,k){let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return a+d*k;}
 let hudT=0,wind=0.5,tClock=0;
 scene.onBeforeRenderObservable.add(()=>{
- const dt=paused?0:Math.min(.05,engine.getDeltaTime()/1000);tClock+=dt;
+ if(window.recSkip)return;const dt=paused?0:Math.min(.05,engine.getDeltaTime()/1000);tClock+=dt;
  hour+=dt*timeMul/25;tAbs+=dt*timeMul/25;if(hour>=24)hour-=24;envT-=dt;if(envT<=0){env();envT=.25;}
  vrUpdate(dt);
  if(mode==='walk')walk(dt);else if(mode==='drive')drive(dt);else if(mode==='rc')rcUpdate(dt);else if(mode==='cub')cubUpdate(dt);else if(mode==='hov')hovUpdate(dt);else if(mode==='sky')skyUpdate(dt);if(held)grabUpdate();else if(mode==='map')mapUpdate();
@@ -2582,7 +2588,7 @@ function vrOn(on){if(on===vr.on)return;vr.on=on;vr.lm='';vr.t0=0;vr.warned=0;doc
 function vrAsk(){if(vr.on)return vrOn(false);$('vrmsg').style.display='none';$('vrask').style.display='flex';}
 function vrGo(){const D=window.DeviceOrientationEvent,msg=t=>{const m=$('vrmsg');m.textContent=t;m.style.display='block';};
  const start=()=>{$('vrask').style.display='none';vrOn(true);try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(()=>{});}catch(e){}try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(e){}};
- if(D&&typeof D.requestPermission==='function'){D.requestPermission().then(r=>{if(r==='granted')start();else msg('Motion access was denied, so head tracking cannot work. On iPhone it is Settings, Safari, Motion and Orientation Access. If this app never asks, open the file in the regular browser on your phone instead.');}).catch(()=>msg('This app could not ask for motion access. Open the file in the regular browser on your phone, allow motion access when it asks, and try again.'));}else start();}
+ if(D&&typeof D.requestPermission==='function'){D.requestPermission().then(r=>{if(r!=='granted')toast('Motion access was denied, so head tracking is off. Drag the right side to look. To fix it on iPhone: Settings, Safari, Motion and Orientation Access.',7000);start();}).catch(()=>{toast('Could not ask for motion access, so head tracking is off. Drag the right side to look. Open the game in Safari to use head tracking.',7000);start();});}else start();}
 $('vrYes').onclick=vrGo;$('vrNo').onclick=()=>{$('vrask').style.display='none';};document.querySelectorAll('.vrx').forEach(e=>e.addEventListener('pointerdown',ev=>{ev.stopPropagation();vrOn(false);}));
 addEventListener('deviceorientation',e=>{if(e.alpha===null&&e.beta===null)return;vr.a=e.alpha||0;vr.b=e.beta||0;vr.g=e.gamma||0;vr.has=true;});
 $('bMonV').onclick=()=>{fm.view=(fm.view+1)%FMV.length;fm.dy=fm.dp=0;};{const cv=$('fmonc');let dr=null;cv.addEventListener('pointerdown',e=>{e.stopPropagation();dr={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId);}catch(x){}});cv.addEventListener('pointermove',e=>{e.stopPropagation();if(!dr)return;fm.dy+=(e.clientX-dr.x)*.008;fm.dp+=(e.clientY-dr.y)*.006;dr={x:e.clientX,y:e.clientY};});cv.addEventListener('pointerup',e=>{e.stopPropagation();dr=null;});cv.addEventListener('pointercancel',()=>{dr=null;});}$('bMonS').onclick=()=>{fm.big=1-fm.big;};$('bVR').onclick=vrAsk;
@@ -2607,6 +2613,39 @@ function vrUpdate(dt){if(!vr.on)return;const wr=a=>{while(a>Math.PI)a-=2*Math.PI
  const hh=$('hud').textContent.split('\n')[0].slice(0,60);hhs.forEach(e=>e.textContent=hh);}
 scene.onBeforeRenderObservable.add(()=>{if(!vr.on)return;const t=cam.getTarget(),pos=cam.position,f=t.subtract(pos).normalize(),r=V3.Cross(V3.Up(),f).normalize();
  for(const [c,sd] of[[vrL,-1],[vrR,1]]){c.position.copyFrom(pos).addInPlace(r.scale(sd*.032));c.setTarget(c.position.add(f.scale(10)));}});
+
+var rec={on:0,fps:10,w:1280,h:640,last:0,chunks:[],t0:0};
+function recInit(){if(rec.cam)return;rec.w=1280;rec.h=640;rec.S=512;
+ rec.cam=new BABYLON.FreeCamera('eqCam',new V3(0,0,0),scene);rec.cam.minZ=.1;rec.cam.maxZ=1800;rec.cam.inputs.clear();
+ rec.cv=document.createElement('canvas');rec.cv.width=rec.w;rec.cv.height=rec.h;rec.cx=rec.cv.getContext('2d');
+ rec.fc=document.createElement('canvas');rec.fc.width=rec.fc.height=rec.S;rec.fx=rec.fc.getContext('2d',{willReadFrequently:true});
+ const D=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],U=[[0,1,0],[0,1,0],[0,0,-1],[0,0,1],[0,1,0],[0,1,0]];
+ rec.D=D.map(d=>new V3(d[0],d[1],d[2]));rec.U=U.map(u=>new V3(u[0],u[1],u[2]));
+ const R=D.map((d,i)=>{const r=V3.Cross(rec.U[i],rec.D[i]);return [r.x,r.y,r.z];}),UU=U,S=rec.S,W=rec.w,H=rec.h;
+ rec.fi=new Uint8Array(W*H);rec.px=new Uint32Array(W*H);
+ for(let j=0;j<H;j++){const lat=(.5-(j+.5)/H)*Math.PI,cl=Math.cos(lat),sl=Math.sin(lat);for(let i=0;i<W;i++){const lon=((i+.5)/W-.5)*2*Math.PI,x=Math.sin(lon)*cl,y=sl,z=Math.cos(lon)*cl,ax=Math.abs(x),ay=Math.abs(y),az=Math.abs(z);
+  let f=ax>=ay&&ax>=az?(x>0?0:1):ay>=az?(y>0?2:3):(z>0?4:5);const d=D[f],r=R[f],u=UU[f],df=x*d[0]+y*d[1]+z*d[2],uu=(x*r[0]+y*r[1]+z*r[2])/df,vv=(x*u[0]+y*u[1]+z*u[2])/df;
+  const px=Math.min(S-1,Math.max(0,Math.floor((uu*.5+.5)*S))),py=Math.min(S-1,Math.max(0,Math.floor((.5-vv*.5)*S)));rec.fi[j*W+i]=f;rec.px[j*W+i]=py*S+px;}}
+ rec.img=rec.cx.createImageData(W,H);rec.o32=new Uint32Array(rec.img.data.buffer);rec.f32=[0,1,2,3,4,5].map(()=>null);}
+function recFrame(){const n=performance.now();if(n-rec.last<1000/rec.fps)return;rec.last=n;
+ const pc=scene.activeCameras,pa=scene.activeCamera,S=rec.S,cw=canvas.width,ch=canvas.height,m=Math.min(cw,ch),fov=cw>=ch?Math.PI/2:2*Math.atan(ch/cw);
+ rec.cam.fov=fov;rec.cam.position.copyFrom(cam.position);window.recSkip=true;scene.activeCameras=[];scene.activeCamera=rec.cam;
+ try{for(let f=0;f<6;f++){rec.cam.upVector=rec.U[f].clone();rec.cam.setTarget(cam.position.add(rec.D[f]));scene.render();rec.fx.drawImage(canvas,(cw-m)/2,(ch-m)/2,m,m,0,0,S,S);rec.f32[f]=new Uint32Array(rec.fx.getImageData(0,0,S,S).data.buffer.slice(0));}
+  const o=rec.o32,fi=rec.fi,px=rec.px,F=rec.f32,N=o.length;for(let k=0;k<N;k++)o[k]=F[fi[k]][px[k]];rec.cx.putImageData(rec.img,0,0);}catch(e){window.__re=String(e);}
+ window.recSkip=false;scene.activeCameras=pc;scene.activeCamera=pa;
+ if(rec.t0&&n-rec.tl>500){rec.tl=n;$('bRec').textContent='Stop 360 ('+Math.floor((n-rec.t0)/60000)+':'+String(Math.floor((n-rec.t0)/1000)%60).padStart(2,'0')+')';}}
+function recToggle(){if(!rec.on){if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('This browser cannot record video.',3000);return;}
+  try{recInit();}catch(e){toast('360 recording is not supported on this device.',3000);return;}
+  const mt=['video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+  rec.chunks=[];rec.mt=mt;try{rec.mr=new MediaRecorder(rec.cv.captureStream(rec.fps),mt?{mimeType:mt,videoBitsPerSecond:6000000}:{});}catch(e){toast('Could not start recording.',3000);return;}
+  rec.mr.ondataavailable=e=>{if(e.data&&e.data.size)rec.chunks.push(e.data);};rec.mr.onstop=recSave;rec.mr.start(1000);rec.on=1;rec.t0=performance.now();rec.tl=0;rec.last=0;$('bRec').textContent='Stop 360 (0:00)';toast('Recording in 360. Tap the button again to stop and save.',3500);}
+ else{rec.on=0;try{rec.mr.stop();}catch(e){}$('bRec').textContent='Record 360';}}
+function recSave(){const ext=/mp4/.test(rec.mt)?'mp4':'webm',blob=new Blob(rec.chunks,{type:rec.mt||'video/webm'}),name='Farm_360_'+Date.now()+'.'+ext;
+ const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();},2000);toast('Saved '+name+' to your downloads.',5000);};
+ try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(()=>toast('Saved.',2500)).catch(()=>dl());return;}}catch(e){}dl();}
+$('bRec').onclick=recToggle;
+window.rec=rec;window.recFrame=()=>{rec.last=0;recFrame();};window.recInit=recInit;
+setInterval(()=>{if(rec.on)recFrame();},50);
 engine.runRenderLoop(()=>scene.render());
 window.G={jailGoFloor,MP,mpRecv,ers,getLock:()=>shLock,tor,torStart,hunt,huntStart,impound,utvHome,tw,jr,gmStart,gmStep,gmDraw,jail,jailStart,depMenu,hay,hayQ,undoDo,undoSt,undoCommit,sec,secToggle,secSel,wx,wxPick,snowAt,pgs,sk,bf,wp,hwyZ,dep,depStart,cats,catsInit,hhS:hwyS,hh,hhStart,hhNearHwy,cars,hovS:()=>hovS,hovInit,startHov,hov,hovAway,mudAt,mudInit,mudP:()=>mudP,gm:()=>gm,gIn,nearTree,fellTree,lt,logs,falling,felled,mowMeadows,customs,fm,BABYLON,cf,tvNext,hwyZ,setHour:h=>{hour=h;},tvNext,AU,rcJump,startRC,sk,toast,objs,P,rcs,scene,acts,GOALS,inv,cub,coon,customs,mowAt,goal,setMode:m=>{mode=m;},tilesDone:()=>tilesDone,trees:()=>treeData.length};
 }
