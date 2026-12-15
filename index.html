@@ -84,7 +84,7 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 <div id="pauseov" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.72);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:system-ui"><div style="font-size:30px;font-weight:700">Paused</div><div class="btn act" id="pauseGo" style="min-width:140px;font-size:18px">Resume</div><div style="font-size:13px;opacity:.7">Esc or P also resumes</div></div>
 <div id="hhmenu" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:rgba(14,24,18,.92);color:#fff;padding:16px 18px;border-radius:14px;min-width:240px;max-height:80vh;overflow:auto;font-family:system-ui"></div>
 <div id="load"><h1>Real Farm Sim</h1>
- <p>Real Farm Sim v39 - Rome, Indiana</p>
+ <p>Real Farm Sim v40 - Rome, Indiana</p>
  <p id="loadmsg">Loading satellite imagery...</p>
  <p style="font-size:12px;opacity:.75">Walk: WASD / left thumb. Look: mouse / right thumb. Shift: run. E or Action: do things. Arrow keys: left and right turn the view, up and down look up and down (in vehicles and aircraft, up and down are throttle or climb). Computer keys: Z sprint toggle, 4 four-wheel drive, H headlights, B beam, X time, N sound, C and O fishing monitor, V camera. M or Build: move, resize, recolor and add buildings. Walk into the house, barn, hangar and shed. T: season. Space: brake.</p>
  <button id="go" class="hide">Start</button></div>
@@ -1203,7 +1203,7 @@ function depUpdate(dt){if(!dep.on)return;const n=dep.n,v=cur;dep.fl+=dt;const on
 document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const b=e.target.closest&&e.target.closest('.row .btn');if(!b||!b.onclick)return;b._pdT=performance.now();b.click();},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.row .btn');if(b&&b._pdT&&e.isTrusted&&performance.now()-b._pdT<900){e.stopImmediatePropagation();e.preventDefault();}},true);
 /* ---------- update check ---------- */
-const VER=39;
+const VER=40;
 (function(){const chk=()=>{try{if(location.protocol==='file:')return;fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/Real Farm Sim v(\d+) - Rome/.exec(t);if(m&&+m[1]>VER&&!document.getElementById('updbar')){const d=document.createElement('div');d.id='updbar';d.textContent='New version v'+m[1]+' is ready. Tap here to reload.';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#e8a21c;color:#222;padding:10px 16px;border-radius:10px;font:600 15px sans-serif;cursor:pointer';d.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());};document.body.appendChild(d);}}).catch(()=>{});}catch(e){}};setTimeout(chk,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});})();
 /* ---------- bubbler ---------- */
 function bubUpdate(dt){const o=objs.pond;if(!o||!o.bub||o.dead||o.hidden)return;const B=o.bub,up=B.on&&o.lvl>.5;
@@ -1678,6 +1678,7 @@ addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'&&!e.repeat)i
  if(mode==='drive'&&e.code==='KeyV')drvView=drvView?0:1;
  if(mode==='hov'&&e.code==='KeyV')hov.view=1-hov.view;if(mode==='hov'&&e.code==='KeyP'&&!paused)hovDrop();if(mode==='hov'&&e.code==='KeyJ')hovJump();if((mode==='cub'||mode==='sky')&&e.code==='KeyV'){cub.view=1-cub.view;sk.view=cub.view;}
  if(mode==='cub'&&e.code==='KeyJ')skyJump();
+ if(mode==='rc'&&e.code==='KeyJ'){if(rcs.y>25)rcJump();else toast('Climb above about 80 ft to skydive from the RC plane.',3000);}
  if(mode==='rc'){if(e.code==='KeyR')rcs.thr=Math.min(1,rcs.thr+.1);if(e.code==='KeyF')rcs.thr=Math.max(0,rcs.thr-.1);if(e.code==='KeyV')rcs.view=1-rcs.view;}
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();});
 addEventListener('keyup',e=>keys[e.code]=false);
@@ -1707,7 +1708,7 @@ $('bLook').onclick=()=>{lookInv=!lookInv;try{localStorage.setItem('mff_invy',loo
 var paused=false;function setPause(v){paused=v;$('pauseov').style.display=v?'flex':'none';try{if(AU.ctx){v?AU.ctx.suspend():AU.ctx.resume();}}catch(e){}if(v&&document.pointerLockElement)try{document.exitPointerLock();}catch(e){}}
 $('bPause').onclick=()=>setPause(true);$('pauseGo').onclick=()=>setPause(false);document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true);});
 $('b4wd').onclick=()=>{if(!cur)return;cur.fwd4=!cur.fwd4;toast(cur.fwd4?'4WD engaged. You can power through mud.':'2WD. Watch out for mud.',2000);};$('bLights').onclick=()=>{hlMode=(hlMode+1)%3;};$('bBeam').onclick=()=>{hlB=hlB%5+1;};$('bSprint').onclick=()=>{window.sprintOn=!window.sprintOn;$('bSprint').textContent='Sprint: '+(window.sprintOn?'on':'off');};$('bGrab').onclick=toggleGrab;$('bGetOff').onclick=boatOff;$('bSound').onclick=()=>{AU.init();AU.setOn(!AU.on);$('bSound').textContent='Sound: '+(AU.on?'on':'off');};
-$('bJump').onclick=()=>{if(mode==='hov'){hovJump();return;}if(mode==='cub')skyJump();else if(mode==='sky')skyPull();};
+$('bJump').onclick=()=>{if(mode==='hov'){hovJump();return;}if(mode==='cub')skyJump();else if(mode==='rc'){if(rcs.y>25)rcJump();else toast('Climb above about 80 ft to skydive from the RC plane.',3000);}else if(mode==='sky')skyPull();};
 $('bView').onclick=()=>{if(mode==='hov'){hov.view=1-hov.view;return;}if(mode==='sky'){sk.view=1-sk.view;return;}if(mode==='cub')cub.view=1-cub.view;else rcs.view=1-rcs.view;};
 $('go').onclick=()=>{$('load').style.display='none';engine.resize();};
 
