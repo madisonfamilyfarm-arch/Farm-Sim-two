@@ -84,7 +84,7 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 <div id="pauseov" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.72);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:system-ui"><div style="font-size:30px;font-weight:700">Paused</div><div class="btn act" id="pauseGo" style="min-width:140px;font-size:18px">Resume</div><div style="font-size:13px;opacity:.7">Esc or P also resumes</div></div>
 <div id="hhmenu" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:rgba(14,24,18,.92);color:#fff;padding:16px 18px;border-radius:14px;min-width:240px;max-height:80vh;overflow:auto;font-family:system-ui"></div>
 <div id="load"><h1>Real Farm Sim</h1>
- <p>Real Farm Sim v69 - Rome, Indiana</p>
+ <p>Real Farm Sim v70 - Rome, Indiana</p>
  <p id="loadmsg">Loading satellite imagery...</p>
  <p style="font-size:12px;opacity:.75">Walk: WASD / left thumb. Look: mouse / right thumb. Shift: run. E or Action: do things. Arrow keys: left and right turn the view, up and down look up and down (in vehicles and aircraft, up and down are throttle or climb). Computer keys: Z sprint toggle, 4 four-wheel drive, H headlights, B beam, X time, N sound, C and O fishing monitor, V camera. M or Build: move, resize, recolor and add buildings. Walk into the house, barn, hangar and shed. T: season. Space: brake.</p>
  <button id="go" class="hide">Start</button></div>
@@ -1764,7 +1764,7 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyQ'||/INPUT|TEX
 var flMode=0;function flCycle(){flMode=(flMode+1)%3;const b=$('bFlash');if(b)b.textContent='Flashlight: '+['auto','on','off'][flMode];toast('Flashlight: '+['auto (on at night)','on','off'][flMode],1500);}
 document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyF'||mode!=='walk'||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;flCycle();});
 /* ---------- update check ---------- */
-const VER=69;
+const VER=70;
 (function(){const chk=()=>{try{if(location.protocol==='file:')return;fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/Real Farm Sim v(\d+) - Rome/.exec(t);if(m&&+m[1]>VER&&!document.getElementById('updbar')){const d=document.createElement('div');d.id='updbar';d.textContent='New version v'+m[1]+' is ready. Tap here to reload.';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#e8a21c;color:#222;padding:10px 16px;border-radius:10px;font:600 15px sans-serif;cursor:pointer';d.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());};document.body.appendChild(d);}}).catch(()=>{});}catch(e){}};setTimeout(chk,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});})();
 /* ---------- bubbler ---------- */
 function bubUpdate(dt){const o=objs.pond;if(!o||!o.bub||o.dead||o.hidden)return;const B=o.bub,up=B.on&&o.lvl>.5;
@@ -2260,7 +2260,7 @@ addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.btn,#
 addEventListener('pointermove',e=>{
  if(mode==='map'){mapMove(e);return;}
  if(e.pointerId===joyId){const dx=e.clientX-joyO.x,dy=e.clientY-joyO.y,l=Math.hypot(dx,dy),k=l>50?50/l:1;mv.x=dx*k/50;mv.y=-dy*k/50;$('knob').style.transform=`translate(${dx*k}px,${dy*k}px)`;}
- else if(e.pointerId===lookId){const dx=e.clientX-lastL.x,dy=e.clientY-lastL.y;lastL={x:e.clientX,y:e.clientY};if(mode==='walk'){P.yaw+=dx*.0055;P.pitch=clamp(P.pitch+dy*.0045,-1.3,1.3);}}});
+ else if(e.pointerId===lookId){const dx=e.clientX-lastL.x,dy=e.clientY-lastL.y;lastL={x:e.clientX,y:e.clientY};if(mode==='walk'){if(vr.on&&vr.has){vr.off+=dx*.0055;}else{P.yaw+=dx*.0055;P.pitch=clamp(P.pitch+dy*.0045,-1.3,1.3);}}}});
 const up=e=>{if(mode==='map'){mapUp(e);return;}if(e.pointerId===joyId){joyId=null;mv.x=mv.y=0;$('joy').style.display='none';$('knob').style.transform='';}if(e.pointerId===lookId)lookId=null;};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 addEventListener('wheel',e=>{if(mode==='map'){mapZoom(e.deltaY>0?1.15:.87);}});
@@ -2408,7 +2408,7 @@ function mapMove(e){if(mapDrag&&e.pointerId===mapDrag.id){const w=m2w(e.clientX,
  else if(mapPan&&e.pointerId===mapPan.id){const k=mapScale();mapCam.position.x-=(e.clientX-mapPan.x)/k;mapCam.position.z+=(e.clientY-mapPan.y)/k;mapPan.x=e.clientX;mapPan.y=e.clientY;}}
 function mapUp(e){if(mapDrag&&e.pointerId===mapDrag.id)mapDrag=null;if(mapPan&&e.pointerId===mapPan.id)mapPan=null;}
 function mapZoom(f){mapHalfH=clamp(mapHalfH*f,20,500);}
-var _mkT=0;function mapKeys(){const n=performance.now(),dt=Math.min(.1,(n-(_mkT||n))/1000);_mkT=n;if(/INPUT|TEXTAREA|SELECT/.test((document.activeElement&&document.activeElement.tagName)||''))return;const sp=mapHalfH*1.4*dt;let dx=0,dz=0;if(key('KeyW')||key('ArrowUp'))dz+=1;if(key('KeyS')||key('ArrowDown'))dz-=1;if(key('KeyD')||key('ArrowRight'))dx+=1;if(key('KeyA')||key('ArrowLeft'))dx-=1;if(key('ShiftLeft')||key('ShiftRight')){dx*=4;dz*=4;}mapCam.position.x+=dx*sp;mapCam.position.z+=dz*sp;if(key('KeyQ')||key('Minus'))mapZoom(1+dt*1.6);if(key('KeyE')||key('Equal'))mapZoom(1-dt*1.2);}
+var _mkT=0;function mapKeys(){const n=performance.now(),dt=Math.min(.1,(n-(_mkT||n))/1000);_mkT=n;if(/INPUT|TEXTAREA|SELECT/.test((document.activeElement&&document.activeElement.tagName)||''))return;const sp=mapHalfH*1.4*dt;let dx=0,dz=0;if(key('KeyW')||key('ArrowUp'))dz+=1;if(key('KeyS')||key('ArrowDown'))dz-=1;if(key('KeyD')||key('ArrowRight'))dx+=1;if(key('KeyA')||key('ArrowLeft'))dx-=1;if(sprintHeld()){dx*=4;dz*=4;}mapCam.position.x+=dx*sp;mapCam.position.z+=dz*sp;if(key('KeyQ')||key('Minus'))mapZoom(1+dt*1.6);if(key('KeyE')||key('Equal'))mapZoom(1-dt*1.2);}
 function mapUpdate(){mapKeys();const a=innerWidth/innerHeight;mapCam.orthoTop=mapHalfH;mapCam.orthoBottom=-mapHalfH;mapCam.orthoLeft=-mapHalfH*a;mapCam.orthoRight=mapHalfH*a;
  for(const id in objs){const o=objs[id],p=w2m(o.x,o.z),d=labs[id];if(d){d.style.left=p[0]+'px';d.style.top=p[1]+'px';d.className=mapSel===o?'sel':'';d.style.opacity=o.hidden?.5:1;d.style.textDecoration=o.hidden?'line-through':'none';}}
  const me=w2m(P.x,P.z);if(labs.__me){labs.__me.style.left=me[0]+'px';labs.__me.style.top=me[1]+'px';}}
@@ -2562,9 +2562,9 @@ function vrQ(){const d=Math.PI/180,ax=(a,t)=>{const s=Math.sin(t/2);return a==='
  const tx=2*(y*vz-z*vy),ty=2*(z*vx-x*vz),tz=2*(x*vy-y*vx);
  const fx=vx+w*tx+(y*tz-z*ty),fy=vy+w*ty+(z*tx-x*tz),fz=vz+w*tz+(x*ty-y*tx);
  vr.hy=Math.atan2(fx,-fz);vr.hp=-Math.asin(Math.max(-1,Math.min(1,fy)));}
-function vrOn(on){if(on===vr.on)return;vr.on=on;document.body.classList.toggle('vr',on);
+function vrOn(on){if(on===vr.on)return;vr.on=on;vr.lm='';vr.t0=0;vr.warned=0;document.body.classList.toggle('vr',on);
  if(on){scene.activeCameras=[vrL,vrR];vr.lm='';vr.dw=0;vr.ex=0;vr.cd=1;try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();}catch(e){}
-  toast('VR mode. Turn your head to look. Tilt your head down to walk (more tilt, faster). Stare at an item to press Action. Look straight up for 2 seconds to leave VR.',6000);
+  toast('VR mode. Turn your head to look. Tilt your head down to walk forward and up to walk backward. Drag a finger on the right side to turn if head turning is off. Stare at an item to press Action. Look straight up for 2 seconds to leave VR.',6000);
   setTimeout(()=>{if(vr.on&&!vr.has)toast('No motion sensor found, so use touch or mouse to look.',4000);},1500);}
  else{scene.activeCameras=[];scene.activeCamera=cam;mv.x=mv.y=0;$('bVR').textContent='VR mode';try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}}
  $('bVR').textContent=on?'VR: on':'VR mode';}
@@ -2577,11 +2577,11 @@ addEventListener('deviceorientation',e=>{if(e.alpha===null&&e.beta===null)return
 $('bMonV').onclick=()=>{fm.view=(fm.view+1)%FMV.length;fm.dy=fm.dp=0;};{const cv=$('fmonc');let dr=null;cv.addEventListener('pointerdown',e=>{e.stopPropagation();dr={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId);}catch(x){}});cv.addEventListener('pointermove',e=>{e.stopPropagation();if(!dr)return;fm.dy+=(e.clientX-dr.x)*.008;fm.dp+=(e.clientY-dr.y)*.006;dr={x:e.clientX,y:e.clientY};});cv.addEventListener('pointerup',e=>{e.stopPropagation();dr=null;});cv.addEventListener('pointercancel',()=>{dr=null;});}$('bMonS').onclick=()=>{fm.big=1-fm.big;};$('bVR').onclick=vrAsk;
 function vrUpdate(dt){if(!vr.on)return;const wr=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;};
  const ring=document.querySelectorAll('#vrov .ring'),prs=document.querySelectorAll('#vrov .pr'),tts=document.querySelectorAll('#vrov .tt'),hhs=document.querySelectorAll('#vrov .hh');
- let p=0;
+ let p=0;vr.t0=(vr.t0||0)+dt;if(!vr.has&&vr.t0>2.5&&!vr.warned){vr.warned=1;toast('No head tracking found. Open the game in Safari and allow motion access. For now, drag the right side to look around and the left side to walk.',7000);}
  if(vr.has){vrQ();if(vr.lm!==mode){vr.lm=mode;vr.off=(mode==='drive'&&cur?cur.rot:P.yaw)-vr.hy;}
   const yaw=vr.hy+vr.off,pit=vr.hp;
   if(mode==='walk'){P.yaw=yaw;P.pitch=Math.max(-1.45,Math.min(1.45,pit));}
-  const tilt=pit>.32&&pit<1.3?Math.min(1,(pit-.32)/.5):0;
+  const tilt=pit>.32&&pit<1.3?Math.min(1,(pit-.32)/.5):(pit<-.35&&pit>-1.05&&mode==='walk'?-Math.min(1,(-pit-.35)/.4):0);
   if(mode==='walk'||mode==='drive'){mv.y=tilt;mv.x=mode==='drive'&&cur?Math.max(-1,Math.min(1,wr(yaw-cur.rot)/.5)):0;}
   // look straight up: leave VR (on foot) or get out (in a vehicle)
   const upv=mode==='walk'?pit<-1.15:pit<-.75;if(upv){vr.ex+=dt;p=vr.ex/(mode==='walk'?2:1.2);if(p>=1){vr.ex=0;if(mode==='walk'){vrOn(false);return;}else interact();}}else vr.ex=0;
