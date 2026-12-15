@@ -84,7 +84,7 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 <div id="pauseov" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.72);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:system-ui"><div style="font-size:30px;font-weight:700">Paused</div><div class="btn act" id="pauseGo" style="min-width:140px;font-size:18px">Resume</div><div style="font-size:13px;opacity:.7">Esc or P also resumes</div></div>
 <div id="hhmenu" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:rgba(14,24,18,.92);color:#fff;padding:16px 18px;border-radius:14px;min-width:240px;max-height:80vh;overflow:auto;font-family:system-ui"></div>
 <div id="load"><h1>Real Farm Sim</h1>
- <p>Real Farm Sim v53 - Rome, Indiana</p>
+ <p>Real Farm Sim v54 - Rome, Indiana</p>
  <p id="loadmsg">Loading satellite imagery...</p>
  <p style="font-size:12px;opacity:.75">Walk: WASD / left thumb. Look: mouse / right thumb. Shift: run. E or Action: do things. Arrow keys: left and right turn the view, up and down look up and down (in vehicles and aircraft, up and down are throttle or climb). Computer keys: Z sprint toggle, 4 four-wheel drive, H headlights, B beam, X time, N sound, C and O fishing monitor, V camera. M or Build: move, resize, recolor and add buildings. Walk into the house, barn, hangar and shed. T: season. Space: brake.</p>
  <button id="go" class="hide">Start</button></div>
@@ -344,7 +344,7 @@ function buildHouse(){const r=newRoot('house');const cols=[];
  const o=reg('house','Farmhouse',r,cols,[-46.9,-6.2,.038],{noTree:22});
  A(near(o,-5.4,.2,2.2),()=>tvOn?'Remote: next channel (last press turns it off)':'Pick up the remote and turn on the TV',()=>tvNext());
  A(near(o,.4,.9,1.8),()=>inv.eggs>=2?'Cook breakfast (2 eggs)':'Fridge: you need eggs to cook',()=>{if(inv.eggs>=2){inv.eggs-=2;toast('Scrambled farm eggs and toast. Delicious.');}else toast('The fridge has milk and butter. Collect some eggs from the coop.');});
- A(near(o,-5,-1.6,2.3),()=>'Sleep until morning',()=>{const dh=(6.5-hour+24)%24;hour=6.5;tAbs+=dh;envT=0;toast('You sleep until 6:30. A new day on the farm.');});
+ A(near(o,-5,-1.6,2.3),()=>'Sleep until morning',()=>{if(hunt.on){hunt.bed=1;hunt.bp=[P.x,P.z];}const dh=(6.5-hour+24)%24;hour=6.5;tAbs+=dh;envT=0;toast('You sleep until 6:30. A new day on the farm.');});
  A(near(o,4.2,-3.4,2.3),()=>'Work at the office desk',()=>toast(['You flash a micro:bit program that buzzes when a hive gets too warm.','You plan the farm on the big monitor: hives, garden, the pond.','You slice a part in Cura and send it to the printer.'][Math.floor(Math.random()*3)]));
  return o;}
 
@@ -538,7 +538,7 @@ function buildPond(){const r=newRoot('pond');const a=22,b=14;
  A(()=>{if(!boatState.on||!o.tr||o.lvl<.5)return 1e9;const w=wp(o,o.tr.lx,o.tr.lz),d=Math.hypot(P.x-w[0],P.z-w[1]);return d<8?d-5:1e9;},()=>'Hop onto the water trampoline',()=>{const w=wp(o,o.tr.lx,o.tr.lz);boatState.on=false;o.moor();o.tr.on=1;o.tr.h=0;o.tr.vh=9;o.tr.ox=o.tr.oz=0;$('bGetOff').style.display='block';toast('On the trampoline! Step on the orange pad in the middle and press Action to launch.',5000);});
  A(()=>o.tr&&o.tr.on?-1:1e9,()=>o.tr.h<.4?'Launch off the jump pad':'Wheee!',()=>{const t=o.tr;if(t.h<.4){const w=wp(o,t.lx,t.lz),on=Math.hypot(P.x-w[0],P.z-w[1])<1.3;t.vh=on?26:11;try{AU.tone(180,700,.35,.06);}catch(e){}if(!on)toast('Stand on the orange pad for the big launch.',2000);}});
  const spot=()=>{if(boatState.on)return o.lvl>.5;const w=pondLocal(o,P.x,P.z);const e=Math.hypot(w.x/o.a,w.z/o.b);return !P.deck&&o.lvl>.5&&((e<1.7&&e>.85)||w.dock);};
- A(()=>spot()&&mode==='walk'?0:1e9,()=>fs.st==='idle'?'Cast a line (look down for short casts, up for long ones)':fs.st==='wait'?'Waiting... E to reel in':'BITE! Press E now',()=>fish(o));
+ A(()=>spot()&&mode==='walk'?0:1e9,()=>{const d=o.dam;if(fs.st==='idle'&&d&&(d.breach||d.h<60))return d.breach?'Fix the dam: rebuild it ($150)':'Fix the dam ($40)';return fs.st==='idle'?'Cast a line (look down for short casts, up for long ones)':fs.st==='wait'?'Waiting... E to reel in':'BITE! Press E now';},()=>{const d=o.dam;if(fs.st==='idle'&&d&&(d.breach||d.h<60)){const cost=d.breach?150:40;if(inv.money<cost)return toast(`You need $${cost} for clay and rock to fix the dam.`);inv.money-=cost;d.h=100;d.breach=false;d.a1=d.a2=0;toast('Dam fixed. The pond will slowly refill.',4000);try{AU.thud();}catch(e){}return;}fish(o);});
  // dam repair
  A(near(o,-a*1.12,0,5.5),()=>{const d=o.dam;return d.breach?'Rebuild the broken dam ($150 of clay and rock)':d.h<96?`Repair the dam, ${Math.round(d.h)} percent sound ($40)`:`The dam is solid (${Math.round(d.h)} percent)`;},()=>{const d=o.dam,cost=d.breach?150:40;if(!d.breach&&d.h>=96)return toast('The dam is in good shape. It wears down slowly, so check back.');if(inv.money<cost)return toast(`You need $${cost} for clay and riprap.`);inv.money-=cost;d.h=100;d.breach=false;d.a1=d.a2=0;toast(o.lvl<1?'Dam rebuilt. The pond will slowly refill.':'Dam repaired and packed with fresh clay.',4000);try{AU.thud();}catch(e){}});
  // rowboat
@@ -567,7 +567,7 @@ function pondSystem(dt){const o=objs.pond;if(!o||!o.dam)return;const d=o.dam;
   if(d.h<45&&!d.a1){d.a1=1;toast('Alert: the pond dam is eroding. Repair it soon.',6000);try{AU.alarm();}catch(e){}}
   if(d.h<18&&!d.a2){d.a2=1;toast('Alert: the dam is about to fail!',6000);try{AU.alarm();}catch(e){}}
   if(d.h<=0){d.breach=true;d.h=0;toast('The dam broke! The pond is draining. Rebuild it to start refilling.',7000);try{AU.alarm();}catch(e){}}}
- o.lvl=Math.max(0,Math.min(1,o.lvl+(d.breach?-dt/80:(o.lvl<1?dt/150:0))));
+ o.lvl=Math.max(0,Math.min(1,o.lvl+(d.breach?-dt/5:(o.lvl<1?dt/150:0))));
  const wy=-1.45+.95*o.lvl,ee=Math.sqrt(Math.max(.02,1+(wy+.5)/1.1));o.wy=wy;o.water.position.y=wy;o.water.scaling.set(o.a*ee*1.03,o.b*ee*1.03,1);o.fish.forEach(f=>f.m.setEnabled(o.lvl>.5));
  if(d.band&&d.band.__mt){const t=1-Math.max(0,d.h)/100;d.band.__mt.diffuseColor.set(.54-.2*t,.52-.27*t,.47-.3*t);}
  if(o.lvl<.5&&boatState.on)boatOff();}
@@ -1206,7 +1206,7 @@ function depBuild(){const n=new BABYLON.TransformNode('dynDep',scene),bx=(w,h,d,
  bx(1.9,.75,4.8,0,.65,0,'#1f4fb8');bx(1.7,.6,2.4,0,1.25,-.2,'#1f4fb8');bx(1.72,.45,2.2,0,1.28,-.2,'#2a3a4a');bx(1.92,.5,1.3,0,.7,1.7,'#1c1c1c');bx(1.92,.5,1.2,0,.7,-1.8,'#1c1c1c');bx(1.95,.2,.3,0,.9,.4,'#f2f2f2');bx(1.3,.08,.45,0,1.58,-.2,'#111');
  for(const x of[-.95,.95])for(const z of[-1.5,1.5])bx(.25,.6,.6,x,.3,z,'#111');
  n.bar1=bx(.62,.2,.38,-.34,1.7,-.2,'#e22','#ff2020');n.bar2=bx(.62,.2,.38,.34,1.7,-.2,'#22e','#2040ff');n.setEnabled(false);return n;}
-function depStart(v,why){if(dep.on)return;dep.reason=why||'speeding';dep.grace=2;if(!dep.n)dep.n=depBuild();const fx=Math.sin(v.rot),fz=Math.cos(v.rot);dep.x=v.x-fx*75;dep.z=v.z-fz*75;dep.h=v.rot;dep.sp=Math.max(30,Math.abs(v.sp)+8);dep.on=1;dep.st=0;dep.t=0;dep.stop=0;dep.gone=0;dep.n.setEnabled(true);if(onHwy(v.x,v.z))depAmbush(v);else toast('Sirens! A Perry County deputy is chasing you. Pull over and stop! You have two seconds.',5000);}
+function depStart(v,why){if(dep.on)return;dep.reason=why||'speeding';dep.grace=2;if(!dep.n)dep.n=depBuild();const fx=Math.sin(v.rot),fz=Math.cos(v.rot);dep.x=v.x-fx*75;dep.z=v.z-fz*75;dep.h=v.rot;dep.sp=Math.max(30,Math.abs(v.sp)+8);dep.on=1;dep.st=0;dep.t=0;dep.stop=0;dep.gone=0;dep.veh=v;dep.n.setEnabled(true);if(onHwy(v.x,v.z))depAmbush(v);else toast('Sirens! A Perry County deputy is chasing you. Pull over and stop! You have two seconds.',5000);}
 function depAmbush(v){const dir=Math.sin(v.rot)>=0?1:-1,x=v.x+dir*190,side=dir>0?1:-1;dep.amb=1;dep.dir=dir;dep.x=x;dep.z=hwyZ(x)+side*17;dep.h=side>0?Math.PI:0;dep.sp=0;dep.amT=0;dep.n.position.set(dep.x,0,dep.z);dep.n.rotation.y=dep.h;dep.n.bar1.setEnabled(false);dep.n.bar2.setEnabled(false);}
 function depAmb(dt){const v=cur;dep.amT+=dt;if(mode!=='drive'||!v||dep.amT>90||Math.abs(v.x-dep.x)>700){depEnd();return;}const ahead=(v.x-dep.x)*dep.dir;if(ahead>20){dep.amb=0;dep.grace=2;dep.st=0;dep.t=0;dep.stop=0;dep.h=dep.dir>0?Math.PI/2:-Math.PI/2;dep.sp=6;toast('A deputy pulls out of a hidden spot on the roadside, sirens blaring! You have two seconds to stop.',5500);try{AU.horn(.5,true);}catch(e){}}}
 function depEnd(msg){dep.on=0;if(dep.n)dep.n.setEnabled(false);if(msg)toast(msg,5000);}
@@ -1269,17 +1269,17 @@ function jailBuild(){const r=newRoot('jail'),cols=[],wl=M('#9a9a96'),inn=M('#b9b
  A(nearL(14,-8,3),()=>'Work out in the gym',()=>{hour=(hour+.5)%24;tAbs+=.5;toast('You do pull-ups and pushups. Half an hour passes.',2500);});
  A(nearL(-3,11.2,2.2),()=>{if(!jail.spoon)return 'The wall behind the bunk is cold concrete';return jail.dig>=6?'Crawl through the tunnel':'Dig at the wall with the spoon ('+jail.dig+'/6)';},()=>{
   if(!jail.spoon)return toast('You would need something to dig with.',2500);
-  if(jail.dig>=6){jail.on=0;jail.end=0;inv.fugit=1;jailFade();setTimeout(()=>{const w=wp(o,-3,17);P.x=w[0];P.z=w[1];P.y=0;toast('You crawl out behind the building. You escaped, but now you are wanted. Get far away. If they catch you again it is 24 extra hours.',7000);},700);return;}
+  if(jail.dig>=6){jail.on=0;jail.end=0;inv.fugit=1;huntStart();jailFade();setTimeout(()=>{const w=wp(o,-3,17);P.x=w[0];P.z=w[1];P.y=0;toast('You crawl out behind the building. You escaped, but now you are wanted. Get far away. If they catch you again it is 24 extra hours.',7000);},700);return;}
   const night=hour>=23||hour<5;if(!night&&Math.random()<.4){jail.end+=12;jail.dig=0;jail.spoon=0;toast('The guard hears you, finds the hole and takes the spoon. Twelve more hours.',5500);return;}
   jail.dig++;try{AU.burst(1800,3,.12,.1);}catch(e){}toast(night?'The guard is snoring. You chip away ('+jail.dig+'/6).':'You scrape at the wall, listening. ('+jail.dig+'/6) The guard might hear you in the daytime.',2500);});
  A(nearL(-12,-9.5,3.5),()=>jail.released?'Ask the deputy for a ride back to the farm':'',()=>{if(!jail.released)return;jail.on=0;jailFade();setTimeout(()=>{const w=wp(objs.hangar,0,24);P.x=w[0];P.z=w[1];P.y=0;toast('The deputy drives you back to the farm.',3500);},700);});
  return o;}
 const JAILX=1880,JAILZ=()=>hwyZ(1880)+55;
 function jailNear(){let b=null,bd=2.6;jail.npcs.forEach(q=>{const d=Math.hypot(P.x-q.n.position.x,P.z-q.n.position.z);if(d<bd){bd=d;b=q;}});{const d=Math.hypot(P.x-jail.guard.position.x,P.z-jail.guard.position.z);if(d<bd){b={g:1,n:jail.guard};}}return b;}
-function jailStart(why){why=why||dep.reason;{const dm=$('depmenu');if(dm)dm.style.display='none';}
+function jailStart(why){why=why||dep.reason;const _v=(mode==='drive'&&cur)?cur:dep.veh;hunt.on=0;if(hunt.n)hunt.n.setEnabled(false);{const dm=$('depmenu');if(dm)dm.style.display='none';}
  if(mode==='drive'&&cur){try{exitVeh();}catch(e){}}if(!jail.o)jailBuild();
  let hrs=why==='reckless driving'?48:why==='fled'?24:((dep.cr&&dep.cr.length>=2)?24:12);if(inv.fugit)hrs+=24;jail.hrs=hrs;
- depEnd();jailFade();toast('You are under arrest. The deputy puts you in the back of his cruiser and drives you to Perry County Correctional at the end of the highway. Sentence: '+(hrs>=48?'2 days':hrs>=24?Math.round(hrs/24*10)/10+' days':hrs+' hours')+'.',7000);
+ depEnd();const _imp=impound(_v);jailFade();toast('You are under arrest. The deputy puts you in the back of his cruiser and drives you to Perry County Correctional at the end of the highway. Sentence: '+(hrs>=48?'2 days':hrs>=24?Math.round(hrs/24*10)/10+' days':hrs+' hours')+'.'+_imp,9000);
  jr.on=1;jr.t=0;jr.s=hwyS(P.x);jr.s1=hwyS(JAILX);jr.dir=jr.s1>jr.s?1:-1;jr.heading=0;P.pitch=.02;
  if(!jr.ov){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:30;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(10,10,12,.88) 0 7px,transparent 7px 70px);border-top:60px solid rgba(0,0,0,.6)';const l=document.createElement('div');l.style.cssText='position:absolute;inset:0;mix-blend-mode:screen';o.appendChild(l);o.l=l;document.body.appendChild(o);jr.ov=o;
   const b=document.createElement('div');b.className='btn';b.textContent='Skip the ride';b.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;display:none';b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=()=>jrEnd();document.body.appendChild(b);jr.skip=b;}
@@ -1299,6 +1299,61 @@ function jailUpdate(dt){if(!jail.on||!jail.o)return;const o=jail.o;
  if(tAbs>=jail.end&&!jail.released){jail.released=1;const k=o.cols.indexOf(jail.lobby);if(k>=0)o.cols.splice(k,1);inv.fugit=0;toast('You have served your time. The guard unlocks the front door: you are free to go.',6500);}
  if(jail.guard){const night=hour>=23||hour<5;jail.guard.rotation.x=night?.7:0;}
  if(jail.released&&Math.hypot(P.x-wp(o,0,0)[0],P.z-wp(o,0,0)[1])>45)jail.on=0;}
+
+/* ---------- impound, manhunt, tornado ---------- */
+var hunt={on:0},tor={on:0,segs:[],deb:[],sir:0,t:0},tw={on:0},utvDone=0;
+function utvHome(){const b=objs.barn;if(!b)return null;if(b._uh)return b._uh;const c=[[0,14],[0,-14],[14,0],[-14,0],[12,12],[-12,12],[12,-12],[-12,-12],[0,22],[0,-22],[22,0],[-22,0]];for(const q of c){const w=wp(b,q[0],q[1]),k=collide(w[0],w[1],1.6);if(Math.hypot(k[0]-w[0],k[1]-w[1])<.05){b._uh=[w[0],w[1],b.rot];return b._uh;}}const w=wp(b,0,14);b._uh=[w[0],w[1],b.rot];return b._uh;}
+function impVeh(){let b=null,bd=14;for(const k in objs){const v=objs[k];if(v&&v.imp&&v.home){const d=Math.hypot(P.x-v.home[0],P.z-v.home[1]);if(d<bd){bd=d;b=v;}}}return b;}
+function utvHomeInit(){if(utvDone||!objs.barn||!objs.utv||!objs.house)return;utvDone=1;A(()=>{if(mode!=='walk')return 1e9;const v=impVeh();return v?Math.hypot(P.x-v.home[0],P.z-v.home[1])-3:1e9;},()=>{const v=impVeh();return v?'Pay the $40 impound fee to get the '+(v.name||'vehicle')+' back':'';},()=>{const v=impVeh();if(!v)return;if(inv.money<40)return toast('You need $40 to get it out of impound.');inv.money-=40;v.imp=0;v.hidden=false;v.x=v.home[0];v.z=v.home[1];v.rot=v.home[2];applyObj(v);toast('Fee paid: -$40. Your vehicle is back.',3500);});const u=objs.utv;if(Math.abs(u.x-52.16)<1&&Math.abs(u.z-6.18)<1){const h=utvHome();if(h){u.x=h[0];u.z=h[1];u.rot=h[2];applyObj(u);}}}
+function impound(v){if(!v||v===objs.ebike||!v.label)return '';let id=Object.keys(objs).find(k=>objs[k]===v),L=id&&DEFAULT_LAYOUT.objs[id],x,z,r,where='to its parking spot';if(L){x=L[0];z=L[1];r=L[2]||0;}else{x=v.def[0];z=v.def[1];r=v.def[2]||0;}
+ if(v===objs.utv){const h=utvHome();if(h){x=h[0];z=h[1];r=h[2];where='to the barn';}}
+ v.x=x;v.z=z;v.rot=r;v.sp=0;v.imp=1;v.home=[x,z,r];v.hidden=true;applyObj(v);const nm=(v.name||id||'vehicle').replace(/^The /,'');return ' Your '+nm+' is impounded. Pay the $40 fee at its '+(v===objs.utv?'spot in the barn':'parking pad')+' to get it back.';}
+function inBld(){for(const k of['house','barn','hangar']){const o=objs[k];if(o&&Math.hypot(P.x-o.x,P.z-o.z)<(k==='house'?7:9))return k;}return '';}
+function huntStart(){if(!hunt.n)hunt.n=depBuild();Object.assign(hunt,{on:1,delay:14,end:tAbs+6,x:JAILX-40,z:hwyZ(JAILX-40),h:-Math.PI/2,fl:0,rt:0,jx:0,jz:0,seen:0,srch:0,bed:0,sir:0,warn:0});hunt.n.setEnabled(false);toast('The prison alarm is sounding. The deputy is coming to look for you. Hide inside a building, or get in your bed, and stay quiet.',8000);}
+function huntEnd(m){hunt.on=0;if(hunt.n)hunt.n.setEnabled(false);if(m)toast(m,6000);}
+function huntCaught(){hunt.on=0;hunt.n.setEnabled(false);toast('The deputy found you!',2500);if(mode==='drive'&&cur)depStart(cur,'fled');else jailStart('fled');}
+function huntUpdate(dt){if(!hunt.on)return;const n=hunt.n;
+ if(tAbs>=hunt.end){huntEnd('The deputy gave up the search for tonight. You are still wanted, so keep a low profile.');return;}
+ if(jail.on||jr.on||dep.on||(mode!=='walk'&&mode!=='drive')){n.setEnabled(false);return;}
+ if(hunt.delay>0){hunt.delay-=dt;return;}
+ n.setEnabled(true);hunt.fl+=dt;const f=Math.floor(hunt.fl*6)%2===0;n.bar1.setEnabled(f);n.bar2.setEnabled(!f);
+ hunt.rt-=dt;if(hunt.rt<=0){hunt.rt=12;hunt.jx=(Math.random()-.5)*140;hunt.jz=(Math.random()-.5)*140;}
+ if(hunt.bed&&Math.hypot(P.x-hunt.bp[0],P.z-hunt.bp[1])>2.5)hunt.bed=0;
+ const hid=hunt.bed||(mode==='walk'&&inBld());
+ const dx=P.x+hunt.jx-hunt.x,dz=P.z+hunt.jz-hunt.z,d=Math.hypot(dx,dz),dp=Math.hypot(P.x-hunt.x,P.z-hunt.z);
+ if(d>6){const sp=Math.min(34,d*.5+5);hunt.x+=dx/d*sp*dt;hunt.z+=dz/d*sp*dt;hunt.h=Math.atan2(dx,dz);}
+ n.position.set(hunt.x,0,hunt.z);n.rotation.y=hunt.h;
+ hunt.sir-=dt;if(hunt.sir<=0){hunt.sir=.65;try{AU.tone(650,1250,.6,Math.max(.03,.14*(1-dp/400)));}catch(e){}}
+ if(!hunt.warn&&dp<160){hunt.warn=1;toast('Sirens are getting close.',3000);}
+ const range=(hour>=21||hour<5)?30:48;
+ if(dp<range&&!hid){hunt.seen+=dt;if(hunt.seen>2.5)huntCaught();}else hunt.seen=Math.max(0,hunt.seen-dt);
+ if(hid&&!hunt.bed&&dp<16){hunt.srch+=dt;if(hunt.srch>6)huntCaught();}else hunt.srch=Math.max(0,hunt.srch-dt*.5);}
+function torBuild(){const n=new BABYLON.TransformNode('dynTor',scene);tor.n=n;
+ const mt=new BABYLON.StandardMaterial('torM',scene);mt.diffuseColor=new BABYLON.Color3(.3,.29,.27);mt.emissiveColor=new BABYLON.Color3(.12,.12,.11);mt.specularColor=BABYLON.Color3.Black();mt.alpha=.62;mt.backFaceCulling=false;
+ const rad=h=>2.5+Math.pow(h/132,1.7)*42;tor.rad=rad;
+ for(let i=0;i<12;i++){const m=BABYLON.MeshBuilder.CreateCylinder('dynTorS',{height:11.5,diameterBottom:rad(i*11)*2,diameterTop:rad((i+1)*11)*2,tessellation:18},scene);m.material=mt;m.parent=n;m.isPickable=false;m.position.y=i*11+5.5;m.i=i;tor.segs.push(m);}
+ const dm=new BABYLON.StandardMaterial('torD',scene);dm.diffuseColor=new BABYLON.Color3(.35,.25,.15);
+ for(let i=0;i<18;i++){const m=BABYLON.MeshBuilder.CreateBox('dynTorD',{width:1.2+Math.random()*1.5,height:.2,depth:.4+Math.random()*.4},scene);m.material=dm;m.parent=n;m.isPickable=false;tor.deb.push({m,a:Math.random()*6.28,h:Math.random()*90,sp:1.5+Math.random()*2,o:Math.random()*6});}
+ n.setEnabled(false);}
+function torStart(){if(tor.on||jail.on||jr.on||mode==='map')return;if(!tor.n)torBuild();const h=objs.house||{x:0,z:0},a=.5+Math.random()*.6,tx=h.x+(Math.random()-.5)*100,tz=h.z+(Math.random()-.5)*100,dx=Math.cos(a),dz=Math.sin(a);
+ Object.assign(tor,{on:1,t:0,x:tx-dx*480,z:tz-dz*480,vx:dx*10,vz:dz*10,sir:0,close:0});tor.n.setEnabled(true);wx.type='storm';wx.tcl=1;wx.tint=1;wx.nxt=tAbs+5;
+ toast('TORNADO WARNING. A tornado touched down to the southwest and is heading for the farm. Get inside the house, barn or hangar and stay out of the open!',9000);}
+function torUpdate(dt){if(!tor.on)return;tor.t+=dt;tor.x+=tor.vx*dt;tor.z+=tor.vz*dt;
+ const ox=Math.sin(tor.t*.6)*14,tx=tor.x+ox,tz=tor.z,n=tor.n;n.position.set(tx,0,tz);
+ tor.segs.forEach(m=>{m.rotation.y+=dt*(3+m.i*.2);m.position.x=Math.sin(tor.t*.9+m.i*.5)*m.i*.9;m.position.z=Math.cos(tor.t*.8+m.i*.5)*m.i*.9;});
+ tor.deb.forEach(d=>{d.a+=d.sp*dt;const r=tor.rad(d.h)+3+d.o;d.m.position.set(Math.cos(d.a)*r,d.h,Math.sin(d.a)*r);d.m.rotation.set(d.a,d.a*2,d.o);d.h+=dt*(5+d.o);if(d.h>110)d.h=0;});
+ tor.sir-=dt;if(tor.sir<=0){tor.sir=2.4;try{AU.tone(420,650,1.2,.05);}catch(e){}}
+ const d=Math.hypot(P.x-tx,P.z-tz);
+ if(!tor.close&&d<120){tor.close=1;toast('The tornado is close! Take cover in a building now.',5000);}
+ hay.bales.slice().forEach(b=>{if(b.carry)return;if(!b.tw&&Math.hypot(b.x-tx,b.z-tz)<34){b.tw=1;b.ta=Math.atan2(b.z-tz,b.x-tx);b.th=0;b.tr=Math.max(4,Math.hypot(b.x-tx,b.z-tz));}
+  if(b.tw){b.th+=dt*9;b.ta+=dt*3;b.tr=Math.max(4,b.tr-dt*2);b.m.position.set(tx+Math.cos(b.ta)*b.tr,b.th,tz+Math.sin(b.ta)*b.tr);b.m.rotation.x+=dt*4;if(b.th>70){b.m.dispose();hay.bales.splice(hay.bales.indexOf(b),1);toast('The tornado carried off a hay bale.',3000);}}});
+ if(!tw.on&&mode==='walk'&&!jr.on&&!jail.on&&!inBld()&&d<28){tw.on=1;tw.t=0;tw.a=Math.atan2(P.z-tz,P.x-tx);tw.r=Math.max(6,d);tw.y=0;toast('The tornado has you! Hold on!',3500);}
+ if(mode==='drive'&&d<45&&!tor.warnD){tor.warnD=1;toast('Drive away from the tornado, or stop and run for a building!',4000);}
+ if(tor.t>110||Math.hypot(tor.x-(objs.house?objs.house.x:0),tor.z-(objs.house?objs.house.z:0))>650&&tor.t>30){tor.on=0;n.setEnabled(false);tor.warnD=0;toast('The tornado has dissipated. The sky begins to clear.',5000);wx.nxt=tAbs;}}
+function twUpdate(dt){tw.t+=dt;tw.a+=dt*2.2;tw.r=Math.max(4,tw.r-dt*3);tw.y+=dt*9;const tx=tor.n.position.x,tz=tor.n.position.z;
+ const px=tx+Math.cos(tw.a)*tw.r,pz=tz+Math.sin(tw.a)*tw.r,yaw=Math.atan2(tx-px,tz-pz)+Math.sin(tw.t*3)*.15;
+ P.x=px;P.z=pz;P.y=0;P.yaw=yaw;cam.position.set(px,tw.y+1.7,pz);cam.rotation.set(.25,yaw,Math.sin(tw.t*4)*.2);
+ if(tw.t>9||!tor.on){tw.on=0;jailFade();const a=Math.random()*6.28,q=collide(tx+Math.cos(a)*130,tz+Math.sin(a)*130,.6);P.x=q[0];P.z=q[1];P.y=0;P.pitch=.1;toast('The tornado spits you out. You land on your feet, shaken but fine. Take cover!',5000);}}
 /* ---------- crashes into traffic ---------- */
 function crashUpdate(dt){if(mode!=='drive'||!cur||cur===objs.ebike)return;const v=cur;dep.cr=dep.cr||[];
  for(const c of cars){if(!c.n||tClock<(c._ck||0))continue;const q=c.n.position,d=Math.hypot(q.x-v.x,q.z-v.z);if(d<2.9&&(Math.abs(v.sp)>3||c.v>3)){c._ck=tClock+4;v.sp*=-.3;dep.cr.push(tClock);try{AU.thud();}catch(e){}toast('Crash! You hit a car.',1800);}}
@@ -1326,18 +1381,20 @@ function pgStart(){const w=pgs.bag;sk.x=P.x;sk.z=P.z;sk.y=3;sk.h=P.yaw;sk.vx=Mat
  toast('Winch launch. Hold on, you will be towed up to about 400 ft. W: speed bar, S: brakes, A and D: steer. Jump button or E: land early.',7000);}
 A(()=>{if(mode!=='walk'||!pgs.on||!pgs.bag)return 1e9;const d=Math.hypot(P.x-pgs.bag[0],P.z-pgs.bag[1]);return d<3.5?d:1e9;},()=>'Paraglide (winch launch)',pgStart);
 /* ---------- weather ---------- */
-var wx={type:'clear',cl:.05,tcl:.05,int:0,tint:0,snow:0,wet:0,nxt:0,fl:0,thQ:[],bolt:null,boltT:0,strikeT:8,ps:null,rain:null,sn:null,em:null,plowed:new Map(),pl:[],plRoot:null,plBase:null,tintOn:0,earn:0,liveSeen:0,rt:0,info:null,warn:0,lastType:''};
+var wx={leaf:{emitRate:0},ff:{emitRate:0},type:'clear',cl:.05,tcl:.05,int:0,tint:0,snow:0,wet:0,nxt:0,fl:0,thQ:[],bolt:null,boltT:0,strikeT:8,ps:null,rain:null,sn:null,em:null,plowed:new Map(),pl:[],plRoot:null,plBase:null,tintOn:0,earn:0,liveSeen:0,rt:0,info:null,warn:0,lastType:''};
 const WXN={clear:'Clear',cloudy:'Cloudy',rain:'Rain',storm:'Thunderstorm',snow:'Snowing'};
 function wxPick(){let t=null;try{tvFetchWx();}catch(e){}
  if(typeof tvWx!=='undefined'&&tvWx&&tvWx.weather_code!==undefined){const c=tvWx.weather_code;wx.liveSeen=1;t=c<=1?'clear':c<=3||c===45||c===48?'cloudy':(c>=71&&c<=77)||c===85||c===86?'snow':c>=95?(hour>=15||hour<5?'storm':'rain'):'rain';}
  if(!t){const r=Math.random(),T=[[['clear',.3],['cloudy',.2],['rain',.3],['storm',.2]],[['clear',.5],['cloudy',.2],['rain',.1],['storm',hour>15?.4:.2]],[['clear',.3],['cloudy',.35],['rain',.35]],[['clear',.35],['cloudy',.25],['snow',.4]]][season];let a=0,tot=T.reduce((x,y)=>x+y[1],0);t=T[0][0];for(const q of T){a+=q[1]/tot;if(r<=a){t=q[0];break;}}}
- wx.type=t;wx.tcl={clear:.05,cloudy:.5,rain:.78,storm:.97,snow:.72}[t];wx.tint={clear:0,cloudy:0,rain:.6,storm:1,snow:.7}[t];wx.nxt=tAbs+2+Math.random()*3;
+ wx.type=t;wx.tcl={clear:.05,cloudy:.5,rain:.78,storm:.97,snow:.72}[t];wx.tint={clear:0,cloudy:0,rain:.6,storm:1,snow:.7}[t];wx.nxt=tAbs+2+Math.random()*3;if(t==='storm'&&season<2&&!tor.on&&Math.random()<.4)setTimeout(torStart,2500);
  if(t!==wx.lastType){wx.lastType=t;if(t==='storm')toast('A thunderstorm is rolling in. Stay out of the air.',5000);else if(t==='rain')toast('It starts to rain.',3000);else if(t==='snow')toast('Snow is falling. It will pile up and slow you down. Mount a plow on the truck, UTV or tractor.',6000);}}
 function wxInit(){wx.em=new BABYLON.TransformNode('wxEm',scene);
  const tx=new BABYLON.DynamicTexture('wxd',32,scene,false),c=tx.getContext(),g=c.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,32,32);tx.update();tx.hasAlpha=true;
  const mk=(n,cap)=>{const ps=new BABYLON.ParticleSystem(n,cap,scene);ps.particleTexture=tx;ps.emitter=wx.em;ps.emitRate=0;ps.gravity=V3.Zero();ps.blendMode=BABYLON.ParticleSystem.BLENDMODE_STANDARD;ps.isPickable=false;return ps;};
  const r=wx.rain=mk('wxRain',5200);r.minEmitBox=new V3(-26,0,-26);r.maxEmitBox=new V3(26,0,26);r.direction1=new V3(-.08,-1,-.05);r.direction2=new V3(.08,-1,.05);r.minEmitPower=26;r.maxEmitPower=30;r.minLifeTime=.7;r.maxLifeTime=.8;r.billboardMode=BABYLON.ParticleSystem.BILLBOARDMODE_STRETCHED;r.minScaleX=.03;r.maxScaleX=.05;r.minScaleY=1;r.maxScaleY=1.5;r.minSize=1;r.maxSize=1;r.color1=new BABYLON.Color4(.8,.85,.95,.5);r.color2=new BABYLON.Color4(.7,.78,.9,.4);r.colorDead=new BABYLON.Color4(.7,.78,.9,0);r.start();
  const n=wx.sn=mk('wxSnow',4600);n.minEmitBox=new V3(-26,0,-26);n.maxEmitBox=new V3(26,0,26);n.direction1=new V3(-.5,-1,-.5);n.direction2=new V3(.5,-1,.5);n.minEmitPower=2.6;n.maxEmitPower=3.6;n.minLifeTime=3.2;n.maxLifeTime=3.8;n.minSize=.1;n.maxSize=.18;n.color1=new BABYLON.Color4(1,1,1,.95);n.color2=new BABYLON.Color4(.9,.95,1,.8);n.colorDead=new BABYLON.Color4(1,1,1,0);n.start();
+ {const lf=wx.leaf=mk('wxLeaf',520);lf.minEmitBox=new V3(-26,-4,-26);lf.maxEmitBox=new V3(26,0,26);lf.direction1=new V3(-1,-.3,-.5);lf.direction2=new V3(1,-.5,.5);lf.gravity=new V3(0,-.5,0);lf.minEmitPower=1;lf.maxEmitPower=2.2;lf.minLifeTime=7;lf.maxLifeTime=9;lf.minSize=.12;lf.maxSize=.24;lf.color1=new BABYLON.Color4(.9,.5,.1,1);lf.color2=new BABYLON.Color4(.7,.2,.1,1);lf.colorDead=new BABYLON.Color4(.5,.3,.1,0);lf.start();
+ const ff=wx.ff=mk('wxFf',200);ff.minEmitBox=new V3(-22,-17,-22);ff.maxEmitBox=new V3(22,-14.5,22);ff.direction1=new V3(-1,.3,-1);ff.direction2=new V3(1,.8,1);ff.minEmitPower=.2;ff.maxEmitPower=.6;ff.minLifeTime=4;ff.maxLifeTime=6;ff.minSize=.14;ff.maxSize=.22;ff.color1=new BABYLON.Color4(.8,1,.3,1);ff.color2=new BABYLON.Color4(1,1,.5,1);ff.colorDead=new BABYLON.Color4(.8,1,.3,0);ff.start();}
  wx.plRoot=new BABYLON.TransformNode('wxPl',scene);const bb=BABYLON.MeshBuilder.CreateBox('dynPlBase',{width:3,height:.05,depth:3},scene);bb.material=M('#6b6a55');bb.parent=wx.plRoot;bb.isVisible=false;bb.isPickable=false;wx.plBase=bb;
  const el=document.createElement('div');el.style.cssText='position:fixed;top:8px;right:8px;z-index:20;background:rgba(0,0,0,.45);color:#fff;font:600 13px sans-serif;padding:6px 10px;border-radius:8px;pointer-events:none';document.body.appendChild(el);wx.info=el;}
 function snowAt(x,z){if(wx.snow<.02)return 0;return wx.plowed.has(Math.round(x/3)+','+Math.round(z/3))?0:wx.snow;}
@@ -1352,14 +1409,14 @@ function wxEnv(day){if(!wx.ps&&!wx.em)return;
 function wxUpdate(dt){if(mode==='map'){if(wx.ps)wx.rain.emitRate=wx.sn.emitRate=0;if(wx.info)wx.info.style.display='none';return;}
  if(!wx.em){wxInit();}
  const hrs=dt*timeMul/25;
- if(tAbs>=wx.nxt||(!wx.liveSeen&&typeof tvWx!=='undefined'&&tvWx&&tvWx.weather_code!==undefined))wxPick();
+ if((tAbs>=wx.nxt&&!tor.on)||(!wx.liveSeen&&typeof tvWx!=='undefined'&&tvWx&&tvWx.weather_code!==undefined))wxPick();
  wx.cl+=(wx.tcl-wx.cl)*Math.min(1,dt*.15);wx.int+=(wx.tint-wx.int)*Math.min(1,dt*.2);
  const raining=wx.type==='rain'||wx.type==='storm',snowing=wx.type==='snow';
  if(snowing)wx.snow=Math.min(1,wx.snow+wx.int*hrs*.3);else if(wx.snow>0){const dayK=(hour>9&&hour<17)?1:.25;wx.snow=Math.max(0,wx.snow-hrs*(raining?.25:season===3?.03:.07)*dayK);}
  if(raining)wx.wet=Math.min(1,wx.wet+hrs*.5);else wx.wet=Math.max(0,wx.wet-hrs*.12);
- scene.fogDensity=.0019*(1+1.7*wx.int*(snowing?1.2:1));
+ scene.fogDensity=.0019*(1+1.7*wx.int*(snowing?1.2:1));if(tor.on)scene.fogDensity*=1.8;
  wx.em.position.set(cam.position.x,cam.position.y+(snowing?11:17),cam.position.z);
- wx.rain.emitRate=raining&&mode!=='sky'?3200*wx.int:0;wx.sn.emitRate=snowing?650*wx.int:0;
+ wx.rain.emitRate=raining&&mode!=='sky'?3200*wx.int:0;wx.sn.emitRate=snowing?650*wx.int:0;wx.leaf.emitRate=(season===2&&!raining&&!snowing)?26:0;wx.ff.emitRate=(season===1&&(hour>=20||hour<5)&&!raining)?14:0;
  if(raining&&wx.int>.3&&AU.ctx){wx.rt-=dt;if(wx.rt<=0){wx.rt=.22;try{AU.burst(5200,.4,.3,.03*wx.int);}catch(e){}}}
  // lightning and thunder
  if(wx.type==='storm'&&wx.int>.5){wx.strikeT-=dt;if(wx.strikeT<=0){wx.strikeT=6+Math.random()*16;const a=Math.random()*6.283,r=150+Math.random()*900,bx=P.x+Math.cos(a)*r,bz=P.z+Math.sin(a)*r,pts=[];let x=bx,z=bz;for(let i=0;i<=10;i++){pts.push(new V3(x,420-i*42,z));x+=(Math.random()-.5)*40;z+=(Math.random()-.5)*40;}
@@ -1421,7 +1478,7 @@ function secUpdate(dt){if(!sec.inited){if(objs.house&&objs.hangar&&objs.pond&&ca
  const tgt=sec.on&&mode!=='map'?1:0;sec.up+=(tgt-sec.up)*Math.min(1,dt*6);if(Math.abs(tgt-sec.up)<.01)sec.up=tgt;
  sec.root.setEnabled(sec.up>.02&&mode!=='map');sec.root.position.y=-(1-sec.up)*1.1;
  sec.labT-=dt;if(sec.labT<=0&&sec.up>.5){sec.labT=1;const c=sec.list[sec.i],ctx=sec.labTx.getContext(),hh=Math.floor(hour),mm=Math.floor((hour-hh)*60);ctx.fillStyle='rgba(0,0,0,.65)';ctx.fillRect(0,0,512,48);ctx.fillStyle='#ff4040';ctx.beginPath();ctx.arc(24,24,9,0,6.3);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 26px sans-serif';ctx.fillText('CAM '+(sec.i+1)+'  '+c.n,48,33);const t=(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;ctx.fillText(t,420,33);sec.labTx.update();}}
-document.addEventListener('keydown',e=>{if(e.repeat||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;if(e.code==='KeyU')secToggle();if(e.code==='KeyY'&&sec.on)secSel(sec.i+1);});
+document.addEventListener('keydown',e=>{if(e.repeat||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;if(e.code==='KeyU')secToggle();if((e.code==='KeyY'||e.code==='KeyC')&&sec.on)secSel(sec.i+1);});
 /* ---------- undo (Ctrl+Z) for moved objects ---------- */
 const UNDOX={truck:1,utv:1,tractor:1,ebike:1,cub:1};const undoSt={stack:[],last:null,t:0};
 function undoSnap(){const o={};for(const id in objs){const b=objs[id];if(UNDOX[id]||!b||!b.root||typeof b.x!=='number')continue;o[id]=[b.x,b.z,b.rot,b.sx,b.sy,b.sz,b.hidden?1:0];}return JSON.stringify(o);}
@@ -1481,7 +1538,7 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyQ'||/INPUT|TEX
 var flMode=0;function flCycle(){flMode=(flMode+1)%3;const b=$('bFlash');if(b)b.textContent='Flashlight: '+['auto','on','off'][flMode];toast('Flashlight: '+['auto (on at night)','on','off'][flMode],1500);}
 document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyF'||mode!=='walk'||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;flCycle();});
 /* ---------- update check ---------- */
-const VER=53;
+const VER=54;
 (function(){const chk=()=>{try{if(location.protocol==='file:')return;fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/Real Farm Sim v(\d+) - Rome/.exec(t);if(m&&+m[1]>VER&&!document.getElementById('updbar')){const d=document.createElement('div');d.id='updbar';d.textContent='New version v'+m[1]+' is ready. Tap here to reload.';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#e8a21c;color:#222;padding:10px 16px;border-radius:10px;font:600 15px sans-serif;cursor:pointer';d.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());};document.body.appendChild(d);}}).catch(()=>{});}catch(e){}};setTimeout(chk,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});})();
 /* ---------- bubbler ---------- */
 function bubUpdate(dt){const o=objs.pond;if(!o||!o.bub||o.dead||o.hidden)return;const B=o.bub,up=B.on&&o.lvl>.5;
@@ -1525,7 +1582,7 @@ function catsInit(){cats.on=1;
 function catOk(x,z){const p=objs.pond;if(p&&!p.hidden&&!p.dead&&p.a){const w=pondLocal(p,x,z);if(Math.hypot(w.x/p.a,w.z/p.b)<1.5)return false;}for(const k in objs){const o=objs[k];if(!o||!o.cols||o.hidden||o.dead||k==='pond')continue;if(Math.hypot(x-o.x,z-o.z)<(o.rad||0)-3)return false;}return true;}
 function catNear(){let b=null,bd=1e9;cats.list.forEach(c=>{const d=Math.hypot(P.x-c.n.position.x,P.z-c.n.position.z);if(d<bd){bd=d;b=c;}});return {c:b,d:bd};}
 function catsUpdate(dt){if(!cats.on){if(Object.keys(objs).length>10&&objs.house)catsInit();return;}
- cats.list.forEach(c=>{const n=c.n,px=n.position.x,pz=n.position.z;c.t-=dt;if(c.pur>0)c.pur-=dt;
+ cats.list.forEach(c=>{const n=c.n,px=n.position.x,pz=n.position.z;c.t-=dt;if(c.pur>0){c.pur-=dt;c.pt=(c.pt||0)-dt;if(c.pt<=0&&Math.hypot(P.x-px,P.z-pz)<6){c.pt=.12;try{AU.tone(95+Math.random()*25,70,.1,.07,'triangle');}catch(e){}}}
   const dP=Math.hypot(P.x-px,P.z-pz);
   if(c.sit>0){c.sit-=dt;n.position.y=0;n.rotation.x=-.25;return;}n.rotation.x=0;
   if(mode==='drive'&&dP<8){const a=Math.atan2(px-P.x,pz-P.z);c.tx=px+Math.sin(a)*14;c.tz=pz+Math.cos(a)*14;c.t=3;}
@@ -1773,8 +1830,8 @@ function buildTraffic(){const cols=['#b3402b','#2f5da8','#e8e4da','#3a3d40','#d8
   bx(1.8,.7,4.4,0,.65,0,c);bx(1.6,.6,suv?2.8:2.2,0,1.25,suv?-.3:-.2,c);bx(1.62,.4,suv?2.6:2,0,1.28,suv?-.3:-.2,'#3a4a5a');for(const x of[-.9,.9])for(const z of[-1.4,1.4])bx(.25,.6,.6,x,.3,z,'#1a1a1a');
   cars.push({n,s:Math.random()*total,dir:i%2?1:-1,v:13+Math.random()*16,lane:5.4});}}
 function anim3(dt){
- if(undoSt.last===null&&objs.house)undoBase();hayUpdate(dt);wxUpdate(dt);secUpdate(dt);if(!pgs.on&&objs.hangar&&cats.on)pgInit();if(pgs.on)pgs.th.forEach(c=>c.setEnabled(pgDay()));
- hhUpdate(dt);depUpdate(dt);crashUpdate(dt);jailUpdate(dt);catsUpdate(dt);bubUpdate(dt);birdsUpdate(dt);
+ if(undoSt.last===null&&objs.house)undoBase();utvHomeInit();hayUpdate(dt);wxUpdate(dt);secUpdate(dt);if(!pgs.on&&objs.hangar&&cats.on)pgInit();if(pgs.on)pgs.th.forEach(c=>c.setEnabled(pgDay()));
+ hhUpdate(dt);depUpdate(dt);crashUpdate(dt);jailUpdate(dt);huntUpdate(dt);torUpdate(dt);catsUpdate(dt);bubUpdate(dt);birdsUpdate(dt);
  if(barge.n){barge.x+=barge.dir*3.6*dt;if(barge.x>2800)barge.dir=-1;if(barge.x<-2800)barge.dir=1;barge.n.position.set(barge.x,0,riverMidZ(barge.x)+(barge.dir>0?60:-60));barge.n.rotation.y=barge.dir>0?0:Math.PI;
   if(!anim3.bh)anim3.bh=0;anim3.bh-=dt;if(anim3.bh<=0){anim3.bh=40+Math.random()*60;try{const d=Math.hypot(P.x-barge.x,P.z-barge.n.position.z);if(d<1400)AU.horn(Math.max(.1,1-d/1400));}catch(e){}}}
  const total=hwyCum[hwyCum.length-1];
@@ -1954,7 +2011,7 @@ if(z<-440&&!boatState.on){const rn=riverNorthZ(x);if(z<rn-.5&&z>riverSouthZ(x))z
 addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'&&!e.repeat)interact();if(e.code==='KeyM'&&!e.repeat)toggleMap();if(e.code==='KeyT'&&!e.repeat)cycleSeason();
  if(e.code==='Escape'&&!e.repeat&&mode!=='map')setPause(!paused);else if(e.code==='KeyP'&&!e.repeat&&paused)setPause(false);
  if(e.code==='KeyG')toggleGrab();
- if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||'')){const kb={Digit4:'b4wd',KeyH:'bLights',KeyB:'bBeam',KeyZ:'bSprint',KeyX:'bTime',KeyN:'bSound',KeyC:'bMonV',KeyO:'bMonS'};const id=kb[e.code];if(id){const bt=$(id);if(bt&&bt.style.display!=='none')bt.click();}}
+ if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||'')){const kb={Digit4:'b4wd',KeyH:'bLights',KeyB:'bBeam',KeyZ:'bSprint',KeyX:'bTime',KeyN:'bSound',KeyC:'bMonV',KeyO:'bMonS'};const id=(e.code==='KeyC'&&sec.on)?null:kb[e.code];if(id){const bt=$(id);if(bt&&bt.style.display!=='none')bt.click();}}
  if(mode==='drive'&&e.code==='KeyV')drvView=drvView?0:1;
  if(mode==='hov'&&e.code==='KeyV')hov.view=1-hov.view;if(mode==='hov'&&e.code==='KeyP'&&!paused)hovDrop();if(mode==='hov'&&e.code==='KeyJ')hovJump();if((mode==='cub'||mode==='sky')&&e.code==='KeyV'){cub.view=1-cub.view;sk.view=cub.view;}
  if(mode==='cub'&&e.code==='KeyJ')skyJump();
@@ -2006,7 +2063,7 @@ function cycleSeason(){season=(season+1)%4;seasonUpdate();toast('Season: '+SEASO
 function seasonUpdate(){applyTileTint();const c=crownSeason[season];crownMatA.diffuseColor=C3.FromHexString(c[0]);crownMatB.diffuseColor=C3.FromHexString(c[1]);
  const vis=season!==3;crownA.isVisible=vis;crownB.isVisible=vis;canopies.forEach(m=>m.isVisible=vis);}
 seasonUpdate();
-function enter(o){mode='drive';cur=o;cur.sp=0;$('joy').style.display='none';toast(o.label+'. W/S gas and reverse, A/D steer, Space brake, E to get out.',2600);}
+function enter(o){if(o.imp){toast('That vehicle is impounded. Pay the $40 fee where it is normally parked to get it back.',3500);return;}mode='drive';cur=o;cur.sp=0;$('joy').style.display='none';toast(o.label+'. W/S gas and reverse, A/D steer, Space brake, E to get out.',2600);}
 var drvView=0;
 function exitVeh(){const o=cur;drvView=0;o.root.setEnabled(true);const c=Math.cos(o.rot),s=Math.sin(o.rot);let q=collide(o.x+c*2.4,o.z-s*2.4,.4);P.x=q[0];P.z=q[1];P.yaw=o.rot;P.pitch=.1;o.sp=0;mode='walk';cur=null;}
 
@@ -2046,7 +2103,7 @@ function rcUpdate(dt){
 /* ================= WALK / DRIVE ================= */
 function walk(dt){
  if(!gm.on){if(key('ArrowLeft'))P.yaw-=1.9*dt;if(key('ArrowRight'))P.yaw+=1.9*dt;if(key('ArrowUp'))P.pitch=clamp(P.pitch-1.3*dt*lookSign(),-1.4,1.4);if(key('ArrowDown'))P.pitch=clamp(P.pitch+1.3*dt*lookSign(),-1.4,1.4);}
- if(jr.on){jrUpdate(dt);return;}
+ if(jr.on){jrUpdate(dt);return;}if(tw.on){twUpdate(dt);return;}
  if(boatState.on){boatUpdate(dt);return;}
  if(objs.pond&&objs.pond.tr&&objs.pond.tr.on){trampUpdate(dt);return;}
  let f=(key('KeyW')?1:0)-(key('KeyS')?1:0)+mv.y,s=(key('KeyD')?1:0)-(key('KeyA')?1:0)+mv.x;
@@ -2310,7 +2367,7 @@ function vrUpdate(dt){if(!vr.on)return;const wr=a=>{while(a>Math.PI)a-=2*Math.PI
 scene.onBeforeRenderObservable.add(()=>{if(!vr.on)return;const t=cam.getTarget(),pos=cam.position,f=t.subtract(pos).normalize(),r=V3.Cross(V3.Up(),f).normalize();
  for(const [c,sd] of[[vrL,-1],[vrR,1]]){c.position.copyFrom(pos).addInPlace(r.scale(sd*.032));c.setTarget(c.position.add(f.scale(10)));}});
 engine.runRenderLoop(()=>scene.render());
-window.G={jr,gmStart,gmStep,gmDraw,jail,jailStart,depMenu,hay,hayQ,undoDo,undoSt,undoCommit,sec,secToggle,secSel,wx,wxPick,snowAt,pgs,sk,bf,wp,hwyZ,dep,depStart,cats,catsInit,hhS:hwyS,hh,hhStart,hhNearHwy,cars,hovS:()=>hovS,hovInit,startHov,hov,hovAway,mudAt,mudInit,mudP:()=>mudP,gm:()=>gm,gIn,nearTree,fellTree,lt,logs,falling,felled,mowMeadows,customs,fm,BABYLON,cf,tvNext,hwyZ,setHour:h=>{hour=h;},tvNext,AU,rcJump,startRC,sk,toast,objs,P,rcs,scene,acts,GOALS,inv,cub,coon,customs,mowAt,goal,setMode:m=>{mode=m;},tilesDone:()=>tilesDone,trees:()=>treeData.length};
+window.G={tor,torStart,hunt,huntStart,impound,utvHome,tw,jr,gmStart,gmStep,gmDraw,jail,jailStart,depMenu,hay,hayQ,undoDo,undoSt,undoCommit,sec,secToggle,secSel,wx,wxPick,snowAt,pgs,sk,bf,wp,hwyZ,dep,depStart,cats,catsInit,hhS:hwyS,hh,hhStart,hhNearHwy,cars,hovS:()=>hovS,hovInit,startHov,hov,hovAway,mudAt,mudInit,mudP:()=>mudP,gm:()=>gm,gIn,nearTree,fellTree,lt,logs,falling,felled,mowMeadows,customs,fm,BABYLON,cf,tvNext,hwyZ,setHour:h=>{hour=h;},tvNext,AU,rcJump,startRC,sk,toast,objs,P,rcs,scene,acts,GOALS,inv,cub,coon,customs,mowAt,goal,setMode:m=>{mode=m;},tilesDone:()=>tilesDone,trees:()=>treeData.length};
 }
 </script>
 <script>
