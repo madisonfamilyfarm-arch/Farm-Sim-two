@@ -77,14 +77,14 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 </div>
 <div id="btns">
  <div class="row hide" id="rcrow"><div class="btn" id="bThrU">Thr +</div><div class="btn" id="bThrD">Thr -</div><div class="btn" id="bInv">Invert</div><div class="btn" id="bView">View</div><div class="btn" id="bJump">Jump</div></div>
- <div class="row"><div class="btn" id="bSeason">Season</div><div class="btn" id="bSec">Cameras</div><div class="btn" id="bFork" style="display:none">Forks up/down</div><div class="btn" id="bSecN" style="display:none">Next camera</div><div class="btn" id="bTime">Time x1</div><div class="btn act" id="bGetOff" style="display:none">Get off</div><div class="btn" id="bGrab">Move</div><div class="btn" id="bPause">Pause</div><div class="btn" id="bLook">Arrows up/down: inverted</div><div class="btn" id="b4wd" style="display:none">4WD: off</div><div class="btn" id="bLights" style="display:none">Lights: auto</div><div class="btn" id="bBeam" style="display:none">Beam: 3/5</div><div class="btn" id="bMonV" style="display:none">Monitor: Sonar</div><div class="btn" id="bMonS" style="display:none">Monitor: large</div><div class="btn" id="bVR">VR mode</div><div class="btn" id="bSprint">Sprint: off</div><div class="btn" id="bSound">Sound: on</div><div class="btn" id="bMap">Build</div></div>
+ <div class="row"><div class="btn" id="bSeason">Season</div><div class="btn" id="bSec">Cameras</div><div class="btn" id="bFlash">Flashlight: auto</div><div class="btn" id="bFork" style="display:none">Forks up/down</div><div class="btn" id="bSecN" style="display:none">Next camera</div><div class="btn" id="bTime">Time x1</div><div class="btn act" id="bGetOff" style="display:none">Get off</div><div class="btn" id="bGrab">Move</div><div class="btn" id="bPause">Pause</div><div class="btn" id="bLook">Arrows up/down: inverted</div><div class="btn" id="b4wd" style="display:none">4WD: off</div><div class="btn" id="bLights" style="display:none">Lights: auto</div><div class="btn" id="bBeam" style="display:none">Beam: 3/5</div><div class="btn" id="bMonV" style="display:none">Monitor: Sonar</div><div class="btn" id="bMonS" style="display:none">Monitor: large</div><div class="btn" id="bVR">VR mode</div><div class="btn" id="bSprint">Sprint: off</div><div class="btn" id="bSound">Sound: on</div><div class="btn" id="bMap">Build</div></div>
  <div class="btn act" id="bAct">Action</div>
  <div id="gpad" style="display:none;position:fixed;left:10px;bottom:70px;z-index:30;gap:8px;align-items:center"><div class="btn" id="gL">Left</div><div style="display:flex;flex-direction:column;gap:8px"><div class="btn" id="gU">Up</div><div class="btn" id="gD">Down</div></div><div class="btn" id="gR">Right</div><div class="btn" id="gX">Quit</div></div>
 </div>
 <div id="pauseov" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.72);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:system-ui"><div style="font-size:30px;font-weight:700">Paused</div><div class="btn act" id="pauseGo" style="min-width:140px;font-size:18px">Resume</div><div style="font-size:13px;opacity:.7">Esc or P also resumes</div></div>
 <div id="hhmenu" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:rgba(14,24,18,.92);color:#fff;padding:16px 18px;border-radius:14px;min-width:240px;max-height:80vh;overflow:auto;font-family:system-ui"></div>
 <div id="load"><h1>Real Farm Sim</h1>
- <p>Real Farm Sim v48 - Rome, Indiana</p>
+ <p>Real Farm Sim v52 - Rome, Indiana</p>
  <p id="loadmsg">Loading satellite imagery...</p>
  <p style="font-size:12px;opacity:.75">Walk: WASD / left thumb. Look: mouse / right thumb. Shift: run. E or Action: do things. Arrow keys: left and right turn the view, up and down look up and down (in vehicles and aircraft, up and down are throttle or climb). Computer keys: Z sprint toggle, 4 four-wheel drive, H headlights, B beam, X time, N sound, C and O fishing monitor, V camera. M or Build: move, resize, recolor and add buildings. Walk into the house, barn, hangar and shed. T: season. Space: brake.</p>
  <button id="go" class="hide">Start</button></div>
@@ -1206,18 +1206,20 @@ function depBuild(){const n=new BABYLON.TransformNode('dynDep',scene),bx=(w,h,d,
  bx(1.9,.75,4.8,0,.65,0,'#1f4fb8');bx(1.7,.6,2.4,0,1.25,-.2,'#1f4fb8');bx(1.72,.45,2.2,0,1.28,-.2,'#2a3a4a');bx(1.92,.5,1.3,0,.7,1.7,'#1c1c1c');bx(1.92,.5,1.2,0,.7,-1.8,'#1c1c1c');bx(1.95,.2,.3,0,.9,.4,'#f2f2f2');bx(1.3,.08,.45,0,1.58,-.2,'#111');
  for(const x of[-.95,.95])for(const z of[-1.5,1.5])bx(.25,.6,.6,x,.3,z,'#111');
  n.bar1=bx(.62,.2,.38,-.34,1.7,-.2,'#e22','#ff2020');n.bar2=bx(.62,.2,.38,.34,1.7,-.2,'#22e','#2040ff');n.setEnabled(false);return n;}
-function depStart(v,why){if(dep.on)return;dep.reason=why||'speeding';dep.grace=2;if(!dep.n)dep.n=depBuild();const fx=Math.sin(v.rot),fz=Math.cos(v.rot);dep.x=v.x-fx*75;dep.z=v.z-fz*75;dep.h=v.rot;dep.sp=Math.max(30,Math.abs(v.sp)+8);dep.on=1;dep.st=0;dep.t=0;dep.stop=0;dep.gone=0;dep.n.setEnabled(true);toast('Sirens! A Perry County deputy is chasing you. Pull over and stop! You have two seconds.',5000);}
+function depStart(v,why){if(dep.on)return;dep.reason=why||'speeding';dep.grace=2;if(!dep.n)dep.n=depBuild();const fx=Math.sin(v.rot),fz=Math.cos(v.rot);dep.x=v.x-fx*75;dep.z=v.z-fz*75;dep.h=v.rot;dep.sp=Math.max(30,Math.abs(v.sp)+8);dep.on=1;dep.st=0;dep.t=0;dep.stop=0;dep.gone=0;dep.n.setEnabled(true);if(onHwy(v.x,v.z))depAmbush(v);else toast('Sirens! A Perry County deputy is chasing you. Pull over and stop! You have two seconds.',5000);}
+function depAmbush(v){const dir=Math.sin(v.rot)>=0?1:-1,x=v.x+dir*190,side=dir>0?1:-1;dep.amb=1;dep.dir=dir;dep.x=x;dep.z=hwyZ(x)+side*17;dep.h=side>0?Math.PI:0;dep.sp=0;dep.amT=0;dep.n.position.set(dep.x,0,dep.z);dep.n.rotation.y=dep.h;dep.n.bar1.setEnabled(false);dep.n.bar2.setEnabled(false);}
+function depAmb(dt){const v=cur;dep.amT+=dt;if(mode!=='drive'||!v||dep.amT>90||Math.abs(v.x-dep.x)>700){depEnd();return;}const ahead=(v.x-dep.x)*dep.dir;if(ahead>20){dep.amb=0;dep.grace=2;dep.st=0;dep.t=0;dep.stop=0;dep.h=dep.dir>0?Math.PI/2:-Math.PI/2;dep.sp=6;toast('A deputy pulls out of a hidden spot on the roadside, sirens blaring! You have two seconds to stop.',5500);try{AU.horn(.5,true);}catch(e){}}}
 function depEnd(msg){dep.on=0;if(dep.n)dep.n.setEnabled(false);if(msg)toast(msg,5000);}
-function depUpdate(dt){if(!dep.on)return;const n=dep.n,v=cur;dep.fl+=dt;const on1=Math.floor(dep.fl*6)%2===0;n.bar1.setEnabled(on1);n.bar2.setEnabled(!on1);
+function depUpdate(dt){if(!dep.on)return;const n=dep.n,v=cur;if(dep.amb){depAmb(dt);return;}dep.fl+=dt;const on1=Math.floor(dep.fl*6)%2===0;n.bar1.setEnabled(on1);n.bar2.setEnabled(!on1);
  dep.sir-=dt;if(dep.sir<=0){dep.sir=.65;const d=Math.hypot(P.x-dep.x,P.z-dep.z);try{AU.tone(650,1250,.6,Math.max(.03,.16*(1-d/260)));}catch(e){}}
  if(dep.st===2){dep.gone+=dt;dep.sp=Math.min(40,dep.sp+16*dt);dep.x+=Math.sin(dep.h)*dep.sp*dt;dep.z+=Math.cos(dep.h)*dep.sp*dt;n.position.set(dep.x,0,dep.z);n.rotation.y=dep.h;if(dep.gone>7)depEnd();return;}
- if(mode!=='drive'||!v){if(!jail.on&&dep.st<2){toast('You bailed out and ran. The deputy tackles you.',4000);jailStart();}else depEnd();return;}
+ if(mode!=='drive'||!v){if(!jail.on&&dep.st<2){toast('You bailed out and ran. The deputy tackles you.',4000);jailStart('fled');}else depEnd();return;}
  if(dep.grace>0)dep.grace-=dt;
  if(dep.st===3){v.sp=0;}
- const dx=v.x-dep.x,dz=v.z-dep.z,d=Math.hypot(dx,dz),ang=Math.atan2(dx,dz);let da=ang-dep.h;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;dep.h+=da*Math.min(1,4*dt);
- const want=dep.grace>0?Math.abs(v.sp):d>12?Math.max(dep.sp,Math.abs(v.sp)+10):Math.abs(v.sp)*.9;dep.sp+=(Math.min(80,want)-dep.sp)*Math.min(1,2*dt);if(d<9&&dep.sp>Math.abs(v.sp))dep.sp=Math.abs(v.sp)+1;
+ const dx=v.x-dep.x,dz=v.z-dep.z,d=Math.hypot(dx,dz);let tdx=dx,tdz=dz;if(dep.st===1){const fx=Math.sin(v.rot),fz=Math.cos(v.rot);tdx=v.x+fx*9+Math.cos(v.rot)*1.5-dep.x;tdz=v.z+fz*9-Math.sin(v.rot)*1.5-dep.z;}const ang=Math.atan2(tdx,tdz),td=Math.hypot(tdx,tdz);let da=ang-dep.h;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;dep.h+=da*Math.min(1,4*dt);
+ const want=dep.st===1?(td>7?Math.abs(v.sp)+14:Math.max(0,Math.abs(v.sp)-9)):dep.grace>0?Math.abs(v.sp):d>12?Math.max(dep.sp,Math.abs(v.sp)+10):Math.abs(v.sp)*.9;dep.sp+=(Math.min(80,want)-dep.sp)*Math.min(1,2*dt);if(d<9&&dep.st!==1&&dep.sp>Math.abs(v.sp))dep.sp=Math.abs(v.sp)+1;
  dep.x+=Math.sin(dep.h)*dep.sp*dt;dep.z+=Math.cos(dep.h)*dep.sp*dt;n.position.set(dep.x,0,dep.z);n.rotation.y=dep.h;
- if(d<14&&dep.grace<=0){dep.t+=dt;if(dep.st===0){dep.st=1;toast('The deputy is on your bumper. Stop the vehicle!',4000);try{AU.horn(.5,true);}catch(e){}}
+ if(d<14&&dep.grace<=0){dep.t+=dt;if(dep.st===0){dep.st=1;toast('The deputy pulls alongside and cuts in front of you, braking. Pull over and stop!',4500);try{AU.horn(.5,true);}catch(e){}}
   if(Math.abs(v.sp)<2.5)dep.stop+=dt;else dep.stop=Math.max(0,dep.stop-dt*.5);
   if(dep.stop>1.2){v.sp=0;dep.st=3;depMenu();}
   }
@@ -1230,25 +1232,73 @@ function depMenu(){let m=$('depmenu');if(!m){m=document.createElement('div');m.i
  mk('Go to jail (about half a day)',()=>{jailStart();});
  m.style.display='block';}
 /* ---------- jail ---------- */
-var jail={o:null,on:0,end:0,gate:null,gateCol:null,rattle:0,fade:null};
+var jail={o:null,on:0,end:0,gates:[],lobby:null,rattle:0,fade:null,spoon:0,dig:0,out:0,npcs:[],guard:null,rec:0,hrs:12,released:0},jr={on:0,s:0,s1:0,dir:1,ov:null,skip:null,t:0};
 function jailFade(){if(!jail.fade){const f=document.createElement('div');f.style.cssText='position:fixed;inset:0;background:#000;z-index:70;opacity:0;pointer-events:none;transition:opacity .5s';document.body.appendChild(f);jail.fade=f;}jail.fade.style.opacity=1;setTimeout(()=>{jail.fade.style.opacity=0;},1400);}
-function jailBuild(){const r=newRoot('jail'),cols=[],wl=M('#8c8f94'),dk=M('#2b2f33'),fl=M('#6e6e6a'),bars=M('#3a3d42'),H=3.2,t=.25;
- box(r,10,.15,8,0,.07,0,fl);box(r,10.6,.3,8.6,0,H+.15,0,M('#55595e'));
- wallH(r,cols,-5,5,-4,H,t,wl);wallH(r,cols,-5,5,4,H,t,wl,[[2.5,1.4,2.2]]);wallV(r,cols,-4,4,-5,H,t,wl);wallV(r,cols,-4,4,5,H,t,wl);
- for(let z=-3.9;z<=3.95;z+=.25){box(r,.06,H-.2,.06,0,(H-.2)/2+.1,z,bars);}box(r,.1,.12,8,0,H-.15,0,bars);
- const gate=dynNode(r,0,0,0);for(let z=-.6;z<=.65;z+=.25)put(BABYLON.MeshBuilder.CreateBox('dynGate',{width:.08,height:2.4,depth:.06},scene),gate,0,1.2,z,M('#8a2a2a'));
- cols.push([0,-2.35,.1,1.6]);cols.push([0,2.35,.1,1.6]);const gc=[0,0,.12,.7];cols.push(gc);jail.gate=gate;jail.gateCol=gc;
- box(r,2.2,.4,1,-3.9,.5,-3.2,M('#5a4a3a'));box(r,2.2,.12,1,-3.9,.78,-3.2,M('#c9c4b4'));box(r,.5,.45,.5,-4.4,.25,2.6,M('#d8d8d2'));box(r,.8,.2,.04,-3.8,2.4,-3.88,M('#111'));
- box(r,2.2,.9,.9,3.3,.45,-2.6,M('#6a4a2a'));box(r,.8,.5,.5,3.3,.25,-1.6,M('#3a2a20'));box(r,.3,.5,.3,3.3,1.15,-2.6,M('#e8e8e0'));box(r,1.2,1.9,.5,4.4,.95,.4,M('#555'));box(r,1.6,1,.04,4.95,1.8,2.2,M('#c9a24a'));
- box(r,.5,.9,.3,3.3,1.0,-3.2,M('#1f4fb8'));sph(r,.3,3.3,1.65,-3.2,M('#d9a47e'));
- finish(r);const o=reg('jail','Perry County Jail',r,cols,[-1440,-130,0],{noTree:14});jail.o=o;
- A(()=>{if(!jail.on||jail.end<=0||!jail.o)return 1e9;const w=wp(o,-4.3,0);return Math.hypot(P.x-w[0],P.z-w[1])<3.6?1:1e9;},()=>jail.end>0&&tAbs<jail.end?'Sleep on the bunk (skip ahead to your release)':'',()=>{if(jail.end>0&&tAbs<jail.end){const d=jail.end-tAbs;hour=(hour+d)%24;tAbs=jail.end;toast('You sleep it off.',2500);}});
- A(()=>{if(!jail.on||!jail.o||tAbs>=jail.end)return 1e9;const w=wp(o,-.8,0);return Math.hypot(P.x-w[0],P.z-w[1])<2.6?1:1e9;},()=>'Rattle the cell door',()=>{jail.rattle++;try{AU.thud();}catch(e){}toast(jail.rattle<4?'Locked tight. '+Math.ceil(jail.end-tAbs)+' hours to go.':jail.rattle<7?'The deputy: "Nice try. Sit down."':'Just kidding. There is no way out of this one.',2500);});
+function jailMan(x,z,rot,cloth,hat){const n=dynNode(null,x,0,z),m=M(cloth),sk=M('#d9a47e'),pn=M(cloth==='#e8761a'?'#c9621a':'#15233a');
+ [-.12,.12].forEach(o=>put(BABYLON.MeshBuilder.CreateBox('dynMan',{width:.18,height:.85,depth:.2},scene),n,o,.43,0,pn));put(BABYLON.MeshBuilder.CreateBox('dynMan',{width:.55,height:.65,depth:.3},scene),n,0,1.18,0,m);
+ [-.36,.36].forEach(o=>put(BABYLON.MeshBuilder.CreateBox('dynMan',{width:.14,height:.6,depth:.16},scene),n,o,1.15,0,m));
+ const hd=put(BABYLON.MeshBuilder.CreateSphere('dynMan',{diameter:.3,segments:6},scene),n,0,1.68,0,sk);if(hat)put(BABYLON.MeshBuilder.CreateBox('dynMan',{width:.36,height:.1,depth:.4},scene),n,0,1.86,.02,M('#15233a'));n.rotation.y=rot;return n;}
+function jailBuild(){const r=newRoot('jail'),cols=[],wl=M('#9a9a96'),inn=M('#b9b9b2'),dk=M('#2b2f33'),fl=M('#6e6e6a'),bars=M('#3a3d42'),H=4,t=.3;
+ box(r,36,.15,24,0,.07,0,fl);box(r,37,.4,25,0,H+.2,0,M('#55595e'));
+ wallH(r,cols,-18,18,-12,H,t,wl,[[-12,1.8,2.6]]);wallH(r,cols,-18,18,12,H,t,wl);wallV(r,cols,-12,12,-18,H,t,wl);wallV(r,cols,-12,12,18,H,t,wl);
+ wallH(r,cols,-18,18,-3,H,.2,inn,[[-12,1.8,2.4],[0,1.8,2.4],[12,1.8,2.4]]);wallV(r,cols,-12,-3,-6,H,.2,inn);wallV(r,cols,-12,-3,6,H,.2,inn);
+ for(const x of[-12,-6,0,6,12])wallV(r,cols,4,12,x,H,.2,inn);
+ const CX=[-15,-9,-3,3,9,15];jail.gates=[];
+ CX.forEach((cx,ci)=>{for(let x=cx-3;x<=cx+3.01;x+=.25){if(Math.abs(x-cx)<.75)continue;box(r,.06,H-.3,.06,x,(H-.3)/2+.1,4,bars);}box(r,6,.1,.12,cx,H-.25,4,bars);
+  cols.push([cx-1.85,4,1.15,.1]);cols.push([cx+1.85,4,1.15,.1]);const gc=[cx,4,.72,.12];cols.push(gc);const g=dynNode(r,cx,0,4);for(let z=-.65;z<=.7;z+=.25)put(BABYLON.MeshBuilder.CreateBox('dynGate',{width:.07,height:2.6,depth:.06},scene),g,z,1.3,0,M('#8a2a2a'));jail.gates.push({g,col:gc,ci});
+  box(r,2.2,.4,.9,cx-1.6,.5,10.7,M('#5a4a3a'));box(r,2.2,.12,.9,cx-1.6,.78,10.7,M('#c9c4b4'));box(r,.5,.45,.5,cx+2.2,.25,11.4,M('#d8d8d2'));box(r,.7,.5,.04,cx+1,2.2,11.85,M('#111'));});
+ const lc=[-12,-12,.8,.18];cols.push(lc);jail.lobby=lc;
+ box(r,3,.9,1,-12,.45,-8,M('#6a4a2a'));box(r,.8,.5,.5,-12,.25,-7,M('#3a2a20'));box(r,3,.1,.3,-16,.5,-6,M('#6a4a2a'));box(r,1.6,1,.04,-17.6,2.2,-5,M('#c9a24a'));
+ box(r,3.4,.9,1.4,0,.45,-8.6,M('#7a5a35'));[-1.6,1.6].forEach(x=>box(r,.9,.45,.4,x,.23,-8.6,M('#5a3d28')));box(r,1.2,.9,.12,0,1.6,-11.8,M('#111'),0,0,0);box(r,.9,2.2,.4,4.6,1.1,-8,M('#5a3d28'));
+ box(r,.1,.1,3,12,2.4,-8,M('#888'));[-1.4,1.4].forEach(x=>box(r,.08,2.4,.08,12+x,1.2,-8,M('#888')));box(r,2.6,.15,.6,9,.4,-5.5,M('#444'));box(r,1.4,.3,.6,15,.3,-10,M('#2a2a2a'));
+ box(r,.5,2.4,.3,13,1.2,2,M('#cc3'),0,0,0);
+ finish(r);const o=reg('jail','Perry County Correctional',r,cols,[JAILX,JAILZ(),0],{noTree:40});jail.o=o;
+ // people
+ const guard=jailMan(wp(o,-12,-8.8)[0],wp(o,-12,-8.8)[1],0,'#1f4fb8',1);jail.guard=guard;
+ const inm=[[-9,9,3.14,'Ray',['Keep your head down and the days go by.','They let us out for rec in the morning, afternoon and evening. Lockdown at night.','The guard sleeps like a rock around midnight. Not that I said anything.']],[3,9,3.14,'Big Dee',['Speeding? Everybody in here says it was just speeding.','Try the common room table. Folks leave things behind.']],[15,9,3.14,'Tommy',['I rolled a hay bale into a cruiser. Long story.','Nobody has dug out of here in years. Years.']],[-15,9,3.14,'Old Pete',['Hard to get out unless you wait. Real hard.','The wall behind my bunk is cold and thick.']],[-1,-8,1.5,'Marcus',['Cards? Nah. They took the deck.','Rec time ends at ten, then it is lights out.']],[1,-9.5,-1.5,'Walt',['I keep the TV on the farm channel.','You get used to the clanging.']],[12,-9,0,'Gus',['Nine hundred pushups today. Ask me tomorrow.','The bar is bolted in. Believe me, I checked.']]];
+ jail.npcs=inm.map(v=>{const w=wp(o,v[0],v[1]);const n=jailMan(w[0],w[1],v[2],'#e8761a',0);return{n,name:v[3],lines:v[4],k:0};});
+ // actions
+ const nearL=(lx,lz,r)=>()=>{if(!jail.on)return 1e9;const w=wp(o,lx,lz),d=Math.hypot(P.x-w[0],P.z-w[1]);return d<r?d:1e9;};
+ const hrsLeft=()=>Math.max(0,Math.ceil(jail.end-tAbs));
+ A(()=>{if(!jail.on)return 1e9;let b=1e9;jail.npcs.concat([{n:jail.guard,g:1}]).forEach(q=>{const d=Math.hypot(P.x-q.n.position.x,P.z-q.n.position.z);if(d<b)b=d;});return b<2.6?b:1e9;},()=>{const q=jailNear();return q?(q.g?'Talk to the guard':'Talk to '+q.name):'';},()=>{const q=jailNear();if(!q)return;
+  if(q.g){const night=hour>=23||hour<5;toast(night?'The guard is slumped over the desk, snoring.':jail.released?'The guard: "You are free to go."':'The guard: "'+hrsLeft()+' hours left. Rec is 8 to 10, 2 to 4 and 6 to 8. Behave."',3500);}
+  else{toast(q.name+': "'+q.lines[q.k%q.lines.length]+'"',4200);q.k++;}});
+ A(nearL(-3-1.6,10.7,2.6),()=>jail.end>tAbs?'Sleep on the bunk (skip ahead until morning)':'',()=>{if(tAbs>=jail.end)return;let d=(7-hour+24)%24;if(d<1)d+=24;d=Math.min(d,jail.end-tAbs);hour=(hour+d)%24;tAbs+=d;toast('You sleep. Hours pass.',2500);});
+ A(nearL(-3,4.6,2.8),()=>{const g=jail.gates[2];return g&&g.col&&jail.o.cols.indexOf(g.col)>=0?'Rattle the cell door':'';},()=>{jail.rattle++;try{AU.thud();}catch(e){}toast(jail.rattle<4?'Locked tight.':jail.rattle<7?'The guard yells: "Knock it off!"':'No way out that way. Wait for rec time or find another route.',2500);});
+ A(nearL(0,-8.2,2.8),()=>!jail.spoon?'Search the common room table':'Watch the TV',()=>{if(!jail.spoon){jail.spoon=1;toast('Under the table: a bent metal spoon. You pocket it.',4000);}else toast(['The TV shows the weather in Perry County.','A game show. Nobody is watching it.','The farm report. Eggs are up.'][Math.floor(Math.random()*3)],3000);});
+ A(nearL(14,-8,3),()=>'Work out in the gym',()=>{hour=(hour+.5)%24;tAbs+=.5;toast('You do pull-ups and pushups. Half an hour passes.',2500);});
+ A(nearL(-3,11.2,2.2),()=>{if(!jail.spoon)return 'The wall behind the bunk is cold concrete';return jail.dig>=6?'Crawl through the tunnel':'Dig at the wall with the spoon ('+jail.dig+'/6)';},()=>{
+  if(!jail.spoon)return toast('You would need something to dig with.',2500);
+  if(jail.dig>=6){jail.on=0;jail.end=0;inv.fugit=1;jailFade();setTimeout(()=>{const w=wp(o,-3,17);P.x=w[0];P.z=w[1];P.y=0;toast('You crawl out behind the building. You escaped, but now you are wanted. Get far away. If they catch you again it is 24 extra hours.',7000);},700);return;}
+  const night=hour>=23||hour<5;if(!night&&Math.random()<.4){jail.end+=12;jail.dig=0;jail.spoon=0;toast('The guard hears you, finds the hole and takes the spoon. Twelve more hours.',5500);return;}
+  jail.dig++;try{AU.burst(1800,3,.12,.1);}catch(e){}toast(night?'The guard is snoring. You chip away ('+jail.dig+'/6).':'You scrape at the wall, listening. ('+jail.dig+'/6) The guard might hear you in the daytime.',2500);});
+ A(nearL(-12,-9.5,3.5),()=>jail.released?'Ask the deputy for a ride back to the farm':'',()=>{if(!jail.released)return;jail.on=0;jailFade();setTimeout(()=>{const w=wp(objs.hangar,0,24);P.x=w[0];P.z=w[1];P.y=0;toast('The deputy drives you back to the farm.',3500);},700);});
  return o;}
-function jailStart(){{const dm=$('depmenu');if(dm)dm.style.display='none';}if(mode==='drive'&&cur){try{exitVeh();}catch(e){}}if(!jail.o)jailBuild();depEnd();jailFade();toast('The deputy cuffs you and drives you to the Perry County jail. About 12 hours to serve.',6000);
- setTimeout(()=>{const w=wp(jail.o,-2.6,0);P.x=w[0];P.z=w[1];P.y=0;P.yaw=Math.atan2(wp(jail.o,3,0)[0]-w[0],wp(jail.o,3,0)[1]-w[1]);P.pitch=.05;jail.on=1;jail.end=tAbs+12;jail.rattle=0;if(jail.gate)jail.gate.setEnabled(true);if(jail.gateCol&&jail.o.cols.indexOf(jail.gateCol)<0)jail.o.cols.push(jail.gateCol);},700);}
-function jailUpdate(dt){if(!jail.on||!jail.o)return;if(tAbs>=jail.end&&jail.gate&&jail.gate.isEnabled()){jail.gate.setEnabled(false);const k=jail.o.cols.indexOf(jail.gateCol);if(k>=0)jail.o.cols.splice(k,1);toast('You have served your time. The deputy unlocks the cell. You are free to go.',6000);}
- if(tAbs>=jail.end){const w=wp(jail.o,0,0);if(Math.hypot(P.x-w[0],P.z-w[1])>9){jail.on=0;}}}
+const JAILX=1880,JAILZ=()=>hwyZ(1880)+55;
+function jailNear(){let b=null,bd=2.6;jail.npcs.forEach(q=>{const d=Math.hypot(P.x-q.n.position.x,P.z-q.n.position.z);if(d<bd){bd=d;b=q;}});{const d=Math.hypot(P.x-jail.guard.position.x,P.z-jail.guard.position.z);if(d<bd){b={g:1,n:jail.guard};}}return b;}
+function jailStart(why){why=why||dep.reason;{const dm=$('depmenu');if(dm)dm.style.display='none';}
+ if(mode==='drive'&&cur){try{exitVeh();}catch(e){}}if(!jail.o)jailBuild();
+ let hrs=why==='reckless driving'?48:why==='fled'?24:((dep.cr&&dep.cr.length>=2)?24:12);if(inv.fugit)hrs+=24;jail.hrs=hrs;
+ depEnd();jailFade();toast('You are under arrest. The deputy puts you in the back of his cruiser and drives you to Perry County Correctional at the end of the highway. Sentence: '+(hrs>=48?'2 days':hrs>=24?Math.round(hrs/24*10)/10+' days':hrs+' hours')+'.',7000);
+ jr.on=1;jr.t=0;jr.s=hwyS(P.x);jr.s1=hwyS(JAILX);jr.dir=jr.s1>jr.s?1:-1;jr.heading=0;P.pitch=.02;
+ if(!jr.ov){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:30;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(10,10,12,.88) 0 7px,transparent 7px 70px);border-top:60px solid rgba(0,0,0,.6)';const l=document.createElement('div');l.style.cssText='position:absolute;inset:0;mix-blend-mode:screen';o.appendChild(l);o.l=l;document.body.appendChild(o);jr.ov=o;
+  const b=document.createElement('div');b.className='btn';b.textContent='Skip the ride';b.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;display:none';b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=()=>jrEnd();document.body.appendChild(b);jr.skip=b;}
+ jr.ov.style.display='block';jr.skip.style.display='block';}
+function jrUpdate(dt){const v=jr;v.t+=dt;v.s+=v.dir*68*dt;const done=(v.dir>0&&v.s>=v.s1-60)||(v.dir<0&&v.s<=v.s1+60);const p=hwyAt(Math.max(0,Math.min(hwyCum[hwyCum.length-1]-.1,v.s)));
+ const hd=Math.atan2(v.dir*p.tx,v.dir*p.tz);const nx=-p.tz,nz=p.tx,off=v.dir>0?-5.4:5.4;
+ P.x=p.x+nx*off;P.z=p.z+nz*off;P.y=0;P.yaw=hd;cam.position.set(P.x,1.35,P.z);cam.rotation.set(.03,hd+Math.sin(v.t*.5)*.02,Math.sin(v.t*1.7)*.004);
+ if(jr.ov&&jr.ov.l){const f=Math.floor(v.t*5)%2;jr.ov.l.style.background=f?'radial-gradient(ellipse at 15% 50%,rgba(255,30,30,.35),transparent 60%)':'radial-gradient(ellipse at 85% 50%,rgba(40,70,255,.35),transparent 60%)';}
+ v.sirT=(v.sirT||0)-dt;if(v.sirT<=0){v.sirT=.65;try{AU.tone(650,1250,.6,.05);}catch(e){}}
+ if(done)jrEnd();}
+function jrEnd(){if(!jr.on)return;jr.on=0;jr.ov.style.display='none';jr.skip.style.display='none';jailFade();toast('Booked and processed. Welcome to Perry County Correctional.',5000);
+ setTimeout(()=>{const o=jail.o,ci=2,w=wp(o,-3,8);P.x=w[0];P.z=w[1];P.y=0;P.yaw=Math.atan2(wp(o,-3,0)[0]-w[0],wp(o,-3,0)[1]-w[1])+3.14;P.pitch=.05;jail.on=1;jail.released=0;jail.end=tAbs+jail.hrs;jail.rattle=0;jail.spoon=0;jail.dig=0;
+  jail.lobby&&jail.o.cols.indexOf(jail.lobby)<0&&jail.o.cols.push(jail.lobby);jail.gates.forEach(g=>{g.g.setEnabled(true);if(jail.o.cols.indexOf(g.col)<0)jail.o.cols.push(g.col);});jail.rec=0;},700);}
+function jailUpdate(dt){if(!jail.on||!jail.o)return;const o=jail.o;
+ const rec=(hour>=8&&hour<10)||(hour>=14&&hour<16)||(hour>=18&&hour<20)||tAbs>=jail.end;
+ if(rec!==!!jail.rec){jail.rec=rec?1:0;jail.gates.forEach(g=>{g.g.setEnabled(!rec);const k=o.cols.indexOf(g.col);if(rec&&k>=0)o.cols.splice(k,1);if(!rec&&k<0)o.cols.push(g.col);});toast(tAbs>=jail.end?'Cells unlocked.':rec?'Rec time. The cell doors open.':'Lockdown. Back in your cells.',3500);if(!rec&&Math.hypot(P.x-wp(o,0,0)[0],P.z-wp(o,0,0)[1])<30){const w=wp(o,-3,8),k=P.z>wp(o,0,4)[1];if(!k){/* in corridor at lockdown: guard walks you back */P.x=w[0];P.z=w[1];}}}
+ if(tAbs>=jail.end&&!jail.released){jail.released=1;const k=o.cols.indexOf(jail.lobby);if(k>=0)o.cols.splice(k,1);inv.fugit=0;toast('You have served your time. The guard unlocks the front door: you are free to go.',6500);}
+ if(jail.guard){const night=hour>=23||hour<5;jail.guard.rotation.x=night?.7:0;}
+ if(jail.released&&Math.hypot(P.x-wp(o,0,0)[0],P.z-wp(o,0,0)[1])>45)jail.on=0;}
 /* ---------- crashes into traffic ---------- */
 function crashUpdate(dt){if(mode!=='drive'||!cur||cur===objs.ebike)return;const v=cur;dep.cr=dep.cr||[];
  for(const c of cars){if(!c.n||tClock<(c._ck||0))continue;const q=c.n.position,d=Math.hypot(q.x-v.x,q.z-v.z);if(d<2.9&&(Math.abs(v.sp)>3||c.v>3)){c._ck=tClock+4;v.sp*=-.3;dep.cr.push(tClock);try{AU.thud();}catch(e){}toast('Crash! You hit a car.',1800);}}
@@ -1320,7 +1370,7 @@ function wxUpdate(dt){if(mode==='map'){if(wx.ps)wx.rain.emitRate=wx.sn.emitRate=
  // plowing
  if(mode==='drive'&&cur&&cur.plowDown&&Math.abs(cur.sp)>.8&&wx.snow>.02){const sn=Math.sin(cur.rot),cs=Math.cos(cur.rot),f=cur.plowF||3,wd=(cur.plowW||3.4)/2;let n=0;for(let o=-wd;o<=wd;o+=1.5){n+=wxPlowCell(cur.x+sn*f+cs*o,cur.z+cs*f-sn*o);}
   if(n){inv.money+=n*.15;wx.earn+=n*.15;if(wx.earn>=5){wx.earn-=5;toast('Plowing pays: +$5 for clearing the farm roads.',2500);}}}
- if(wx.info){wx.info.style.display='block';const sd=Math.round(wx.snow*8);wx.info.textContent=(WXN[wx.type]||'')+(sd>=1?'   Snow cover '+sd+' in':'');}}
+ if(wx.info){wx.info.style.display='block';const sd=Math.round(wx.snow*8);wx.info.textContent=(WXN[wx.type]||'')+(sd>=1?'   Snow cover '+sd+' in':'')+(jail.on?'   Jail: '+Math.max(0,Math.ceil(jail.end-tAbs))+' h left':'');}}
 function wxDrive(v){const sn=snowAt(v.x,v.z);let m=1-.2*sn;if(v.plowDown&&v===cur&&wx.snow>.1)m*=.65;return m;}
 function wxNearVeh(){if(mode!=='walk')return null;let b=null,bd=4.2;for(const id of['truck','tractor','utv']){const v=objs[id];if(!v||v.hidden||(wx.snow<.08&&!v.blade))continue;const d=Math.hypot(P.x-v.x,P.z-v.z);if(d<bd){bd=d;b=v;}}return b;}
 function wxBlade(v){if(v.blade)return;const id=v===objs.truck?'truck':v===objs.tractor?'tractor':'utv',W={truck:3.4,tractor:3,utv:2.2}[id],F={truck:3.5,tractor:3.2,utv:2.4}[id];v.plowW=W;v.plowF=F+.3;
@@ -1428,8 +1478,10 @@ A(()=>{if(mode!=='walk'||!hay.inited)return 1e9;const a=hayNear();return a?Math.
  else{if(a.fed<.35)toast('The horse nudges you. It wants hay.',2500);else{toast('The horse leans into the brush and whickers.',2500);try{AU.tone(300,220,.4,.04,'triangle');}catch(e){}}}});
 A(()=>{if(mode!=='walk'||!hay.rack)return 1e9;const d=Math.hypot(P.x-hay.rack.x,P.z-hay.rack.z);return d<3.5?d+.5:1e9;},()=>'Hay rack: '+Math.round(hay.rack.v*100)+'% full (deliver round bales with the tractor, Q works the forks)',()=>toast('Pick up a round bale with the tractor forks: lower them (Q), drive into the bale, raise (Q), then deliver and lower at the rack. Buy bales at the barn.',5000));
 document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyQ'||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;hayQ();});
+var flMode=0;function flCycle(){flMode=(flMode+1)%3;const b=$('bFlash');if(b)b.textContent='Flashlight: '+['auto','on','off'][flMode];toast('Flashlight: '+['auto (on at night)','on','off'][flMode],1500);}
+document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyF'||mode!=='walk'||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;flCycle();});
 /* ---------- update check ---------- */
-const VER=48;
+const VER=52;
 (function(){const chk=()=>{try{if(location.protocol==='file:')return;fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/Real Farm Sim v(\d+) - Rome/.exec(t);if(m&&+m[1]>VER&&!document.getElementById('updbar')){const d=document.createElement('div');d.id='updbar';d.textContent='New version v'+m[1]+' is ready. Tap here to reload.';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#e8a21c;color:#222;padding:10px 16px;border-radius:10px;font:600 15px sans-serif;cursor:pointer';d.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());};document.body.appendChild(d);}}).catch(()=>{});}catch(e){}};setTimeout(chk,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});})();
 /* ---------- bubbler ---------- */
 function bubUpdate(dt){const o=objs.pond;if(!o||!o.bub||o.dead||o.hidden)return;const B=o.bub,up=B.on&&o.lvl>.5;
@@ -1466,10 +1518,10 @@ A(()=>{if(!bf.on||mode!=='walk')return 1e9;const d=Math.hypot(P.x-bf.x,P.z-bf.z)
 /* ---------- farm cats ---------- */
 const cats={on:0,list:[],t:0};
 function catsInit(){cats.on=1;
- const cl=['#d98a3a','#2a2a2c','#bdbdbd','#f1eee6'],src=[];
- cl.forEach((c,i)=>{const r=newRoot('catR');const m=M(c),dk=M(i===1?'#444':'#6a4a2a');sph(r,.3,0,.26,0,m,.9,.85,1.7);sph(r,.2,0,.4,.3,m);box(r,.06,.09,.03,-.06,.53,.3,m,0,0,.3);box(r,.06,.09,.03,.06,.53,.3,m,0,0,-.3);cyl(r,.045,.4,0,.34,-.34,m,-.9,0);if(i!==3)box(r,.2,.03,.3,0,.43,0,dk);[-.07,.07].forEach(x=>{cyl(r,.05,.2,x,.1,.2,m);cyl(r,.05,.2,x,.1,-.18,m);});sph(r,.03,-.04,.42,.39,M('#7ad06a'));sph(r,.03,.04,.42,.39,M('#7ad06a'));finish(r);r.position.y=-500;src.push(r.getChildMeshes()[0]);});
- const homes=[['barn',0,-14],['house',6,12],['coop',-8,-6],['barn',10,-10],['house',-10,-12]];
- homes.forEach((h,i)=>{const o=objs[h[0]];if(!o)return;const w=wp(o,h[1],h[2]);const n=dynNode(null,w[0],0,w[1]);const m=src[i%4].createInstance('cat'+i);m.parent=n;m.position.set(0,0,0);m.isPickable=false;n.rotation.y=rnd(0,6.28);cats.list.push({n,hx:w[0],hz:w[1],tx:w[0],tz:w[1],t:rnd(0,3),sit:0,pur:0,name:['Whiskers','Shadow','Smokey','Mittens','Ginger'][i]});});}
+ const cl=['#d98a3a','#2a2a2c','#bdbdbd','#f1eee6','#8a6a45','#cdb892'],src=[];
+ cl.forEach((c,i)=>{const r=newRoot('catR');const m=M(c),dk=M(i===1?'#444':'#6a4a2a');sph(r,.3,0,.26,0,m,.9,.85,1.7);sph(r,.2,0,.4,.3,m);box(r,.06,.09,.03,-.06,.53,.3,m,0,0,.3);box(r,.06,.09,.03,.06,.53,.3,m,0,0,-.3);cyl(r,.045,.4,0,.34,-.34,m,-.9,0);if(i!==3&&i!==5)box(r,.2,.03,.3,0,.43,0,dk);if(i===5){box(r,.14,.1,.16,0,.46,.32,M('#4a3a30'));}[-.07,.07].forEach(x=>{cyl(r,.05,.2,x,.1,.2,m);cyl(r,.05,.2,x,.1,-.18,m);});sph(r,.03,-.04,.42,.39,M('#7ad06a'));sph(r,.03,.04,.42,.39,M('#7ad06a'));finish(r);r.position.y=-500;src.push(r.getChildMeshes()[0]);});
+ const homes=[['barn',0,-14],['house',6,12],['coop',-8,-6],['hangar',10,-14],['house',-10,-12],['treehouse',4,8]];
+ homes.forEach((h,i)=>{const o=objs[h[0]];if(!o)return;const w=wp(o,h[1],h[2]);const n=dynNode(null,w[0],0,w[1]);const m=src[i%6].createInstance('cat'+i);m.parent=n;m.position.set(0,0,0);m.isPickable=false;n.rotation.y=rnd(0,6.28);cats.list.push({n,hx:w[0],hz:w[1],tx:w[0],tz:w[1],t:rnd(0,3),sit:0,pur:0,name:['Ginger','Shadow','Smokey','Mittens','Biscuit','Cocoa'][i]});});}
 function catOk(x,z){const p=objs.pond;if(p&&!p.hidden&&!p.dead&&p.a){const w=pondLocal(p,x,z);if(Math.hypot(w.x/p.a,w.z/p.b)<1.5)return false;}for(const k in objs){const o=objs[k];if(!o||!o.cols||o.hidden||o.dead||k==='pond')continue;if(Math.hypot(x-o.x,z-o.z)<(o.rad||0)-3)return false;}return true;}
 function catNear(){let b=null,bd=1e9;cats.list.forEach(c=>{const d=Math.hypot(P.x-c.n.position.x,P.z-c.n.position.z);if(d<bd){bd=d;b=c;}});return {c:b,d:bd};}
 function catsUpdate(dt){if(!cats.on){if(Object.keys(objs).length>10&&objs.house)catsInit();return;}
@@ -1477,15 +1529,15 @@ function catsUpdate(dt){if(!cats.on){if(Object.keys(objs).length>10&&objs.house)
   const dP=Math.hypot(P.x-px,P.z-pz);
   if(c.sit>0){c.sit-=dt;n.position.y=0;n.rotation.x=-.25;return;}n.rotation.x=0;
   if(mode==='drive'&&dP<8){const a=Math.atan2(px-P.x,pz-P.z);c.tx=px+Math.sin(a)*14;c.tz=pz+Math.cos(a)*14;c.t=3;}
-  else if(c.t<=0){for(let k=0;k<8;k++){const a=Math.random()*6.28,r=rnd(4,22),x=c.hx+Math.cos(a)*r,z=c.hz+Math.sin(a)*r;if(catOk(x,z)){c.tx=x;c.tz=z;break;}}c.t=rnd(5,14);if(Math.random()<.4)c.sit=rnd(3,8);}
+  else if(c.t<=0){for(let k=0;k<8;k++){const a=Math.random()*6.28,r=rnd(10,70),x=c.hx+Math.cos(a)*r,z=c.hz+Math.sin(a)*r;if(catOk(x,z)){c.tx=x;c.tz=z;break;}}c.t=rnd(14,30);if(Math.random()<.25)c.sit=rnd(3,8);}
   const dx=c.tx-px,dz=c.tz-pz,d=Math.hypot(dx,dz);
-  if(d>.3){const sp=(mode==='drive'&&dP<8)?4.5:1.1;n.rotation.y=angTo(n.rotation.y,Math.atan2(dx,dz),Math.min(1,6*dt));const nx=px+dx/d*sp*dt,nz=pz+dz/d*sp*dt;if(catOk(nx,nz)){n.position.x=nx;n.position.z=nz;}else c.t=0;n.position.y=Math.abs(Math.sin(tClock*8+px))*.03;}});
+  if(d>.3){const sp=(mode==='drive'&&dP<8)?4.5:1.5;n.rotation.y=angTo(n.rotation.y,Math.atan2(dx,dz),Math.min(1,6*dt));const nx=px+dx/d*sp*dt,nz=pz+dz/d*sp*dt;if(catOk(nx,nz)){n.position.x=nx;n.position.z=nz;}else c.t=0;n.position.y=Math.abs(Math.sin(tClock*8+px))*.03;}});
  const co=objs.coop;if(co&&co.coon&&false){}}
 A(()=>{if(mode!=='walk'||!cats.on)return 1e9;const q=catNear();return q.d<2.6?q.d:1e9;},()=>{const q=catNear();return q.c?(q.c.pur>0?q.c.name+' is purring':'Pet '+q.c.name+' the cat'):'';},()=>{const q=catNear();if(!q.c)return;const c=q.c;c.sit=4;c.pur=4;c.n.rotation.y=Math.atan2(P.x-c.n.position.x,P.z-c.n.position.z);toast(c.name+' purrs and rubs against your leg.');try{AU.tone(90,140,.9,.03,'sawtooth');}catch(e){}});
 /* ---------- hitchhiking ---------- */
 const hh={st:0,car:null,v0:14};
 function hwyS(x){let b=0,bd=1e9;for(let i=0;i<hwyPts.length;i++){const d=Math.abs(hwyPts[i][0]-x);if(d<bd){bd=d;b=i;}}return hwyCum[b];}
-function hhNearHwy(){return mode==='walk'&&Math.abs(P.z-hwyZ(P.x))<10&&P.x>-1900&&P.x<1200;}
+function hhNearHwy(){return mode==='walk'&&!jr.on&&!jail.on&&Math.abs(P.z-hwyZ(P.x))<16&&P.x>-1900&&P.x<1200;}
 function hhCancel(){try{$('hhmenu').style.display='none';}catch(e){}if(hh.car)hh.car.v=hh.v0;hh.car=null;hh.st=0;}
 function hhDest(){return P.x<-700?'the farm':'Rome';}
 function hhStart(){const total=hwyCum[hwyCum.length-1],ps=hwyS(P.x);let c=cars.reduce((a,b)=>Math.abs(a.s-ps)<Math.abs(b.s-ps)?a:b);
@@ -1639,7 +1691,7 @@ function genForest(){const rg=seeded(1234);
   const thr=d<230?.35:-.1;if(noise(px,pz)<thr-.65||rg()>.93)continue;push(px,pz,false);}
  for(let i=0;i<80;i++){const a=rg()*6.283,d=Math.sqrt(rg());push(-10+Math.cos(a)*d*140,90+Math.sin(a)*d*190,true);}
  if(typeof hwyPts!=='undefined'){const r2=seeded(4242);for(let i=0;i<hwyPts.length-1;i+=2){const a=hwyPts[i],b=hwyPts[i+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l;
-   if(noise(a[0]*1.3,a[1]*1.3)<-.9)continue;for(const sd of[-1,1]){if(r2()>.8)continue;push(a[0]+nx*sd*(11+r2()*(r2()<.35?85:28)),a[1]+nz*sd*(11+r2()*(r2()<.35?85:28)),r2()<.2);}}
+   if(noise(a[0]*1.3,a[1]*1.3)<-.9)continue;for(const sd of[-1,1]){if(r2()>.8)continue;push(a[0]+nx*sd*(17+r2()*(r2()<.35?85:28)),a[1]+nz*sd*(17+r2()*(r2()<.35?85:28)),r2()<.2);}}
   for(let x=-2900;x<2900;x+=15){const zS=riverSouthZ(x),zN=riverNorthZ(x);for(let k=0;k<3;k++)push(x+r2()*14,zS-20-r2()*170-k*18,true);if(r2()<.7)push(x+r2()*14,zN+30+r2()*60,r2()<.3);}}}
 function blocked(x,z){const sc=(typeof scenicClear!=='undefined'&&scenicClear)||[];for(const c of sc)if(Math.hypot(x-c[0],z-c[1])<c[2])return true;
  for(const id in objs){const o=objs[id];if(o.hidden)continue;const k=Math.max(o.sx||1,o.sz||1);
@@ -1665,18 +1717,18 @@ function catmull(p0,p1,p2,p3,t){const t2=t*t,t3=t2*t;return [0,1].map(k=>.5*((2*
 const hwyPts=(()=>{const out=[],C=HWC;for(let i=0;i<C.length-1;i++){const p0=C[Math.max(0,i-1)],p1=C[i],p2=C[i+1],p3=C[Math.min(C.length-1,i+2)],L=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]),n=Math.max(2,Math.round(L/9));for(let k=0;k<n;k++)out.push(catmull(p0,p1,p2,p3,k/n));}out.push(C[C.length-1].slice());return out;})();
 const hwyCum=(()=>{const c=[0];for(let i=1;i<hwyPts.length;i++)c.push(c[i-1]+Math.hypot(hwyPts[i][0]-hwyPts[i-1][0],hwyPts[i][1]-hwyPts[i-1][1]));return c;})();
 function hwyZ(x){let best=0,bd=1e9;for(let i=0;i<hwyPts.length;i+=2){const d=Math.abs(hwyPts[i][0]-x);if(d<bd){bd=d;best=i;}}return hwyPts[best][1];}
-function onHwy(x,z){if(z>-120||z<-700)return false;for(let i=0;i<hwyPts.length-1;i++){const a=hwyPts[i],b=hwyPts[i+1];if(Math.abs(a[0]-x)>25&&Math.abs(b[0]-x)>25)continue;const dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz;let t=((x-a[0])*dx+(z-a[1])*dz)/l2;t=Math.max(0,Math.min(1,t));if(Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<8.5)return true;}return false;}
+function onHwy(x,z){if(z>-120||z<-700)return false;for(let i=0;i<hwyPts.length-1;i++){const a=hwyPts[i],b=hwyPts[i+1];if(Math.abs(a[0]-x)>25&&Math.abs(b[0]-x)>25)continue;const dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz;let t=((x-a[0])*dx+(z-a[1])*dz)/l2;t=Math.max(0,Math.min(1,t));if(Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)<13)return true;}return false;}
 function hwyAt(sd){sd=Math.max(0,Math.min(hwyCum[hwyCum.length-1]-.1,sd));let i=1;while(i<hwyCum.length-1&&hwyCum[i]<sd)i++;const a=hwyPts[i-1],b=hwyPts[i],t=(sd-hwyCum[i-1])/Math.max(.01,hwyCum[i]-hwyCum[i-1]),dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;return {x:a[0]+dx*t,z:a[1]+dz*t,tx:dx/l,tz:dz/l};}
 function riverNorthZ(x){return hwyZ(x)-380-90*Math.sin(x/380);}
 function riverSouthZ(x){return riverNorthZ(x)-620;}
 function riverMidZ(x){return (riverNorthZ(x)+riverSouthZ(x))/2;}
 function nbHouse(r,cols,x,z,w,d,wall,roof){box(r,w,3.4,d,x,1.7,z,M(wall));box(r,w+1,.5,d+1,x,3.65,z,M(roof));box(r,w*.5,.9,d*.5,x,4.3,z,M(roof));box(r,1.4,2.2,.1,x,1.1,z-d/2-.02,M('#4a3a2a'));box(r,5,.12,3,x,.06,z-d/2-1.5,M('#9a9a96'));cols.push([x,z,w/2,d/2]);scenicClear.push([x,z,Math.max(w,d)+10]);}
 function buildHighway(){
- road(hwyPts,10,'#3b3d40',.1);
+ road(hwyPts,20,'#3b3d40',.1);
  const hw=newRoot('hwyd'),ln=M('#e8c21a'),wh=M('#f1efe6'),wood=M('#6a4a2a'),gr=M('#9a8d72');
  for(let i=1;i<hwyPts.length-1;i+=2){const a=hwyPts[i],b=hwyPts[i+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,ang=Math.atan2(dx,dz);if(i%4===1)box(hw,.25,.02,6,a[0],.125,a[1],ln,0,ang);
-  if(i%6===1){const nx=-dz/l,nz=dx/l;box(hw,.14,1,.14,a[0]+nx*5.8,.5,a[1]+nz*5.8,wh);box(hw,.14,1,.14,a[0]-nx*5.8,.5,a[1]-nz*5.8,wh);}
-  if(i%26===1){const nx=-dz/l,nz=dx/l;box(hw,.28,8,.28,a[0]+nx*13,4,a[1]+nz*13,wood);box(hw,.15,.15,2.4,a[0]+nx*13,7.4,a[1]+nz*13,wood,0,ang);}}
+  if(i%6===1){const nx=-dz/l,nz=dx/l;box(hw,.14,1,.14,a[0]+nx*11.8,.5,a[1]+nz*11.8,wh);box(hw,.14,1,.14,a[0]-nx*11.8,.5,a[1]-nz*11.8,wh);}
+  if(i%26===1){const nx=-dz/l,nz=dx/l;box(hw,.28,8,.28,a[0]+nx*19,4,a[1]+nz*19,wood);box(hw,.15,.15,2.4,a[0]+nx*19,7.4,a[1]+nz*19,wood,0,ang);}}
  finish(hw);
  try{buildHwySigns();}catch(e){window.__err=String(e);}
  // farm access and neighbor driveways
@@ -1695,7 +1747,7 @@ function buildHighway(){
 function buildHwySigns(){const g='#1f6b3a',w='#f4f4f0',fg='#ffffff';
  const poles=M('#8a8d92');
  // dir: -1 = westbound traffic (sign faces +x, on the north shoulder), +1 = eastbound (faces -x, south shoulder)
- const add=(x,dir,text,sw,sh,bg,col,fs)=>{sw*=1.5;sh*=1.5;const z=hwyZ(x),side=dir<0?1:-1,zz=z+side*8.2,h=sh+2.2;
+ const add=(x,dir,text,sw,sh,bg,col,fs)=>{sw*=1.5;sh*=1.5;const z=hwyZ(x),side=dir<0?1:-1,zz=z+side*14.2,h=sh+2.2;
   const p=BABYLON.MeshBuilder.CreateCylinder('dynSP',{diameter:.14,height:h},scene);p.position.set(x,h/2,zz);p.material=poles;p.isPickable=false;
   const sg=makeSign(text,sw,sh,bg||g,col||fg,fs||52);sg.position.set(x-dir*.12,h-sh/2+.2,zz);sg.rotation.y=dir<0?-Math.PI/2:Math.PI/2;};
  add(-1250,-1,'WELCOME TO\nROME, INDIANA\nTown center ahead',6.5,2.6,'#1f4f9a','#ffffff',34);add(-1700,1,'WELCOME TO\nROME, INDIANA\nTown center ahead',6.5,2.6,'#1f4f9a','#ffffff',34);
@@ -1719,14 +1771,14 @@ function buildTraffic(){const cols=['#b3402b','#2f5da8','#e8e4da','#3a3d40','#d8
  for(let i=0;i<16;i++){const n=new BABYLON.TransformNode('dynCar',scene),c=cols[i%cols.length],suv=i%3===0;
   const bx=(w,h,d,x,y,z,col)=>{const m=BABYLON.MeshBuilder.CreateBox('dynC',{width:w,height:h,depth:d},scene);m.position.set(x,y,z);m.material=M(col);m.parent=n;m.isPickable=false;};
   bx(1.8,.7,4.4,0,.65,0,c);bx(1.6,.6,suv?2.8:2.2,0,1.25,suv?-.3:-.2,c);bx(1.62,.4,suv?2.6:2,0,1.28,suv?-.3:-.2,'#3a4a5a');for(const x of[-.9,.9])for(const z of[-1.4,1.4])bx(.25,.6,.6,x,.3,z,'#1a1a1a');
-  cars.push({n,s:Math.random()*total,dir:i%2?1:-1,v:13+Math.random()*16,lane:2.7});}}
+  cars.push({n,s:Math.random()*total,dir:i%2?1:-1,v:13+Math.random()*16,lane:5.4});}}
 function anim3(dt){
  if(undoSt.last===null&&objs.house)undoBase();hayUpdate(dt);wxUpdate(dt);secUpdate(dt);if(!pgs.on&&objs.hangar&&cats.on)pgInit();if(pgs.on)pgs.th.forEach(c=>c.setEnabled(pgDay()));
  hhUpdate(dt);depUpdate(dt);crashUpdate(dt);jailUpdate(dt);catsUpdate(dt);bubUpdate(dt);birdsUpdate(dt);
  if(barge.n){barge.x+=barge.dir*3.6*dt;if(barge.x>2800)barge.dir=-1;if(barge.x<-2800)barge.dir=1;barge.n.position.set(barge.x,0,riverMidZ(barge.x)+(barge.dir>0?60:-60));barge.n.rotation.y=barge.dir>0?0:Math.PI;
   if(!anim3.bh)anim3.bh=0;anim3.bh-=dt;if(anim3.bh<=0){anim3.bh=40+Math.random()*60;try{const d=Math.hypot(P.x-barge.x,P.z-barge.n.position.z);if(d<1400)AU.horn(Math.max(.1,1-d/1400));}catch(e){}}}
  const total=hwyCum[hwyCum.length-1];
- if(mode==='walk'&&!P.deck&&tClock>(anim3.hit||0)){for(const c of cars){if(c===hh.car||c.v<3)continue;const q=c.n.position;if(Math.hypot(q.x-P.x,q.z-P.z)<1.4){anim3.hit=tClock+6;try{AU.thud();AU.horn(.6,true);}catch(e){}hhCancel();const h=objs.hangar,w=wp(h,0,24);P.x=w[0];P.z=w[1];P.yaw=h.rot;toast('A car hit you! You woke up back at the farm.',5000);break;}}}
+ if(mode==='walk'&&!P.deck&&!jr.on&&tClock>(anim3.hit||0)){for(const c of cars){if(c===hh.car||c.v<3)continue;const q=c.n.position;if(Math.hypot(q.x-P.x,q.z-P.z)<1.4){anim3.hit=tClock+6;try{AU.thud();AU.horn(.6,true);}catch(e){}hhCancel();const h=objs.hangar,w=wp(h,0,24);P.x=w[0];P.z=w[1];P.yaw=h.rot;toast('A car hit you! You woke up back at the farm.',5000);break;}}}
  for(const c of cars){c.s+=c.dir*c.v*dt;if(c.s>total-5)c.s=5;if(c.s<5)c.s=total-5;const p=hwyAt(c.s),nx=-p.tz,nz=p.tx,off=c.dir>0?-c.lane:c.lane;c.n.position.set(p.x+nx*off,0,p.z+nz*off);c.n.rotation.y=Math.atan2(p.tx*c.dir,p.tz*c.dir);
   if(mode==='drive'&&cur&&Math.abs(cur.x-p.x)<90){const d=Math.hypot(cur.x-c.n.position.x,cur.z-c.n.position.z);if(d<4.4){cur.sp*=.3;if(!anim3.ct||tClock>anim3.ct){anim3.ct=tClock+3;toast('Watch out for traffic!',1500);try{AU.horn(.5,true);}catch(e){}}}}}}
 function buildTown(){
@@ -1926,7 +1978,7 @@ addEventListener('pointermove',e=>{
 const up=e=>{if(mode==='map'){mapUp(e);return;}if(e.pointerId===joyId){joyId=null;mv.x=mv.y=0;$('joy').style.display='none';$('knob').style.transform='';}if(e.pointerId===lookId)lookId=null;};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 addEventListener('wheel',e=>{if(mode==='map'){mapZoom(e.deltaY>0?1.15:.87);}});
-$('bAct').onclick=interact;$('bMap').onclick=toggleMap;$('bSeason').onclick=cycleSeason;$('bSec').onclick=()=>secToggle();$('bFork').onclick=hayQ;$('bSecN').onclick=()=>secSel(sec.i+1);
+$('bAct').onclick=interact;$('bMap').onclick=toggleMap;$('bSeason').onclick=cycleSeason;$('bSec').onclick=()=>secToggle();$('bFork').onclick=hayQ;$('bFlash').onclick=flCycle;$('bSecN').onclick=()=>secSel(sec.i+1);
 $('bTime').onclick=()=>{timeMul=timeMul===1?6:timeMul===6?0:1;$('bTime').textContent=timeMul===0?'Time paused':'Time x'+timeMul;};
 {const hb=(id,k)=>{const e=$(id);const on=()=>{if(mode==='hov')hov[k]=1;},off=()=>{hov[k]=0;};e.addEventListener('pointerdown',on);e.addEventListener('pointerup',off);e.addEventListener('pointerleave',off);e.addEventListener('pointercancel',off);};hb('bThrU','bu');hb('bThrD','bd');}
 $('bThrU').onclick=()=>{if(mode==='hov')return;if(mode==='cub')cub.thr=Math.min(1,cub.thr+.15);else rcs.thr=Math.min(1,rcs.thr+.15);};$('bThrD').onclick=()=>{if(mode==='hov')return;if(mode==='cub')cub.thr=Math.max(0,cub.thr-.15);else rcs.thr=Math.max(0,rcs.thr-.15);};
@@ -1994,6 +2046,7 @@ function rcUpdate(dt){
 /* ================= WALK / DRIVE ================= */
 function walk(dt){
  if(!gm.on){if(key('ArrowLeft'))P.yaw-=1.9*dt;if(key('ArrowRight'))P.yaw+=1.9*dt;if(key('ArrowUp'))P.pitch=clamp(P.pitch-1.3*dt*lookSign(),-1.4,1.4);if(key('ArrowDown'))P.pitch=clamp(P.pitch+1.3*dt*lookSign(),-1.4,1.4);}
+ if(jr.on){jrUpdate(dt);return;}
  if(boatState.on){boatUpdate(dt);return;}
  if(objs.pond&&objs.pond.tr&&objs.pond.tr.on){trampUpdate(dt);return;}
  let f=(key('KeyW')?1:0)-(key('KeyS')?1:0)+mv.y,s=(key('KeyD')?1:0)-(key('KeyA')?1:0)+mv.x;
@@ -2048,7 +2101,7 @@ function drive(dt){const v=cur;mudInit();
 /* ================= MAP / BUILD EDITOR ================= */
 let mapHalfH=90,mapSel=null,mapDrag=null,mapPan=null,mapPrev=null;
 const labs={},customs=[];let cuid=1;
-const DEFAULT_LAYOUT={"v":2,"objs":{"house":[-46.9,-6.2,0.038,1,1,1,0,""],"barn":[-62.96,-67.89,3.351,1,1,1,0,""],"hangar":[45.08,-6.23,-1.571,1,1,1,0,""],"coop":[23.93,177.6,0,1,1,1,0,""],"treehouse":[-20.99,-3.82,0.131,1,1,1,0,""],"pond":[-45.07,27.28,-0.654,1,1,1,0,""],"garden":[7.4,-43.49,0,1,1,1,0,""],"rctable":[1.25,3.12,0,1,1,1,0,""],"utv":[52.16,6.18,3.091,1,1,1,0,""],"tractor":[-34.55,-42.23,0.893,1,1,1,0,""],"ebike":[-63.13,-69.55,0,1,1,1,0,""],"shed":[-41.8,-42.41,0,1,1,1,0,""],"strip":[-12.81,124.59,1.571,1,1,1,0,""],"stand":[24.6,-25.76,0.5,1,1,1,0,""],"field":[-15.4,141.99,-0.131,0.45,3,3,0,""],"truck":[-69.82,-78.91,5.68,1,1,1,0,""],"c1":[-71.73,219.49,0,1,1,1,0,""],"c2":[-16,239,0,1,1,1,0,""],"c3":[-34.71,-154.27,0,1,1,1,0,""],"c4":[-67.74,94.64,0,1,1,1,0,""],"c5":[26.1,-84.54,0,1,1,1,0,""],"c6":[-64.06,107.4,0,1,1,1,0,""],"c7":[-24.76,206.21,0,1.5,1,0.6,0,""],"c8":[74.77,221.18,0,1,1,1,0,""],"c9":[99.92,277.27,0,1,1,1,0,""],"c22":[-69.82,-78.91,5.68,1,1,1,0,""]},"customs":[{"id":"c1","type":"hive","x":-71.73,"z":219.49,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#7fa6c9","roof":"#7a7e82"},{"id":"c2","type":"hive","x":-16,"z":239,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#e8c85a","roof":"#7a7e82"},{"id":"c3","type":"hive","x":-34.71,"z":-154.27,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#9bc47f","roof":"#7a7e82"},{"id":"c4","type":"hive","x":-67.74,"z":94.64,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#e49a9a","roof":"#7a7e82"},{"id":"c5","type":"hive","x":26.1,"z":-84.54,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#f1efe6","roof":"#7a7e82"},{"id":"c6","type":"hive","x":-64.06,"z":107.4,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#7fa6c9","roof":"#7a7e82"},{"id":"c7","type":"meadow","x":-24.76,"z":206.21,"rot":0,"sx":1.5,"sy":1,"sz":0.6,"wall":"#6f8a2e","roof":"#cfc56e"},{"id":"c8","type":"house","x":74.77,"z":221.18,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#e9e3d3","roof":"#4a4d52"},{"id":"c9","type":"garage","x":99.92,"z":277.27,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#d8d6cf","roof":"#555a5f"},{"id":"c10","type":"runway","x":-1500,"z":-330,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#55585c","roof":"#f2f2f2"},{"id":"c11","type":"dirtroad","x":-1500,"z":-285,"rot":1.5708,"sx":2,"sy":1,"sz":1.0,"wall":"#a98a5a","roof":"#a98a5a"},{"id":"c12","type":"warehouse","x":-1440,"z":-300,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#b04a3a","roof":"#6a6f74"},{"id":"c13","type":"shop","x":-1560,"z":-165,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#c9b79a","roof":"#8a2f2a"},{"id":"c14","type":"diner","x":-1530,"z":-150,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#d9b24a","roof":"#a33a2a"},{"id":"c15","type":"church","x":-1470,"z":-150,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#efece4","roof":"#5a4a40"},{"id":"c16","type":"house","x":-1600,"z":-165,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#d8c9a8","roof":"#4a4d52"},{"id":"c17","type":"house","x":-1400,"z":-165,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#b9c8d6","roof":"#4a4d52"},{"id":"c18","type":"house","x":-1620,"z":-135,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#e2d0cf","roof":"#4a4d52"},{"id":"c19","type":"garage","x":-1380,"z":-140,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#d8d6cf","roof":"#555a5f"},{"id":"c20","type":"parking","x":-1545,"z":-188,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#505358","roof":"#f2f2f2"},{"id":"c22","type":"pad","x":-69.82,"z":-78.91,"rot":5.68,"sx":1,"sy":1,"sz":1,"wall":"#b9b9b3","roof":"#b9b9b3"},{"id":"c21","type":"road","x":-1500,"z":-122,"rot":0,"sx":2,"sy":1,"sz":1,"wall":"#4a4c50","roof":"#e8d34a"}]};
+const DEFAULT_LAYOUT={"v":2,"objs":{"house":[-46.9,-6.2,0.038,1,1,1,0,""],"barn":[-62.96,-67.89,3.351,1,1,1,0,""],"hangar":[45.08,-6.23,-1.571,1,1,1,0,""],"coop":[23.93,177.6,0,1,1,1,0,""],"treehouse":[-20.99,-3.82,0.131,1,1,1,0,""],"pond":[-45.07,27.28,-0.654,1,1,1,0,""],"garden":[7.4,-43.49,0,1,1,1,0,""],"rctable":[1.25,3.12,0,1,1,1,0,""],"utv":[52.16,6.18,3.091,1,1,1,0,""],"tractor":[-34.55,-42.23,0.893,1,1,1,0,""],"ebike":[-63.13,-69.55,0,1,1,1,0,""],"shed":[-41.8,-42.41,0,1,1,1,0,""],"strip":[-12.81,124.59,1.571,1,1,1,0,""],"stand":[24.6,-25.76,0.5,1,1,1,0,""],"field":[-15.4,141.99,-0.131,0.45,3,3,0,""],"truck":[-69.82,-78.91,5.68,1,1,1,0,""],"c1":[-71.73,219.49,0,1,1,1,0,""],"c2":[-16,239,0,1,1,1,0,""],"c3":[-34.71,-154.27,0,1,1,1,0,""],"c4":[-67.74,94.64,0,1,1,1,0,""],"c5":[26.1,-84.54,0,1,1,1,0,""],"c6":[-64.06,107.4,0,1,1,1,0,""],"c7":[-24.76,206.21,0,1.5,1,0.6,0,""],"c8":[74.77,221.18,0,1,1,1,0,""],"c9":[99.92,277.27,0,1,1,1,0,""],"c22":[-73,-85,5.68,2.67,1,2,0,""]},"customs":[{"id":"c1","type":"hive","x":-71.73,"z":219.49,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#7fa6c9","roof":"#7a7e82"},{"id":"c2","type":"hive","x":-16,"z":239,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#e8c85a","roof":"#7a7e82"},{"id":"c3","type":"hive","x":-34.71,"z":-154.27,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#9bc47f","roof":"#7a7e82"},{"id":"c4","type":"hive","x":-67.74,"z":94.64,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#e49a9a","roof":"#7a7e82"},{"id":"c5","type":"hive","x":26.1,"z":-84.54,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#f1efe6","roof":"#7a7e82"},{"id":"c6","type":"hive","x":-64.06,"z":107.4,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#7fa6c9","roof":"#7a7e82"},{"id":"c7","type":"meadow","x":-24.76,"z":206.21,"rot":0,"sx":1.5,"sy":1,"sz":0.6,"wall":"#6f8a2e","roof":"#cfc56e"},{"id":"c8","type":"house","x":74.77,"z":221.18,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#e9e3d3","roof":"#4a4d52"},{"id":"c9","type":"garage","x":99.92,"z":277.27,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#d8d6cf","roof":"#555a5f"},{"id":"c10","type":"runway","x":-1500,"z":-330,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#55585c","roof":"#f2f2f2"},{"id":"c11","type":"dirtroad","x":-1500,"z":-285,"rot":1.5708,"sx":2,"sy":1,"sz":1.0,"wall":"#a98a5a","roof":"#a98a5a"},{"id":"c12","type":"warehouse","x":-1440,"z":-300,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#b04a3a","roof":"#6a6f74"},{"id":"c13","type":"shop","x":-1560,"z":-165,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#c9b79a","roof":"#8a2f2a"},{"id":"c14","type":"diner","x":-1530,"z":-150,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#d9b24a","roof":"#a33a2a"},{"id":"c15","type":"church","x":-1470,"z":-150,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#efece4","roof":"#5a4a40"},{"id":"c16","type":"house","x":-1600,"z":-165,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#d8c9a8","roof":"#4a4d52"},{"id":"c17","type":"house","x":-1400,"z":-165,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#b9c8d6","roof":"#4a4d52"},{"id":"c18","type":"house","x":-1620,"z":-135,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#e2d0cf","roof":"#4a4d52"},{"id":"c19","type":"garage","x":-1380,"z":-140,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#d8d6cf","roof":"#555a5f"},{"id":"c20","type":"parking","x":-1545,"z":-188,"rot":0,"sx":1,"sy":1,"sz":1,"wall":"#505358","roof":"#f2f2f2"},{"id":"c22","type":"pad","x":-73,"z":-85,"rot":5.68,"sx":2.67,"sy":1,"sz":2,"wall":"#b9b9b3","roof":"#b9b9b3"},{"id":"c21","type":"road","x":-1500,"z":-122,"rot":0,"sx":2,"sy":1,"sz":1,"wall":"#4a4c50","roof":"#e8d34a"}]};
 function refreshLabs(){const L=$('maplab');L.innerHTML='';for(const k in labs)delete labs[k];
  for(const id in objs){const d=document.createElement('div');d.textContent=objs[id].name;L.appendChild(d);labs[id]=d;}
  const pd=document.createElement('div');pd.textContent='You';pd.style.background='#2a8a2a';L.appendChild(pd);labs.__me=pd;}
@@ -2132,7 +2185,7 @@ function env(){
  hemi.diffuse=C3.FromArray(mix([.4,.45,.7],[.88,.94,1],day));hemi.groundColor=C3.FromArray(mix([.1,.1,.12],[.4,.36,.26],day));hemi.intensity=.35+.5*day;
  const lvl=.35+.75*day;tileTex.forEach(t=>t.level=lvl);
  const gt=[[1,1.05,.95],[.95,1,.85],[1.1,.9,.7],[1.5,1.55,1.6]][season],k=.3+.7*day;{const _c=new C3(gt[0]*k,gt[1]*k,gt[2]*k);baseMats.forEach(m=>m.diffuseColor=_c);}
- night=el<.05;GLASS.emissiveColor=night?new C3(.8,.62,.3):C3.Black();flash.intensity=night?1.3:0;
+ night=el<.05;GLASS.emissiveColor=night?new C3(.8,.62,.3):C3.Black();flash.intensity=(flMode===1||(flMode===0&&night))?1.3:0;
  const cc=.1+.9*day;cloudMat.emissiveColor=new C3(cc,cc,cc*1.02);wxEnv(day);}
 
 /* ================= MAIN UPDATE ================= */
@@ -2257,7 +2310,7 @@ function vrUpdate(dt){if(!vr.on)return;const wr=a=>{while(a>Math.PI)a-=2*Math.PI
 scene.onBeforeRenderObservable.add(()=>{if(!vr.on)return;const t=cam.getTarget(),pos=cam.position,f=t.subtract(pos).normalize(),r=V3.Cross(V3.Up(),f).normalize();
  for(const [c,sd] of[[vrL,-1],[vrR,1]]){c.position.copyFrom(pos).addInPlace(r.scale(sd*.032));c.setTarget(c.position.add(f.scale(10)));}});
 engine.runRenderLoop(()=>scene.render());
-window.G={gmStart,gmStep,gmDraw,jail,jailStart,depMenu,hay,hayQ,undoDo,undoSt,undoCommit,sec,secToggle,secSel,wx,wxPick,snowAt,pgs,sk,bf,wp,hwyZ,dep,depStart,cats,catsInit,hhS:hwyS,hh,hhStart,hhNearHwy,cars,hovS:()=>hovS,hovInit,startHov,hov,hovAway,mudAt,mudInit,mudP:()=>mudP,gm:()=>gm,gIn,nearTree,fellTree,lt,logs,falling,felled,mowMeadows,customs,fm,BABYLON,cf,tvNext,hwyZ,setHour:h=>{hour=h;},tvNext,AU,rcJump,startRC,sk,toast,objs,P,rcs,scene,acts,GOALS,inv,cub,coon,customs,mowAt,goal,setMode:m=>{mode=m;},tilesDone:()=>tilesDone,trees:()=>treeData.length};
+window.G={jr,gmStart,gmStep,gmDraw,jail,jailStart,depMenu,hay,hayQ,undoDo,undoSt,undoCommit,sec,secToggle,secSel,wx,wxPick,snowAt,pgs,sk,bf,wp,hwyZ,dep,depStart,cats,catsInit,hhS:hwyS,hh,hhStart,hhNearHwy,cars,hovS:()=>hovS,hovInit,startHov,hov,hovAway,mudAt,mudInit,mudP:()=>mudP,gm:()=>gm,gIn,nearTree,fellTree,lt,logs,falling,felled,mowMeadows,customs,fm,BABYLON,cf,tvNext,hwyZ,setHour:h=>{hour=h;},tvNext,AU,rcJump,startRC,sk,toast,objs,P,rcs,scene,acts,GOALS,inv,cub,coon,customs,mowAt,goal,setMode:m=>{mode=m;},tilesDone:()=>tilesDone,trees:()=>treeData.length};
 }
 </script>
 <script>
