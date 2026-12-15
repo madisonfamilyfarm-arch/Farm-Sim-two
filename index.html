@@ -77,7 +77,7 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 </div>
 <div id="btns">
  <div class="row hide" id="rcrow"><div class="btn" id="bThrU">Thr +</div><div class="btn" id="bThrD">Thr -</div><div class="btn" id="bInv">Invert</div><div class="btn" id="bView">View</div><div class="btn" id="bJump">Jump</div></div>
- <div class="row"><div class="btn" id="bSeason">Season</div><div class="btn" id="bTime">Time x1</div><div class="btn act" id="bGetOff" style="display:none">Get off</div><div class="btn" id="bGrab">Move</div><div class="btn" id="bLights" style="display:none">Lights: auto</div><div class="btn" id="bBeam" style="display:none">Beam: 3/5</div><div class="btn" id="bMonV" style="display:none">Monitor: Sonar</div><div class="btn" id="bMonS" style="display:none">Monitor: large</div><div class="btn" id="bVR">VR mode</div><div class="btn" id="bSprint">Sprint: off</div><div class="btn" id="bSound">Sound: on</div><div class="btn" id="bMap">Build</div></div>
+ <div class="row"><div class="btn" id="bSeason">Season</div><div class="btn" id="bTime">Time x1</div><div class="btn act" id="bGetOff" style="display:none">Get off</div><div class="btn" id="bGrab">Move</div><div class="btn" id="b4wd" style="display:none">4WD: off</div><div class="btn" id="bLights" style="display:none">Lights: auto</div><div class="btn" id="bBeam" style="display:none">Beam: 3/5</div><div class="btn" id="bMonV" style="display:none">Monitor: Sonar</div><div class="btn" id="bMonS" style="display:none">Monitor: large</div><div class="btn" id="bVR">VR mode</div><div class="btn" id="bSprint">Sprint: off</div><div class="btn" id="bSound">Sound: on</div><div class="btn" id="bMap">Build</div></div>
  <div class="btn act" id="bAct">Action</div>
  <div id="gpad" style="display:none;position:fixed;left:10px;bottom:70px;z-index:30;gap:8px;align-items:center"><div class="btn" id="gL">Left</div><div style="display:flex;flex-direction:column;gap:8px"><div class="btn" id="gU">Up</div><div class="btn" id="gD">Down</div></div><div class="btn" id="gR">Right</div><div class="btn" id="gX">Quit</div></div>
 </div>
@@ -1456,7 +1456,7 @@ $('bAct').onclick=interact;$('bMap').onclick=toggleMap;$('bSeason').onclick=cycl
 $('bTime').onclick=()=>{timeMul=timeMul===1?6:timeMul===6?0:1;$('bTime').textContent=timeMul===0?'Time paused':'Time x'+timeMul;};
 $('bThrU').onclick=()=>{if(mode==='cub')cub.thr=Math.min(1,cub.thr+.15);else rcs.thr=Math.min(1,rcs.thr+.15);};$('bThrD').onclick=()=>{if(mode==='cub')cub.thr=Math.max(0,cub.thr-.15);else rcs.thr=Math.max(0,rcs.thr-.15);};
 $('bInv').onclick=()=>{rcs.inv=!rcs.inv;toast(rcs.inv?'Stick up = nose up':'Stick up = nose down (like a real transmitter)');};
-$('bLights').onclick=()=>{hlMode=(hlMode+1)%3;};$('bBeam').onclick=()=>{hlB=hlB%5+1;};$('bSprint').onclick=()=>{window.sprintOn=!window.sprintOn;$('bSprint').textContent='Sprint: '+(window.sprintOn?'on':'off');};$('bGrab').onclick=toggleGrab;$('bGetOff').onclick=boatOff;$('bSound').onclick=()=>{AU.init();AU.setOn(!AU.on);$('bSound').textContent='Sound: '+(AU.on?'on':'off');};
+$('b4wd').onclick=()=>{if(!cur)return;cur.fwd4=!cur.fwd4;toast(cur.fwd4?'4WD engaged. You can power through mud.':'2WD. Watch out for mud.',2000);};$('bLights').onclick=()=>{hlMode=(hlMode+1)%3;};$('bBeam').onclick=()=>{hlB=hlB%5+1;};$('bSprint').onclick=()=>{window.sprintOn=!window.sprintOn;$('bSprint').textContent='Sprint: '+(window.sprintOn?'on':'off');};$('bGrab').onclick=toggleGrab;$('bGetOff').onclick=boatOff;$('bSound').onclick=()=>{AU.init();AU.setOn(!AU.on);$('bSound').textContent='Sound: '+(AU.on?'on':'off');};
 $('bJump').onclick=()=>{if(mode==='cub')skyJump();else if(mode==='sky')skyPull();};
 $('bView').onclick=()=>{if(mode==='sky'){sk.view=1-sk.view;return;}if(mode==='cub')cub.view=1-cub.view;else rcs.view=1-rcs.view;};
 $('go').onclick=()=>{$('load').style.display='none';engine.resize();};
@@ -1530,11 +1530,25 @@ function lightsUpdate(dt){if(!hl){hl=new BABYLON.SpotLight('hl',new V3(0,0,0),ne
  const dark=night||hour<6.3||hour>18.6;const on=mode==='drive'&&cur&&cur!==objs.ebike&&(hlMode===1||(hlMode===0&&dark));
  if(on){const v=cur,sn=Math.sin(v.rot),cs=Math.cos(v.rot),y=v===objs.truck?1.4:1.0;hl.position.set(v.x+sn*2.6,y,v.z+cs*2.6);hl.direction.set(sn,-.09,cs);hl2.position.set(v.x+sn*3.6,.9,v.z+cs*3.6);}
  hl.intensity=on?hlB*2.4-1.4:0;hl2.intensity=on?hlB*.4:0;hl.range=45+hlB*18;
- const b=$('bLights');if(b){b.style.display=(mode==='drive'&&cur&&cur!==objs.ebike)?'':'none';b.textContent='Lights: '+['auto','on','off'][hlMode];const bb=$('bBeam');if(bb){bb.style.display=b.style.display;bb.textContent='Beam: '+hlB+'/5';}}}
-function drive(dt){const v=cur;
+ {const b4=$('b4wd');if(b4){b4.style.display=(mode==='drive'&&cur&&cur!==objs.ebike&&cur!==objs.tractor)?'':'none';b4.textContent='4WD: '+(cur&&cur.fwd4?'on':'off');}}const b=$('bLights');if(b){b.style.display=(mode==='drive'&&cur&&cur!==objs.ebike)?'':'none';b.textContent='Lights: '+['auto','on','off'][hlMode];const bb=$('bBeam');if(bb){bb.style.display=b.style.display;bb.textContent='Beam: '+hlB+'/5';}}}
+
+var mudP=null;
+function mudInit(){if(mudP)return;mudP=[];const add=(x,z,r)=>{const m=BABYLON.MeshBuilder.CreateDisc('mud'+mudP.length,{radius:1,tessellation:28},scene);m.rotation.x=Math.PI/2;m.scaling.set(r*1.15,r*.85,1);m.position.set(x,terrainH(x,z)+.04,z);m.rotation.y=(mudP.length*1.7)%6.28;m.material=M('#4a3220');m.isPickable=false;m.freezeWorldMatrix();mudP.push({x,z,r,m});};
+ const pd=objs.pond,fl=objs.field,co=objs.coop,hs=objs.house;
+ try{if(pd){const w=wp(pd,pd.a+4,pd.b*.2);add(w[0],w[1],7);const w2=wp(pd,-pd.a-3,-pd.b*.5);add(w2[0],w2[1],6);}
+ if(fl){const w=wp(fl,0,fl.FD/2+3);add(w[0],w[1],8);}
+ if(co){const w=wp(co,0,7);add(w[0],w[1],5);}
+ if(hs&&pd)add((hs.x+pd.x)/2+6,(hs.z+pd.z)/2,6);}catch(e){}}
+function mudAt(x,z){if(!mudP)return 0;const k=season===0?1.4:1;let b=0;for(const p of mudP){const d=Math.hypot(x-p.x,z-p.z)/(p.r*k);if(d<1)b=Math.max(b,Math.min(1,(1-d)*2.5));}return b;}
+function mudDrive(v,thr,dt){const md=mudAt(v.x,v.z),f4=v===objs.tractor||v.fwd4;v.md=md;
+ if(md>0){if(!v.mudMsg){v.mudMsg=1;toast(f4?'Mud. 4WD is pulling you through.':'Mud! Without 4WD you can get stuck.',3000);}}else v.mudMsg=0;
+ if(md>0&&!f4){const slow=Math.abs(v.sp)<6.5&&Math.abs(thr)>.2;v.mudT=Math.max(0,(v.mudT||0)+(slow?dt*md:-dt*.6));if(v.mudT>2.2&&!v.stuck){v.stuck=1;v.rock=0;v.lt=0;toast('Stuck in the mud! Turn on 4WD, or rock it: tap forward and reverse back and forth.',6000);}}else{v.mudT=0;if(v.stuck&&f4){v.stuck=0;toast('4WD pulled you out.',2500);}v.stuck=md>0?v.stuck:0;}
+ if(v.stuck){const sg=thr>.3?1:thr<-.3?-1:0;if(sg&&sg!==v.lt){if(v.lt)v.rock++;v.lt=sg;}if(v.rock>=5){v.stuck=0;v.mudT=0;v.sp=sg*3;toast('Rocked free!',2000);}}
+ return md;}
+function drive(dt){const v=cur;mudInit();
  let thr=clamp((key('KeyW','ArrowUp')?1:0)-(key('KeyS','ArrowDown')?1:0)+mv.y,-1,1),st=clamp((key('KeyD','ArrowRight')?1:0)-(key('KeyA','ArrowLeft')?1:0)+mv.x,-1,1);
  const inRome=v.x<-1330&&v.x>-1640&&Math.abs(v.z-hwyZ(v.x))<40;const hw=onHwy(v.x,v.z)?(inRome?1.4:3):1;v.hw=hw;if(inRome&&!v.rome){v.rome=1;toast('Welcome to Rome! Speed limit 25. Gas pump, Farm and Home and the diner are along the road. Stop beside the Farm and Home to shop.',6000);}if(!inRome)v.rome=0;if(v!==objs.ebike){const mph=Math.abs(v.sp)*1.15;v.mph=mph;if(hw>1&&mph>57){v.over=(v.over||0)+dt;if(v.over>3&&!v.warnS){v.warnS=1;toast('Speed limit 55. Slow down or a deputy will pull you over!',3500);}if(v.over>9&&tClock>(drive.tk||0)){drive.tk=tClock+120;v.over=0;v.warnS=0;const f=Math.min(inv.money,50);inv.money-=f;v.sp*=.2;toast('Flashing lights! A Perry County deputy pulled you over for speeding. Ticket: $'+f.toFixed(0)+'.',6000);try{AU.alarm();}catch(e){}}}else{v.over=Math.max(0,(v.over||0)-dt*2);if(mph<52)v.warnS=0;}}if(v.fuel===undefined)v.fuel=v===objs.truck?60:v===objs.ebike?-1:85;const oog=v.fuel!==-1&&v.fuel<=0;if(v.fuel>0&&v.fuel<12){if(!v.warned){v.warned=1;toast('Low fuel. The truck fills up at the gas station in town; the UTV and tractor use the farm tank by the shed.',5500);}}else if(v.fuel>=12)v.warned=0;
- const tgt=oog?0:(thr>=0?thr*v.max:thr*v.max*.4)*hw;v.sp+=(tgt-v.sp)*Math.min(1,v.acc*dt*(hw>1?1.6:1));if(v.fuel>0)v.fuel=Math.max(0,v.fuel-dt*(.004+Math.abs(v.sp)*.0009));if(oog&&!v.oog){v.oog=1;toast('Out of gas!',4000);}if(!oog)v.oog=0;
+ const mdv=mudDrive(v,thr,dt),f4=v===objs.tractor||v.fwd4,mmul=1-mdv*(f4?.2:.6);let tgt=oog?0:(thr>=0?thr*v.max:thr*v.max*.4)*hw*mmul;if(v.stuck){tgt=0;}v.sp+=(tgt-v.sp)*Math.min(1,v.acc*dt*(hw>1?1.6:1));if(v.stuck){v.sp*=Math.max(0,1-6*dt);}else if(mdv>0)v.sp*=Math.max(0,1-(f4?.25:.9)*mdv*dt);if(v.fuel>0)v.fuel=Math.max(0,v.fuel-dt*(.004+Math.abs(v.sp)*.0009));if(oog&&!v.oog){v.oog=1;toast('Out of gas!',4000);}if(!oog)v.oog=0;
  if(key('Space'))v.sp*=Math.max(0,1-4*dt);
  const steer=st*v.ms/(1+Math.pow(Math.abs(v.sp)/16,1.5)*.9);
  v.rot+=v.sp/v.wb*Math.tan(steer)*dt;
@@ -1753,7 +1767,7 @@ function vrUpdate(dt){if(!vr.on)return;const wr=a=>{while(a>Math.PI)a-=2*Math.PI
 scene.onBeforeRenderObservable.add(()=>{if(!vr.on)return;const t=cam.getTarget(),pos=cam.position,f=t.subtract(pos).normalize(),r=V3.Cross(V3.Up(),f).normalize();
  for(const [c,sd] of[[vrL,-1],[vrR,1]]){c.position.copyFrom(pos).addInPlace(r.scale(sd*.032));c.setTarget(c.position.add(f.scale(10)));}});
 engine.runRenderLoop(()=>scene.render());
-window.G={gm:()=>gm,gIn,nearTree,fellTree,lt,logs,falling,felled,mowMeadows,customs,fm,BABYLON,cf,tvNext,hwyZ,setHour:h=>{hour=h;},tvNext,AU,rcJump,startRC,sk,toast,objs,P,rcs,scene,acts,GOALS,inv,cub,coon,customs,mowAt,goal,setMode:m=>{mode=m;},tilesDone:()=>tilesDone,trees:()=>treeData.length};
+window.G={mudAt,mudInit,mudP:()=>mudP,gm:()=>gm,gIn,nearTree,fellTree,lt,logs,falling,felled,mowMeadows,customs,fm,BABYLON,cf,tvNext,hwyZ,setHour:h=>{hour=h;},tvNext,AU,rcJump,startRC,sk,toast,objs,P,rcs,scene,acts,GOALS,inv,cub,coon,customs,mowAt,goal,setMode:m=>{mode=m;},tilesDone:()=>tilesDone,trees:()=>treeData.length};
 }
 </script>
 <script>
