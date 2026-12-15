@@ -84,7 +84,7 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 <div id="pauseov" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.72);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:system-ui"><div style="font-size:30px;font-weight:700">Paused</div><div class="btn act" id="pauseGo" style="min-width:140px;font-size:18px">Resume</div><div style="font-size:13px;opacity:.7">Esc or P also resumes</div></div>
 <div id="hhmenu" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:rgba(14,24,18,.92);color:#fff;padding:16px 18px;border-radius:14px;min-width:240px;max-height:80vh;overflow:auto;font-family:system-ui"></div>
 <div id="load"><h1>Real Farm Sim</h1>
- <p>Real Farm Sim v52 - Rome, Indiana</p>
+ <p>Real Farm Sim v53 - Rome, Indiana</p>
  <p id="loadmsg">Loading satellite imagery...</p>
  <p style="font-size:12px;opacity:.75">Walk: WASD / left thumb. Look: mouse / right thumb. Shift: run. E or Action: do things. Arrow keys: left and right turn the view, up and down look up and down (in vehicles and aircraft, up and down are throttle or climb). Computer keys: Z sprint toggle, 4 four-wheel drive, H headlights, B beam, X time, N sound, C and O fishing monitor, V camera. M or Build: move, resize, recolor and add buildings. Walk into the house, barn, hangar and shed. T: season. Space: brake.</p>
  <button id="go" class="hide">Start</button></div>
@@ -1403,7 +1403,7 @@ function secInit(){sec.inited=1;sec.list=secDefs();
  const r=sec.root=new BABYLON.TransformNode('secH',scene);r.parent=cam;
  const skin=M('#d9a47e'),sl=M('#2f3f55'),dk=M('#15171a');
  const mkB=(w,h,d,x,y,z,m,rx,ry,rz)=>{const b=BABYLON.MeshBuilder.CreateBox('dynSH',{width:w,height:h,depth:d},scene);b.parent=r;b.position.set(x,y,z);b.material=m;if(rx)b.rotation.x=rx;if(ry)b.rotation.y=ry;if(rz)b.rotation.z=rz;b.isPickable=false;b.renderingGroupId=1;return b;};
- const tab=new BABYLON.TransformNode('secT',scene);tab.parent=r;tab.position.set(.08,-.17,.55);tab.rotation.x=-.28;tab.rotation.y=.12;
+ const tab=new BABYLON.TransformNode('secT',scene);tab.parent=r;tab.position.set(0,-.03,.55);tab.rotation.x=-.06;tab.rotation.y=0;tab.scaling.setAll(1.6);
  const tb=(w,h,d,x,y,z,m)=>{const b=mkB(w,h,d,x,y,z,m);b.parent=tab;return b;};
  tb(.4,.25,.02,0,0,.012,dk);
  const scr=BABYLON.MeshBuilder.CreatePlane('dynSS',{width:.36,height:.2025},scene);scr.parent=tab;scr.position.set(0,-.005,-.001);scr.renderingGroupId=1;scr.isPickable=false;const sm=new BABYLON.StandardMaterial('secsm',scene);sm.emissiveTexture=sec.rt;sm.disableLighting=true;sm.diffuseColor=new C3(0,0,0);sm.specularColor=new C3(0,0,0);scr.material=sm;
@@ -1419,7 +1419,7 @@ function secSel(i,quiet){const n=sec.list.length;if(!n)return;sec.i=(i+n)%n;cons
 function secToggle(on){if(!sec.inited)return;sec.on=on===undefined?!sec.on:on;const k=scene.customRenderTargets.indexOf(sec.rt);if(sec.on&&k<0)scene.customRenderTargets.push(sec.rt);if(!sec.on&&k>=0)scene.customRenderTargets.splice(k,1);$('bSecN').style.display=sec.on?'block':'none';$('bSec').textContent=sec.on?'Put monitor away':'Cameras';}
 function secUpdate(dt){if(!sec.inited){if(objs.house&&objs.hangar&&objs.pond&&cats.on)secInit();return;}
  const tgt=sec.on&&mode!=='map'?1:0;sec.up+=(tgt-sec.up)*Math.min(1,dt*6);if(Math.abs(tgt-sec.up)<.01)sec.up=tgt;
- sec.root.setEnabled(sec.up>.02&&mode!=='map');sec.root.position.y=-(1-sec.up)*.75;
+ sec.root.setEnabled(sec.up>.02&&mode!=='map');sec.root.position.y=-(1-sec.up)*1.1;
  sec.labT-=dt;if(sec.labT<=0&&sec.up>.5){sec.labT=1;const c=sec.list[sec.i],ctx=sec.labTx.getContext(),hh=Math.floor(hour),mm=Math.floor((hour-hh)*60);ctx.fillStyle='rgba(0,0,0,.65)';ctx.fillRect(0,0,512,48);ctx.fillStyle='#ff4040';ctx.beginPath();ctx.arc(24,24,9,0,6.3);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 26px sans-serif';ctx.fillText('CAM '+(sec.i+1)+'  '+c.n,48,33);const t=(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;ctx.fillText(t,420,33);sec.labTx.update();}}
 document.addEventListener('keydown',e=>{if(e.repeat||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;if(e.code==='KeyU')secToggle();if(e.code==='KeyY'&&sec.on)secSel(sec.i+1);});
 /* ---------- undo (Ctrl+Z) for moved objects ---------- */
@@ -1481,7 +1481,7 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyQ'||/INPUT|TEX
 var flMode=0;function flCycle(){flMode=(flMode+1)%3;const b=$('bFlash');if(b)b.textContent='Flashlight: '+['auto','on','off'][flMode];toast('Flashlight: '+['auto (on at night)','on','off'][flMode],1500);}
 document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyF'||mode!=='walk'||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;flCycle();});
 /* ---------- update check ---------- */
-const VER=52;
+const VER=53;
 (function(){const chk=()=>{try{if(location.protocol==='file:')return;fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/Real Farm Sim v(\d+) - Rome/.exec(t);if(m&&+m[1]>VER&&!document.getElementById('updbar')){const d=document.createElement('div');d.id='updbar';d.textContent='New version v'+m[1]+' is ready. Tap here to reload.';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#e8a21c;color:#222;padding:10px 16px;border-radius:10px;font:600 15px sans-serif;cursor:pointer';d.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());};document.body.appendChild(d);}}).catch(()=>{});}catch(e){}};setTimeout(chk,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});})();
 /* ---------- bubbler ---------- */
 function bubUpdate(dt){const o=objs.pond;if(!o||!o.bub||o.dead||o.hidden)return;const B=o.bub,up=B.on&&o.lvl>.5;
