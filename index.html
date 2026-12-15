@@ -77,14 +77,14 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 </div>
 <div id="btns">
  <div class="row hide" id="rcrow"><div class="btn" id="bThrU">Thr +</div><div class="btn" id="bThrD">Thr -</div><div class="btn" id="bInv">Invert</div><div class="btn" id="bView">View</div><div class="btn" id="bJump">Jump</div></div>
- <div class="row"><div class="btn" id="bSeason">Season</div><div class="btn" id="bSec">Cameras</div><div class="btn" id="bFlash">Flashlight: auto</div><div class="btn" id="bFork" style="display:none">Forks up/down</div><div class="btn" id="bEng" style="display:none">Engine: on</div><div class="btn" id="bSecN" style="display:none">Next camera</div><div class="btn" id="bTime">Time x1</div><div class="btn act" id="bGetOff" style="display:none">Get off</div><div class="btn" id="bGrab">Move</div><div class="btn" id="bPause">Pause</div><div class="btn" id="bLook">Arrows up/down: inverted</div><div class="btn" id="b4wd" style="display:none">4WD: off</div><div class="btn" id="bLights" style="display:none">Lights: auto</div><div class="btn" id="bBeam" style="display:none">Beam: 3/5</div><div class="btn" id="bMonV" style="display:none">Monitor: Sonar</div><div class="btn" id="bMonS" style="display:none">Monitor: large</div><div class="btn" id="bVR">VR mode</div><div class="btn" id="bSprint">Sprint: off</div><div class="btn" id="bSound">Sound: on</div><div class="btn" id="bMap">Build</div></div>
+ <div class="row"><div class="btn" id="bSeason">Season</div><div class="btn" id="bSec">Cameras</div><div class="btn" id="bFlash">Flashlight: auto</div><div class="btn" id="bFork" style="display:none">Forks up/down</div><div class="btn" id="bEng" style="display:none">Engine: on</div><div class="btn" id="bPunch" style="display:none">Punch</div><div class="btn" id="bSecN" style="display:none">Next camera</div><div class="btn" id="bTime">Time x1</div><div class="btn act" id="bGetOff" style="display:none">Get off</div><div class="btn" id="bGrab">Move</div><div class="btn" id="bPause">Pause</div><div class="btn" id="bLook">Arrows up/down: inverted</div><div class="btn" id="b4wd" style="display:none">4WD: off</div><div class="btn" id="bLights" style="display:none">Lights: auto</div><div class="btn" id="bBeam" style="display:none">Beam: 3/5</div><div class="btn" id="bMonV" style="display:none">Monitor: Sonar</div><div class="btn" id="bMonS" style="display:none">Monitor: large</div><div class="btn" id="bVR">VR mode</div><div class="btn" id="bSprint">Sprint: off</div><div class="btn" id="bSound">Sound: on</div><div class="btn" id="bMap">Build</div></div>
  <div class="btn act" id="bAct">Action</div>
  <div id="gpad" style="display:none;position:fixed;left:10px;bottom:70px;z-index:30;gap:8px;align-items:center"><div class="btn" id="gL">Left</div><div style="display:flex;flex-direction:column;gap:8px"><div class="btn" id="gU">Up</div><div class="btn" id="gD">Down</div></div><div class="btn" id="gR">Right</div><div class="btn" id="gX">Quit</div></div>
 </div>
 <div id="pauseov" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.72);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:system-ui"><div style="font-size:30px;font-weight:700">Paused</div><div class="btn act" id="pauseGo" style="min-width:140px;font-size:18px">Resume</div><div style="font-size:13px;opacity:.7">Esc or P also resumes</div></div>
 <div id="hhmenu" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:rgba(14,24,18,.92);color:#fff;padding:16px 18px;border-radius:14px;min-width:240px;max-height:80vh;overflow:auto;font-family:system-ui"></div>
 <div id="load"><h1>Real Farm Sim</h1>
- <p>Real Farm Sim v59 - Rome, Indiana</p>
+ <p>Real Farm Sim v60 - Rome, Indiana</p>
  <p id="loadmsg">Loading satellite imagery...</p>
  <p style="font-size:12px;opacity:.75">Walk: WASD / left thumb. Look: mouse / right thumb. Shift: run. E or Action: do things. Arrow keys: left and right turn the view, up and down look up and down (in vehicles and aircraft, up and down are throttle or climb). Computer keys: Z sprint toggle, 4 four-wheel drive, H headlights, B beam, X time, N sound, C and O fishing monitor, V camera. M or Build: move, resize, recolor and add buildings. Walk into the house, barn, hangar and shed. T: season. Space: brake.</p>
  <button id="go" class="hide">Start</button></div>
@@ -1240,7 +1240,7 @@ function jailMan(x,z,rot,cloth,hat){const n=dynNode(null,x,0,z),m=M(cloth),sk=M(
  const hd=put(BABYLON.MeshBuilder.CreateSphere('dynMan',{diameter:.3,segments:6},scene),n,0,1.68,0,sk);if(hat)put(BABYLON.MeshBuilder.CreateBox('dynMan',{width:.36,height:.1,depth:.4},scene),n,0,1.86,.02,M('#15233a'));n.rotation.y=rot;return n;}
 function jailBuild(){const r=newRoot('jail'),cols=[],wl=M('#9a9a96'),inn=M('#b9b9b2'),dk=M('#2b2f33'),fl=M('#6e6e6a'),bars=M('#3a3d42'),H=4,t=.3;
  box(r,36,.15,24,0,.07,0,fl);box(r,37,.4,25,0,H+.2,0,M('#55595e'));
- wallH(r,cols,-18,18,-12,H,t,wl,[[-12,1.8,2.6]]);wallH(r,cols,-18,18,12,H,t,wl);wallV(r,cols,-12,12,-18,H,t,wl);wallV(r,cols,-12,12,18,H,t,wl);
+ wallH(r,cols,-18,18,-12,H,t,wl,[[-12,1.8,2.6]]);wallH(r,cols,-18,18,12,H,t,wl);wallV(r,cols,-12,12,-18,H,t,wl);wallV(r,cols,-12,12,18,H,t,wl,[[.5,2.4,2.6]]);
  wallH(r,cols,-18,18,-3,H,.2,inn,[[-12,1.8,2.4],[0,1.8,2.4],[12,1.8,2.4]]);wallV(r,cols,-12,-3,-6,H,.2,inn);wallV(r,cols,-12,-3,6,H,.2,inn);
  for(const x of[-12,-6,0,6,12])wallV(r,cols,4,12,x,H,.2,inn);
  const CX=[-15,-9,-3,3,9,15];jail.gates=[];
@@ -1252,20 +1252,44 @@ function jailBuild(){const r=newRoot('jail'),cols=[],wl=M('#9a9a96'),inn=M('#b9b
  box(r,3.4,.9,1.4,0,.45,-8.6,M('#7a5a35'));[-1.6,1.6].forEach(x=>box(r,.9,.45,.4,x,.23,-8.6,M('#5a3d28')));box(r,1.2,.9,.12,0,1.6,-11.8,M('#111'),0,0,0);box(r,.9,2.2,.4,4.6,1.1,-8,M('#5a3d28'));
  box(r,.1,.1,3,12,2.4,-8,M('#888'));[-1.4,1.4].forEach(x=>box(r,.08,2.4,.08,12+x,1.2,-8,M('#888')));box(r,2.6,.15,.6,9,.4,-5.5,M('#444'));box(r,1.4,.3,.6,15,.3,-10,M('#2a2a2a'));
  box(r,.5,2.4,.3,13,1.2,2,M('#cc3'),0,0,0);
+
+ {const fm=M('#8a8f94',{a:.45}),post=M('#6a6e73'),wood=M('#7a5a35'),wh=M('#f1efe6');
+  const fz=(x,z1,z2)=>{for(let z=z1;z<=z2+.01;z+=3)box(r,.12,3,.12,x,1.5,z,post);box(r,.05,2.8,z2-z1,x,1.4,(z1+z2)/2,fm);box(r,.14,.14,z2-z1,x,3,(z1+z2)/2,post);};
+  const fx=(z,x1,x2)=>{for(let x=x1;x<=x2+.01;x+=3)box(r,.12,3,.12,x,1.5,z,post);box(r,x2-x1,2.8,.05,(x1+x2)/2,1.4,z,fm);box(r,x2-x1,.14,.14,(x1+x2)/2,3,z,post);};
+  box(r,44,.1,36,40,.05,4,M('#85836f'));fz(62,-14,22);fx(22,18,62);fx(-14,18,62);fz(18,12,22);fz(18,-14,-12);
+  cols.push([62,4,.2,18],[40,22,22,.2],[40,-14,22,.2],[18,17,.2,5],[18,-13,.2,1],[60,20,1.3,1.3]);
+  box(r,.25,3.4,.25,47,1.7,12,post);box(r,.1,1,1.6,47.5,3.2,12,wh);box(r,.5,.06,.5,48,2.9,12,M('#e44'));box(r,.08,.02,12,43,.12,10,wh);
+  [[29,-10.5],[29,16]].forEach(b=>{box(r,2.2,.12,.6,b[0],.5,b[1],wood);box(r,.12,.5,.5,b[0]-.9,.25,b[1],post);box(r,.12,.5,.5,b[0]+.9,.25,b[1],post);});
+  box(r,1.6,.4,.6,50,.4,-9.5,M('#444'));box(r,2.4,.08,.08,50,1.1,-9.5,M('#999'));box(r,.1,.5,.5,48.9,1.1,-9.5,M('#222'));box(r,.1,.5,.5,51.1,1.1,-9.5,M('#222'));
+  box(r,2,.1,.9,36,.8,-4,wood);box(r,.15,.8,.15,35.2,.4,-4.3,post);box(r,.15,.8,.15,36.8,.4,-3.7,post);
+  box(r,2.4,6,2.4,60,3,20,M('#6a6e73'));box(r,3.6,.3,3.6,60,6.1,20,M('#2b2f33'));[[-1.6,-1.6],[1.6,-1.6],[-1.6,1.6],[1.6,1.6]].forEach(q=>box(r,.1,1.1,.1,60+q[0],6.7,20+q[1],post));box(r,3.8,.2,3.8,60,8,20,M('#2b2f33'));}
+ jail.yd=[18,.5,.3,1.2];cols.push(jail.yd);jail.ydG=dynNode(r,18,0,.5);put(BABYLON.MeshBuilder.CreateBox('dynYD',{width:.2,height:2.5,depth:2.4},scene),jail.ydG,0,1.25,0,M('#8a2a2a'));jail.yo=0;
  finish(r);const o=reg('jail','Perry County Correctional',r,cols,[JAILX,JAILZ(),0],{noTree:40});jail.o=o;
  // people
  const guard=jailMan(wp(o,-12,-8.8)[0],wp(o,-12,-8.8)[1],0,'#1f4fb8',1);jail.guard=guard;
  const inm=[[-9,9,3.14,'Ray',['Keep your head down and the days go by.','They let us out for rec in the morning, afternoon and evening. Lockdown at night.','The guard sleeps like a rock around midnight. Not that I said anything.']],[3,9,3.14,'Big Dee',['Speeding? Everybody in here says it was just speeding.','Try the common room table. Folks leave things behind.']],[15,9,3.14,'Tommy',['I rolled a hay bale into a cruiser. Long story.','Nobody has dug out of here in years. Years.']],[-15,9,3.14,'Old Pete',['Hard to get out unless you wait. Real hard.','The wall behind my bunk is cold and thick.']],[-1,-8,1.5,'Marcus',['Cards? Nah. They took the deck.','Rec time ends at ten, then it is lights out.']],[1,-9.5,-1.5,'Walt',['I keep the TV on the farm channel.','You get used to the clanging.']],[12,-9,0,'Gus',['Nine hundred pushups today. Ask me tomorrow.','The bar is bolted in. Believe me, I checked.']]];
  jail.npcs=inm.map(v=>{const w=wp(o,v[0],v[1]);const n=jailMan(w[0],w[1],v[2],'#e8761a',0);return{n,name:v[3],lines:v[4],k:0};});
+ // yard life
+ {const rt=h=>{const x=h[0],z=h[1],p=[];if(z>4){const cx=[-15,-9,-3,3,9,15].reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a);p.push([cx,5.5],[cx,.5]);}else if(z<-3){const dx=[-12,0,12].reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a);p.push([dx,-4],[dx,.5]);}p.push([17,.5],[23,.5]);return p;};
+  const acts=[['sit',30,-10],['ball',45,10],['walk'],['sit',29,15.5],['lift',50,-8.6],['walk'],['push',38,2]],LA=[[24,-9],[56,-9],[56,16],[24,16]];
+  const ex={Ray:['Yard time is the only time the sun hits my face.'],'Big Dee':['Shoot some hoops with us, farm kid.','I have not missed a free throw since Tuesday.'],Tommy:['I walk laps. Forty a day. The fence is farther than it looks.'],'Old Pete':['Watch the tower guard. He never blinks in daylight.'],Marcus:['Bench press. Two plates. Do not bump the bar.'],Walt:['Laps the other way. Keeps the legs honest.'],Gus:['Pushups. You in?']};
+  jail.npcs.forEach((q,i)=>{const v=inm[i],a=acts[i];q.home=[v[0],v[1]];q.l=[v[0],v[1]];q.out=rt(q.home);q.act=a[0];q.spot=a[0]==='walk'?(i===2?LA[0].slice():LA[2].slice()):[a[1],a[2]];q.loop=i===2?LA:LA.slice().reverse();q.pts=[];q.w=false;q.lines=q.lines.concat(ex[q.name]||[]);});
+  const mkg=(lx,lz,loop)=>{const w=wp(o,lx,lz),n=jailMan(w[0],w[1],0,'#1f4fb8',1);return{n,l:[lx,lz],pts:[],loop,i:0};};
+  jail.pg=[mkg(30,-8,[[30,-8],[56,-8],[56,16],[30,16]]),mkg(-14,.5,[[-16,.5],[16,.5]])];
+  {const w=wp(o,60,20),n=jailMan(w[0],w[1],0,'#1f4fb8',1);n.position.y=6;jail.tg=n;}}
  // actions
  const nearL=(lx,lz,r)=>()=>{if(!jail.on)return 1e9;const w=wp(o,lx,lz),d=Math.hypot(P.x-w[0],P.z-w[1]);return d<r?d:1e9;};
  const hrsLeft=()=>Math.max(0,Math.ceil(jail.end-tAbs));
- A(()=>{if(!jail.on)return 1e9;let b=1e9;jail.npcs.concat([{n:jail.guard,g:1}]).forEach(q=>{const d=Math.hypot(P.x-q.n.position.x,P.z-q.n.position.z);if(d<b)b=d;});return b<2.6?b:1e9;},()=>{const q=jailNear();return q?(q.g?'Talk to the guard':'Talk to '+q.name):'';},()=>{const q=jailNear();if(!q)return;
-  if(q.g){const night=hour>=23||hour<5;toast(night?'The guard is slumped over the desk, snoring.':jail.released?'The guard: "You are free to go."':'The guard: "'+hrsLeft()+' hours left. Rec is 8 to 10, 2 to 4 and 6 to 8. Behave."',3500);}
-  else{toast(q.name+': "'+q.lines[q.k%q.lines.length]+'"',4200);q.k++;}});
+ A(()=>{if(!jail.on)return 1e9;let b=1e9;jail.npcs.concat([{n:jail.guard,g:1}]).forEach(q=>{const d=Math.hypot(P.x-q.n.position.x,P.z-q.n.position.z);if(d<b)b=d;});return b<2.6?b:1e9;},()=>{const q=jailNear();return q?(q.g?'Talk to the guard (P: punch)':'Talk to '+q.name+' (P: punch)'):'';},()=>{const q=jailNear();if(!q)return;
+  if(q.g){const night=hour>=23||hour<5;if(!night&&!jail.released)jailSay({n:jail.guard,g:1},'Rec is eight to ten, two to four, and six to eight. Behave.');toast(night?'The guard is slumped over the desk, snoring.':jail.released?'The guard: "You are free to go."':'The guard: "'+hrsLeft()+' hours left. Rec is 8 to 10, 2 to 4 and 6 to 8. Behave."',3500);}
+  else{const ln=q.lines[q.k%q.lines.length];toast(q.name+': "'+ln+'"',4200);jailSay(q,ln);q.k++;}});
  A(nearL(-3-1.6,10.7,2.6),()=>jail.end>tAbs?'Sleep on the bunk (skip ahead until morning)':'',()=>{if(tAbs>=jail.end)return;let d=(7-hour+24)%24;if(d<1)d+=24;d=Math.min(d,jail.end-tAbs);hour=(hour+d)%24;tAbs+=d;toast('You sleep. Hours pass.',2500);});
- A(nearL(-3,4.6,2.8),()=>{const g=jail.gates[2];return g&&g.col&&jail.o.cols.indexOf(g.col)>=0?'Rattle the cell door':'';},()=>{jail.rattle++;try{AU.thud();}catch(e){}toast(jail.rattle<4?'Locked tight.':jail.rattle<7?'The guard yells: "Knock it off!"':'No way out that way. Wait for rec time or find another route.',2500);});
+ A(nearL(-3,4.6,2.8),()=>{const g=jail.gates[2];return g&&g.col&&jail.o.cols.indexOf(g.col)>=0?'Rattle the cell door':'';},()=>{jail.rattle++;try{AU.thud();}catch(e){}if(jail.rattle>=8&&!(jail.hT>0)&&!jail.helpOpen){jail.hT=22;toast('The noise carries. Somewhere in the building, someone starts working their way toward your cell...',6000);return;}toast(jail.rattle<4?'Locked tight.':jail.rattle<7?'The guard yells: "Knock it off!"':'No way out that way. Wait for rec time or find another route.',2500);});
  A(nearL(0,-8.2,2.8),()=>!jail.spoon?'Search the common room table':'Watch the TV',()=>{if(!jail.spoon){jail.spoon=1;toast('Under the table: a bent metal spoon. You pocket it.',4000);}else toast(['The TV shows the weather in Perry County.','A game show. Nobody is watching it.','The farm report. Eggs are up.'][Math.floor(Math.random()*3)],3000);});
+ A(()=>{if(!jail.on||jail.released||jail.cgt||!jail.o)return 1e9;const d=jailFenceD(jailLoc());return d<2.4?d:1e9;},()=>jailWatch()?'Climb the fence (a guard is watching!)':'Climb the fence',()=>{const o=jail.o,l=jailLoc();
+  if(jailWatch()){jailCaught('A guard spots you on the fence and fires a stun round. You drop. You wake up locked in your cell. Six more hours, and the doors stay shut for two hours.');return;}
+  const x=l[0],z=l[1],dd=[62-x,22-z,z+14,(z>12||z<-12)?x-18:1e9],m=Math.min(...dd),k=dd.indexOf(m),out=k===0?[67,z]:k===1?[x,27]:k===2?[x,-19]:[13,z];
+  jail.on=0;jail.end=0;inv.fugit=1;huntStart();jailFade();setTimeout(()=>{const w=wp(o,out[0],out[1]);P.x=w[0];P.z=w[1];P.y=0;toast('You drop over the fence and run. You escaped, but now you are wanted. Get far away. If they catch you again it is 24 extra hours.',7000);},700);});
  A(nearL(14,-8,3),()=>'Work out in the gym',()=>{hour=(hour+.5)%24;tAbs+=.5;toast('You do pull-ups and pushups. Half an hour passes.',2500);});
  A(nearL(-3,11.2,2.2),()=>{if(!jail.spoon)return 'The wall behind the bunk is cold concrete';return jail.dig>=6?'Crawl through the tunnel':'Dig at the wall with the spoon ('+jail.dig+'/6)';},()=>{
   if(!jail.spoon)return toast('You would need something to dig with.',2500);
@@ -1292,13 +1316,13 @@ function jrUpdate(dt){const v=jr;v.t+=dt;v.s+=v.dir*68*dt;const done=(v.dir>0&&v
  sirenStep(v,dt,.06);
  if(done)jrEnd();}
 function jrDepBuild(){const n=new BABYLON.TransformNode('dynJrDep',scene),b=(w,h,d,x,y,z,c)=>{const m=BABYLON.MeshBuilder.CreateBox('dynJd',{width:w,height:h,depth:d},scene);m.position.set(x,y,z);m.material=M(c);m.parent=n;m.isPickable=false;};b(.55,.6,.3,0,.8,0,'#8a6a3a');b(.2,.5,.2,-.34,.8,0,'#8a6a3a');b(.2,.5,.2,.34,.8,0,'#8a6a3a');b(.22,.22,.22,0,1.28,0,'#e0b890');b(.5,.05,.5,0,1.42,0,'#5a4630');b(.3,.12,.3,0,1.48,0,'#5a4630');b(.5,.3,.4,0,.35,.1,'#2a2a2c');n.setEnabled(false);jr.dp=n;}
-function jrEnd(){if(!jr.on)return;jr.on=0;if(jr.dp)jr.dp.setEnabled(false);jr.ov.style.display='none';jr.skip.style.display='none';jailFade();toast('Booked and processed. Welcome to Perry County Correctional.',5000);
+function jrEnd(){if(!jr.on)return;jr.on=0;jailCamFix();if(jr.dp)jr.dp.setEnabled(false);jr.ov.style.display='none';jr.skip.style.display='none';jailFade();toast('Booked and processed. Welcome to Perry County Correctional.',5000);
  setTimeout(()=>{const o=jail.o,ci=2,w=wp(o,-3,8);P.x=w[0];P.z=w[1];P.y=0;P.yaw=Math.atan2(wp(o,-3,0)[0]-w[0],wp(o,-3,0)[1]-w[1]);P.pitch=.05;jail.on=1;jail.released=0;jail.end=tAbs+jail.hrs;jail.rattle=0;jail.spoon=0;jail.dig=0;
   jail.lobby&&jail.o.cols.indexOf(jail.lobby)<0&&jail.o.cols.push(jail.lobby);jail.gates.forEach(g=>{g.g.setEnabled(true);if(jail.o.cols.indexOf(g.col)<0)jail.o.cols.push(g.col);});jail.rec=0;},700);}
 function jailUpdate(dt){if(!jail.on||!jail.o)return;const o=jail.o;
- const rec=(hour>=8&&hour<10)||(hour>=14&&hour<16)||(hour>=18&&hour<20)||tAbs>=jail.end;
- if(rec!==!!jail.rec){jail.rec=rec?1:0;jail.gates.forEach(g=>{g.g.setEnabled(!rec);const k=o.cols.indexOf(g.col);if(rec&&k>=0)o.cols.splice(k,1);if(!rec&&k<0)o.cols.push(g.col);});toast(tAbs>=jail.end?'Cells unlocked.':rec?'Rec time. The cell doors open.':'Lockdown. Back in your cells.',3500);if(!rec&&Math.hypot(P.x-wp(o,0,0)[0],P.z-wp(o,0,0)[1])<30){const w=wp(o,-3,8),k=P.z>wp(o,0,4)[1];if(!k){/* in corridor at lockdown: guard walks you back */P.x=w[0];P.z=w[1];}}}
- if(tAbs>=jail.end&&!jail.released){jail.released=1;const k=o.cols.indexOf(jail.lobby);if(k>=0)o.cols.splice(k,1);inv.fugit=0;toast('You have served your time. The guard unlocks the front door: you are free to go.',6500);}
+ const yc=(hour>=12&&hour<13)||(hour>=17&&hour<18);const rec=((hour>=8&&hour<10)||(hour>=14&&hour<16)||(hour>=18&&hour<20)||tAbs>=jail.end)&&!(tAbs<(jail.lock||0)&&tAbs<jail.end);
+ if(rec!==!!jail.rec){jail.rec=rec?1:0;if(!rec)jail.helpOpen=0;jail.gates.forEach(g=>{g.g.setEnabled(!rec);const k=o.cols.indexOf(g.col);if(rec&&k>=0)o.cols.splice(k,1);if(!rec&&k<0)o.cols.push(g.col);});toast(tAbs>=jail.end?'Cells unlocked.':rec?'Rec time. The cell doors open.':'Lockdown. Back in your cells.',3500);if(!rec&&Math.hypot(P.x-wp(o,0,0)[0],P.z-wp(o,0,0)[1])<30){const w=wp(o,-3,8),k=P.z>wp(o,0,4)[1];if(!k){/* in corridor at lockdown: guard walks you back */P.x=w[0];P.z=w[1];}}}
+ jailLive(dt,rec,yc);if(scene.activeCamera!==cam&&mode!=='map'){scene.activeCamera=cam;cam.rotation.z=0;}if(tAbs>=jail.end&&!jail.released){jail.released=1;const k=o.cols.indexOf(jail.lobby);if(k>=0)o.cols.splice(k,1);inv.fugit=0;toast('You have served your time. The guard unlocks the front door: you are free to go.',6500);}
  if(jail.guard){const night=hour>=23||hour<5;jail.guard.rotation.x=night?.7:0;}
  if(jail.released&&Math.hypot(P.x-wp(o,0,0)[0],P.z-wp(o,0,0)[1])>45)jail.on=0;}
 
@@ -1357,6 +1381,46 @@ function twUpdate(dt){tw.t+=dt;tw.a+=dt*2.2;tw.r=Math.max(4,tw.r-dt*3);tw.y+=dt*
  const px=tx+Math.cos(tw.a)*tw.r,pz=tz+Math.sin(tw.a)*tw.r,yaw=Math.atan2(tx-px,tz-pz)+Math.sin(tw.t*3)*.15;
  P.x=px;P.z=pz;P.y=0;P.yaw=yaw;cam.position.set(px,tw.y+1.7,pz);cam.rotation.set(.25,yaw,Math.sin(tw.t*4)*.2);
  if(tw.t>9||!tor.on){tw.on=0;jailFade();const a=Math.random()*6.28,q=collide(tx+Math.cos(a)*130,tz+Math.sin(a)*130,.6);P.x=q[0];P.z=q[1];P.y=0;P.pitch=.1;toast('The tornado spits you out. You land on your feet, shaken but fine. Take cover!',5000);}}
+
+function jailSay(q,txt){try{if(!window.speechSynthesis||(typeof AU!=='undefined'&&AU.on===false))return;const d=Math.hypot(P.x-q.n.position.x,P.z-q.n.position.z),u=new SpeechSynthesisUtterance(txt);u.volume=Math.max(.15,Math.min(1,1.1-d/14));const i=jail.npcs.indexOf(q);u.pitch=q.g?.8:[.6,.8,1.1,.55,.9,1.3,.7][i%7];u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function jailCamFix(){try{if(sec.on)secToggle();}catch(e){}tw.on=0;drvView=0;if(mode!=='map'){mode='walk';scene.activeCamera=cam;}cam.rotationQuaternion=null;cam.upVector.copyFromFloats(0,1,0);cam.rotation.z=0;}
+function jailPunch(){if(!jail.on||!jail.o||jail.cgt||mode!=='walk'||jr.on||!jail.pg)return;const now=performance.now();if(now<(jail.pc||0))return;jail.pc=now+600;
+ let b=null,bd=2.6,isG=0;jail.npcs.forEach(q=>{const d=Math.hypot(P.x-q.n.position.x,P.z-q.n.position.z);if(d<bd){bd=d;b=q;isG=0;}});
+ jail.pg.concat([{n:jail.guard,g:1,l:null}]).forEach(g=>{const d=Math.hypot(P.x-g.n.position.x,P.z-g.n.position.z);if(d<bd){bd=d;b=g;isG=1;}});
+ try{AU.thud();}catch(e){}
+ if(!b){toast('You swing at the air.',1200);return;}
+ const o=jail.o,w0=wp(o,0,0),w1=wp(o,1,0),w2=wp(o,0,1),dx=b.n.position.x-P.x,dz=b.n.position.z-P.z,l=Math.hypot(dx,dz)||1,ux=dx/l*.8,uz=dz/l*.8;
+ if(b.l){b.l[0]+=ux*(w1[0]-w0[0])+uz*(w1[1]-w0[1]);b.l[1]+=ux*(w2[0]-w0[0])+uz*(w2[1]-w0[1]);}
+ b.stg=.6;
+ if(isG||jailWatch()){jailCaught(isG?'You punch a guard. He hits you with a stun round. You wake up locked in your cell. Six more hours, and the doors stay shut for two hours.':'A guard sees the fight and stuns you. You wake up locked in your cell. Six more hours, and the doors stay shut for two hours.');return;}
+ const hit=['Ow! Watch it!','Hey, what is your problem?','Oh, you want some?','Not cool, farm kid.'][Math.floor(Math.random()*4)];jailSay(b,hit);
+ toast(b.name+': "'+hit+'"'+(Math.random()<.4?' He shoves you back. Walk it off.':''),3000);}
+function jailLoc(){const o=jail.o,w0=wp(o,0,0),w1=wp(o,1,0),w2=wp(o,0,1),dx=P.x-w0[0],dz=P.z-w0[1];return [dx*(w1[0]-w0[0])+dz*(w1[1]-w0[1]),dx*(w2[0]-w0[0])+dz*(w2[1]-w0[1])];}
+function jailFenceD(l){const x=l[0],z=l[1];if(x<18||x>62||z<-14||z>22)return 1e9;return Math.min(62-x,22-z,z+14,(z>12||z<-12)?x-18:1e9);}
+function jailWatch(){if(!jail.pg)return false;const l=jailLoc(),night=hour>=23||hour<5,d=n=>Math.hypot(P.x-n.position.x,P.z-n.position.z);return d(jail.pg[0].n)<16||d(jail.pg[1].n)<(night?8:12)||(l[0]>18&&d(jail.tg)<(night?15:30))||(!night&&d(jail.guard)<8);}
+function jailCaught(msg){if(jail.cgt)return;jail.cgt=1;toast(msg,7000);try{AU.thud();AU.burst(900,3,.3,.2);}catch(e){}
+ if(!jail.zap){const z=document.createElement('div');z.style.cssText='position:fixed;inset:0;background:#fff;z-index:75;opacity:0;pointer-events:none;transition:opacity .5s';document.body.appendChild(z);jail.zap=z;}jail.zap.style.transition='none';jail.zap.style.opacity=.9;setTimeout(()=>{jail.zap.style.transition='opacity .5s';jail.zap.style.opacity=0;},60);
+ setTimeout(()=>{jailFade();setTimeout(()=>{const w=wp(jail.o,-3,8);P.x=w[0];P.z=w[1];P.y=0;jail.end+=6;jail.lock=tAbs+2;jail.helpOpen=0;jail.hT=0;jail.rattle=0;jail.sn=0;jail.cgt=0;},700);},600);}
+function jMove(n,q,dt,sp){let mv=0;if(q.pts&&q.pts.length){const t=q.pts[0],dx=t[0]-q.l[0],dz=t[1]-q.l[1],d=Math.hypot(dx,dz);if(d<.15)q.pts.shift();else{const st=Math.min(d,sp*dt),w0=wp(jail.o,q.l[0],q.l[1]);q.l[0]+=dx/d*st;q.l[1]+=dz/d*st;const w=wp(jail.o,q.l[0],q.l[1]);n.rotation.y=Math.atan2(w[0]-w0[0],w[1]-w0[1]);mv=1;}}
+ const w=wp(jail.o,q.l[0],q.l[1]);n.position.x=w[0];n.position.z=w[1];return mv;}
+function jailLive(dt,rec,yc){const o=jail.o;if(!o||jail.cgt||!jail.pg)return;const tt=performance.now()/1000;
+ const yo=(rec||yc||jail.helpOpen)?1:0;if(yo!==(jail.yo||0)){jail.yo=yo;const k=o.cols.indexOf(jail.yd);if(yo&&k>=0)o.cols.splice(k,1);if(!yo&&k<0)o.cols.push(jail.yd);jail.ydG.setEnabled(!yo);}
+ const l=jailLoc();
+ if(yc&&!jail.ycP&&l[0]<18&&!jail.released){toast('Guard: "Yard time. Move it, everybody out."',4000);jailFade();setTimeout(()=>{const w=wp(o,24,3),w2=wp(o,40,3);P.x=w[0];P.z=w[1];P.y=0;P.yaw=Math.atan2(w2[0]-w[0],w2[1]-w[1]);},700);}
+ if(!yc&&jail.ycP&&l[0]>18&&!rec&&!jail.released){toast('Guard: "Yard time is over. Back inside."',4000);jailFade();setTimeout(()=>{const w=wp(o,-3,8);P.x=w[0];P.z=w[1];P.y=0;},700);}
+ jail.ycP=yc;
+ if(jail.hT>0){jail.hT-=dt;if(jail.hT<=0){const g=jail.gates[2];g.g.setEnabled(false);const k=o.cols.indexOf(g.col);if(k>=0)o.cols.splice(k,1);jail.helpOpen=1;jail.rattle=0;toast('Click. Someone picked your cell lock and unlatched the east door to the yard. Sneak past the guards and find a way over the fence.',8000);}}
+ const inCell=l[0]>-6&&l[0]<0&&l[1]>4&&l[1]<12,sneak=!rec&&!yc&&!inCell&&!jail.released;
+ if(sneak&&jailWatch()){jail.sn=(jail.sn||0)+dt;if(jail.sn>1.6){jailCaught('A guard spots you out of your cell and fires a stun round. You wake up locked in your cell. Six more hours, and the doors stay shut for two hours.');return;}}else jail.sn=Math.max(0,(jail.sn||0)-dt);
+ jail.sayT=(jail.sayT||6)-dt;if(jail.sayT<=0){jail.sayT=9+Math.random()*9;let b=null,bd=10;jail.npcs.forEach(q=>{const d=Math.hypot(P.x-q.n.position.x,P.z-q.n.position.z);if(d<bd){bd=d;b=q;}});if(b){const ln=b.lines[Math.floor(Math.random()*b.lines.length)];jailSay(b,ln);toast(b.name+': "'+ln+'"',3500);}}
+ jail.pg.forEach(g=>{if(!g.pts.length){g.pts=[g.loop[g.i++%g.loop.length].slice()];}jMove(g.n,g,dt,1.5);});
+ const want=(rec||yc)&&yo?true:false;
+ jail.npcs.forEach(q=>{if(want!==q.w){q.w=want;if(want){q.pts=q.out.map(a=>a.slice());q.pts.push(q.spot.slice());}else{q.pts=q.out.slice().reverse().map(a=>a.slice());q.pts.push(q.home.slice());}q.wi=0;}
+  const mv=jMove(q.n,q,dt,1.7);let y=0;
+  if(!mv&&want){if(q.act==='walk'){q.pts=[q.loop[(q.wi++)%q.loop.length].slice()];}else if(q.act==='ball'){y=Math.abs(Math.sin(tt*6+q.l[0]))*.28;const w=wp(o,47,12);q.n.rotation.y=Math.atan2(w[0]-q.n.position.x,w[1]-q.n.position.z);}else if(q.act==='lift')y=Math.sin(tt*2)*.04;else if(q.act==='push')y=-.35+Math.abs(Math.sin(tt*3))*.3;else if(q.act==='sit')y=-.3;}
+  else if(mv)y=Math.abs(Math.sin(tt*7))*.04;
+  q.n.position.y=y;});
+ jail.npcs.concat(jail.pg).forEach(q=>{if(q.stg>0){q.stg-=dt;q.n.rotation.x=Math.sin(q.stg*22)*.45;}else if(q.n.rotation.x)q.n.rotation.x=0;});}
 /* ---------- crashes into traffic ---------- */
 function crashUpdate(dt){if(mode!=='drive'||!cur||cur===objs.ebike)return;const v=cur;dep.cr=dep.cr||[];
  for(const c of cars){if(!c.n||tClock<(c._ck||0))continue;const q=c.n.position,d=Math.hypot(q.x-v.x,q.z-v.z);if(d<2.9&&(Math.abs(v.sp)>3||c.v>3)){c._ck=tClock+4;v.sp*=-.3;dep.cr.push(tClock);try{AU.thud();}catch(e){}toast('Crash! You hit a car.',1800);}}
@@ -1483,7 +1547,7 @@ function secUpdate(dt){if(!sec.inited){if(objs.house&&objs.hangar&&objs.pond&&ca
  sec.labT-=dt;if(sec.labT<=0&&sec.up>.5){sec.labT=1;const c=sec.list[sec.i],ctx=sec.labTx.getContext(),hh=Math.floor(hour),mm=Math.floor((hour-hh)*60);ctx.fillStyle='rgba(0,0,0,.65)';ctx.fillRect(0,0,512,48);ctx.fillStyle='#ff4040';ctx.beginPath();ctx.arc(24,24,9,0,6.3);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 26px sans-serif';ctx.fillText('CAM '+(sec.i+1)+'  '+c.n,48,33);const t=(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;ctx.fillText(t,420,33);sec.labTx.update();}}
 function engToggle(){if(mode!=='drive'||!cur||cur===objs.ebike)return;cur.eng=cur.eng===0?1:0;toast(cur.eng===0?'Engine off. Press I or the Engine button to start it.':'Engine on.',2000);}
 var shLock=0,shLast=0;
-addEventListener('keydown',e=>{if(e.code==='KeyI'&&!e.repeat&&mode==='drive'&&!/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))engToggle();});
+addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat&&jail.on&&mode==='walk')jailPunch();if(e.code==='KeyI'&&!e.repeat&&mode==='drive'&&!/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))engToggle();});
 document.addEventListener('keydown',e=>{if((e.code==='ShiftLeft'||e.code==='ShiftRight')&&!e.repeat){const n=performance.now();if(n-shLast<450){shLock=shLock?0:1;shLast=0;toast(shLock?'Shift lock on. Double-tap Shift to turn it off.':'Shift lock off.',2200);if(!shLock)setTimeout(()=>{keys.ShiftLeft=keys.ShiftRight=false;},0);}else shLast=n;}},true);
 document.addEventListener('keyup',e=>{if(shLock&&(e.code==='ShiftLeft'||e.code==='ShiftRight')){const c=e.code;setTimeout(()=>{if(shLock)keys[c]=true;},0);}},true);
 document.addEventListener('keydown',e=>{if(e.repeat||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;if(e.code==='KeyU')secToggle();if((e.code==='KeyY'||e.code==='KeyC')&&sec.on)secSel(sec.i+1);});
@@ -1546,7 +1610,7 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyQ'||/INPUT|TEX
 var flMode=0;function flCycle(){flMode=(flMode+1)%3;const b=$('bFlash');if(b)b.textContent='Flashlight: '+['auto','on','off'][flMode];toast('Flashlight: '+['auto (on at night)','on','off'][flMode],1500);}
 document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyF'||mode!=='walk'||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;flCycle();});
 /* ---------- update check ---------- */
-const VER=59;
+const VER=60;
 (function(){const chk=()=>{try{if(location.protocol==='file:')return;fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/Real Farm Sim v(\d+) - Rome/.exec(t);if(m&&+m[1]>VER&&!document.getElementById('updbar')){const d=document.createElement('div');d.id='updbar';d.textContent='New version v'+m[1]+' is ready. Tap here to reload.';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#e8a21c;color:#222;padding:10px 16px;border-radius:10px;font:600 15px sans-serif;cursor:pointer';d.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());};document.body.appendChild(d);}}).catch(()=>{});}catch(e){}};setTimeout(chk,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});})();
 /* ---------- bubbler ---------- */
 function bubUpdate(dt){const o=objs.pond;if(!o||!o.bub||o.dead||o.hidden)return;const B=o.bub,up=B.on&&o.lvl>.5;
@@ -2046,7 +2110,7 @@ addEventListener('pointermove',e=>{
 const up=e=>{if(mode==='map'){mapUp(e);return;}if(e.pointerId===joyId){joyId=null;mv.x=mv.y=0;$('joy').style.display='none';$('knob').style.transform='';}if(e.pointerId===lookId)lookId=null;};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 addEventListener('wheel',e=>{if(mode==='map'){mapZoom(e.deltaY>0?1.15:.87);}});
-$('bAct').onclick=interact;$('bMap').onclick=toggleMap;$('bSeason').onclick=cycleSeason;$('bSec').onclick=()=>secToggle();$('bFork').onclick=hayQ;$('bEng').onclick=engToggle;$('bFlash').onclick=flCycle;$('bSecN').onclick=()=>secSel(sec.i+1);
+$('bAct').onclick=interact;$('bMap').onclick=toggleMap;$('bSeason').onclick=cycleSeason;$('bSec').onclick=()=>secToggle();$('bFork').onclick=hayQ;$('bEng').onclick=engToggle;$('bPunch').onclick=()=>jailPunch();$('bFlash').onclick=flCycle;$('bSecN').onclick=()=>secSel(sec.i+1);
 $('bTime').onclick=()=>{timeMul=timeMul===1?6:timeMul===6?0:1;$('bTime').textContent=timeMul===0?'Time paused':'Time x'+timeMul;};
 {const hb=(id,k)=>{const e=$(id);const on=()=>{if(mode==='hov')hov[k]=1;},off=()=>{hov[k]=0;};e.addEventListener('pointerdown',on);e.addEventListener('pointerup',off);e.addEventListener('pointerleave',off);e.addEventListener('pointercancel',off);};hb('bThrU','bu');hb('bThrD','bd');}
 $('bThrU').onclick=()=>{if(mode==='hov')return;if(mode==='cub')cub.thr=Math.min(1,cub.thr+.15);else rcs.thr=Math.min(1,rcs.thr+.15);};$('bThrD').onclick=()=>{if(mode==='hov')return;if(mode==='cub')cub.thr=Math.max(0,cub.thr-.15);else rcs.thr=Math.max(0,rcs.thr-.15);};
@@ -2128,14 +2192,14 @@ function walk(dt){
  else{const q=collide(nx,nz,.4);P.x=q[0];P.z=q[1];}
  if(!P.deck){const gh=groundH(P.x,P.z);P.y+=(gh-P.y)*Math.min(1,12*dt);}
  P.bob+=(f||s)?dt*(run?11:7):0;
- cam.position.set(P.x,P.y+1.7+Math.sin(P.bob)*.04*((f||s)?1:0),P.z);cam.rotation.set(P.pitch,P.yaw,0);}
+ cam.position.set(P.x,P.y+1.7+Math.sin(P.bob)*.04*((f||s)?1:0),P.z);cam.rotationQuaternion=null;cam.upVector.copyFromFloats(0,1,0);cam.rotation.set(P.pitch,P.yaw,0);}
 var hlMode=0,hlB=3,hl=null,hl2=null;
 function lightsUpdate(dt){if(!hl){hl=new BABYLON.SpotLight('hl',new V3(0,0,0),new V3(0,-.1,1),1.4,2,scene);hl.range=75;hl.diffuse=new C3(1,.96,.8);hl.intensity=0;
   hl2=new BABYLON.PointLight('hl2',new V3(0,0,0),scene);hl2.diffuse=new C3(1,.9,.6);hl2.range=16;hl2.intensity=0;}
  const dark=night||hour<6.3||hour>18.6;const on=mode==='drive'&&cur&&cur!==objs.ebike&&(hlMode===1||(hlMode===0&&dark));
  if(on){const v=cur,sn=Math.sin(v.rot),cs=Math.cos(v.rot),y=v===objs.truck?1.4:1.0;hl.position.set(v.x+sn*2.6,y,v.z+cs*2.6);hl.direction.set(sn,-.09,cs);hl2.position.set(v.x+sn*3.6,.9,v.z+cs*3.6);}
  hl.intensity=on?hlB*2.4-1.4:0;hl2.intensity=on?hlB*.4:0;hl.range=45+hlB*18;
- {const be=$('bEng');if(be){const ok=mode==='drive'&&cur&&cur!==objs.ebike;be.style.display=ok?'':'none';if(ok)be.textContent='Engine: '+(cur.eng===0?'off':'on');}}{const bf2=$('bFork');if(bf2)bf2.style.display=(mode==='drive'&&cur===objs.tractor)?'':'none';}
+ {const bp=$('bPunch');if(bp)bp.style.display=(jail.on&&mode==='walk'&&!jr.on)?'':'none';}{const be=$('bEng');if(be){const ok=mode==='drive'&&cur&&cur!==objs.ebike;be.style.display=ok?'':'none';if(ok)be.textContent='Engine: '+(cur.eng===0?'off':'on');}}{const bf2=$('bFork');if(bf2)bf2.style.display=(mode==='drive'&&cur===objs.tractor)?'':'none';}
  {const b4=$('b4wd');if(b4){b4.style.display=(mode==='drive'&&cur&&cur!==objs.ebike&&cur!==objs.tractor)?'':'none';b4.textContent='4WD: '+(cur&&cur.fwd4?'on':'off');}}const b=$('bLights');if(b){b.style.display=(mode==='drive'&&cur&&cur!==objs.ebike)?'':'none';b.textContent='Lights: '+['auto','on','off'][hlMode];const bb=$('bBeam');if(bb){bb.style.display=b.style.display;bb.textContent='Beam: '+hlB+'/5';}}}
 
 var mudP=null;
