@@ -84,7 +84,7 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 <div id="pauseov" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.72);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:system-ui"><div style="font-size:30px;font-weight:700">Paused</div><div class="btn act" id="pauseGo" style="min-width:140px;font-size:18px">Resume</div><div style="font-size:13px;opacity:.7">Esc or P also resumes</div></div>
 <div id="hhmenu" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:rgba(14,24,18,.92);color:#fff;padding:16px 18px;border-radius:14px;min-width:240px;max-height:80vh;overflow:auto;font-family:system-ui"></div>
 <div id="load"><h1>Real Farm Sim</h1>
- <p>Real Farm Sim v36 - Rome, Indiana</p>
+ <p>Real Farm Sim v38 - Rome, Indiana</p>
  <p id="loadmsg">Loading satellite imagery...</p>
  <p style="font-size:12px;opacity:.75">Walk: WASD / left thumb. Look: mouse / right thumb. Shift: run. E or Action: do things. Arrow keys: left and right turn the view, up and down look up and down (in vehicles and aircraft, up and down are throttle or climb). Computer keys: Z sprint toggle, 4 four-wheel drive, H headlights, B beam, X time, N sound, C and O fishing monitor, V camera. M or Build: move, resize, recolor and add buildings. Walk into the house, barn, hangar and shed. T: season. Space: brake.</p>
  <button id="go" class="hide">Start</button></div>
@@ -657,12 +657,12 @@ function buildGarden(){const r=newRoot('garden');const dk=M('#3d2a1c'),wood=M('#
   const leaves=[];for(let k=0;k<4;k++){const l=sph(n,.5,Math.cos(k*1.6)*.22,.3+k*.2,Math.sin(k*1.6)*.22,M('#3f8a2c'),1,.4,1);l.name='dynLf';}
   const tom=[];for(let k=0;k<3;k++){const t=sph(n,.17,Math.cos(k*2.1)*.25,.35+k*.18,Math.sin(k*2.1)*.25,M('#d6281e'));t.name='dynTm';t.isVisible=false;tom.push(t);}
   const p={n,stem,tom,st:0,g:0,lx,lz};n.scaling.setAll(.001);o.plots.push(p);
-  A(near(o,lx,lz,1.2),()=>{if(season===3)return 'Ground is frozen';return p.st===0?'Plant a tomato seedling':p.st===1?'Water the seedling':p.st===2?'Growing... ('+Math.round(p.g*100)+'%)':'Harvest tomatoes';},()=>plot(p));}
+  A(near(o,lx,lz,1.2),()=>{if(season===3)return 'Ground is frozen';return p.st===0?'Plant a tomato seedling':p.st===1?'Water the seedling':p.st===2?'Growing... ('+Math.round(Math.min(1,p.g)*100)+'%, about '+Math.max(0,Math.ceil((1-p.g)*36/(inv.fert?2:1)))+' hours left)':'Harvest tomatoes';},()=>plot(p));}
  return o;}
 function plot(p){
  if(season===3)return toast('The ground is frozen in an Indiana winter. Tomatoes wait for spring (after the last frost, around mid-May).',5000);
  if(p.st===0){p.st=1;p.g=.05;p.n.scaling.setAll(.3);toast('Seedling planted. Water it in.');}
- else if(p.st===1){p.st=2;goal('water',1);toast('Watered. Tomatoes want about an inch of water a week.');}
+ else if(p.st===1){p.st=2;p.t0=tAbs;goal('water',1);toast('Watered. Plant to harvest takes about a day and a half of farm time (sleeping skips ahead).',5000);}
  else if(p.st===3){const k=Math.floor(rnd(3,7));inv.tomatoes+=k;goal('tom',k);p.st=1;p.g=0;p.n.scaling.setAll(.3);p.tom.forEach(t=>t.isVisible=false);toast(`Picked ${k} tomatoes. The plant needs water again for the next flush.`);}}
 function buildTable(){const r=newRoot('rctable');const wd=M('#6a4a2a'),dk=M('#1a1a1a');
  box(r,1.4,.06,.7,0,.76,0,wd);for(const x of[-.6,.6])for(const z of[-.28,.28])box(r,.06,.76,.06,x,.38,z,wd);
@@ -1199,8 +1199,11 @@ function depUpdate(dt){if(!dep.on)return;const n=dep.n,v=cur;dep.fl+=dt;const on
  else dep.t=Math.max(0,dep.t-dt*.3);
  if(d>380)depEnd('You lost the deputy.');}
 
+/* ---------- multi-touch buttons: fire on touch-down so move + action work together ---------- */
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const b=e.target.closest&&e.target.closest('.row .btn');if(!b||!b.onclick)return;b._pdT=performance.now();b.click();},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.row .btn');if(b&&b._pdT&&e.isTrusted&&performance.now()-b._pdT<900){e.stopImmediatePropagation();e.preventDefault();}},true);
 /* ---------- update check ---------- */
-const VER=36;
+const VER=38;
 (function(){const chk=()=>{try{if(location.protocol==='file:')return;fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/Real Farm Sim v(\d+) - Rome/.exec(t);if(m&&+m[1]>VER&&!document.getElementById('updbar')){const d=document.createElement('div');d.id='updbar';d.textContent='New version v'+m[1]+' is ready. Tap here to reload.';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#e8a21c;color:#222;padding:10px 16px;border-radius:10px;font:600 15px sans-serif;cursor:pointer';d.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());};document.body.appendChild(d);}}).catch(()=>{});}catch(e){}};setTimeout(chk,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});})();
 /* ---------- bubbler ---------- */
 function bubUpdate(dt){const o=objs.pond;if(!o||!o.bub||o.dead||o.hidden)return;const B=o.bub,up=B.on&&o.lvl>.5;
@@ -1963,7 +1966,7 @@ function anim(dt){
  co.eggT-=dt;if(co.eggT<=0){co.eggT=rnd(12,24)*14/Math.max(4,co.hens.length);if(hour>7&&hour<18&&co.eggs<12&&tAbs<co.fedUntil)co.eggs++;}
  co.eggMeshes.forEach((e,i)=>e.isVisible=i<co.eggs);
  // plots grow
- objs.garden.plots.forEach(p=>{if(p.st===2){p.g+=dt*(inv.fert?2:1)/(season===1?40:season===0?55:50);p.n.scaling.setAll(.3+.7*Math.min(1,p.g));if(p.g>=1){p.st=3;p.tom.forEach(t=>t.isVisible=true);}}});
+ objs.garden.plots.forEach(p=>{if(p.st===2){p.g=Math.max(p.g,(tAbs-(p.t0===undefined?tAbs:p.t0))*(inv.fert?2:1)/36);p.n.scaling.setAll(.3+.7*Math.min(1,p.g));if(p.g>=1){p.st=3;p.tom.forEach(t=>t.isVisible=true);}}});
  // fish swimming
  const pd=objs.pond;pd.fish.forEach(f=>{f.ang+=f.sp*dt;f.m.position.set(Math.cos(f.ang)*pd.a*f.k,(pd.wy||-.5)-.45,Math.sin(f.ang)*pd.b*f.k);const dr=f.sp>0?1:-1;f.m.rotation.y=-Math.atan2(Math.cos(f.ang)*pd.b*dr,-Math.sin(f.ang)*pd.a*dr);});
  // fishing bite timer
