@@ -84,7 +84,7 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 <div id="pauseov" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.72);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:system-ui"><div style="font-size:30px;font-weight:700">Paused</div><div class="btn act" id="pauseGo" style="min-width:140px;font-size:18px">Resume</div><div style="font-size:13px;opacity:.7">Esc or P also resumes</div></div>
 <div id="hhmenu" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:rgba(14,24,18,.92);color:#fff;padding:16px 18px;border-radius:14px;min-width:240px;max-height:80vh;overflow:auto;font-family:system-ui"></div>
 <div id="load"><h1>Real Farm Sim</h1>
- <p>Real Farm Sim v73 - Rome, Indiana</p>
+ <p>Real Farm Sim v74 - Rome, Indiana</p>
  <p id="loadmsg">Loading satellite imagery...</p>
  <p style="font-size:12px;opacity:.75">Walk: WASD / left thumb. Look: mouse / right thumb. Shift: run. E or Action: do things. Arrow keys: left and right turn the view, up and down look up and down (in vehicles and aircraft, up and down are throttle or climb). Computer keys: Z sprint toggle, 4 four-wheel drive, H headlights, B beam, X time, N sound, C and O fishing monitor, V camera. M or Build: move, resize, recolor and add buildings. Walk into the house, barn, hangar and shed. T: season. Space: brake.</p>
  <button id="go" class="hide">Start</button></div>
@@ -1338,7 +1338,7 @@ function impVeh(){let b=null,bd=14;for(const k in objs){const v=objs[k];if(v&&v.
 function utvHomeInit(){if(utvDone||!objs.barn||!objs.utv||!objs.house)return;utvDone=1;A(()=>{if(mode!=='walk')return 1e9;const v=impVeh();return v?Math.hypot(P.x-v.home[0],P.z-v.home[1])-3:1e9;},()=>{const v=impVeh();return v?'Pay the $40 impound fee to get the '+(v.name||'vehicle')+' back':'';},()=>{const v=impVeh();if(!v)return;if(inv.money<40)return toast('You need $40 to get it out of impound.');inv.money-=40;v.imp=0;v.hidden=false;v.x=v.home[0];v.z=v.home[1];v.rot=v.home[2];applyObj(v);toast('Fee paid: -$40. Your vehicle is back.',3500);});const u=objs.utv;{const h=utvHome();if(h){u.x=h[0];u.z=h[1];u.rot=h[2];applyObj(u);}}}
 function impound(v){if(!v||v===objs.ebike||!v.label)return '';let id=Object.keys(objs).find(k=>objs[k]===v),L=id&&DEFAULT_LAYOUT.objs[id],x,z,r,where='to its parking spot';if(L){x=L[0];z=L[1];r=L[2]||0;}else{x=v.def[0];z=v.def[1];r=v.def[2]||0;}
  if(v===objs.utv){const h=utvHome();if(h){x=h[0];z=h[1];r=h[2];where='to the barn';}}
- v.x=x;v.z=z;v.rot=r;v.sp=0;v.imp=1;v.home=[x,z,r];v.hidden=false;applyObj(v);const nm=(v.name||id||'vehicle').replace(/^The /,'');return ' Your '+nm+' is impounded. Pay the $40 fee at its '+(v===objs.utv?'spot in the barn':'parking pad')+' to get it back.';}
+ v.x=x;v.z=z;v.rot=r;v.sp=0;v.imp=1;v.home=[x,z,r];v.hidden=false;applyObj(v);const nm=(v.name||id||'vehicle').replace(/^The /,'');return ' Your '+nm+' is impounded. Pay the $40 release fee at the farm stand or Rome Farm and Home to get it back. It will be at its '+(v===objs.utv?'spot in the barn':'parking pad')+'.';}
 function inBld(){for(const k of['house','barn','hangar']){const o=objs[k];if(o&&Math.hypot(P.x-o.x,P.z-o.z)<(k==='house'?7:9))return k;}return '';}
 function sirenStep(o,dt,vol){o.sm=(o.sm||0)+dt;o.sq=(o.sq||0)-dt;if(o.sq>0)return;const ph=Math.floor(o.sm/5)%3;try{if(ph===0){o.sq=.9;o.up=!o.up;AU.tone(o.up?620:1450,o.up?1450:620,.9,vol*.7,'sawtooth');}else if(ph===1){o.sq=.17;AU.tone(750,1600,.16,vol*.7,'sawtooth');}else{o.sq=.46;o.hl=!o.hl;const f=o.hl?960:720;AU.tone(f,f,.45,vol*.6,'square');}}catch(e){}}
 function huntStart(){if(!hunt.n)hunt.n=depBuild();Object.assign(hunt,{on:1,delay:50,end:tAbs+6,x:JAILX-40,z:hwyZ(JAILX-40),h:-Math.PI/2,fl:0,rt:0,jx:0,jz:0,seen:0,srch:0,bed:0,sir:0,warn:0});hunt.n.setEnabled(false);toast('You have 50 seconds before the deputy comes looking. Stay away from the tower, flag down a ride on the highway, or hide.',8000);}
@@ -1780,7 +1780,7 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyQ'||/INPUT|TEX
 var flMode=0;function flCycle(){flMode=(flMode+1)%3;const b=$('bFlash');if(b)b.textContent='Flashlight: '+['auto','on','off'][flMode];toast('Flashlight: '+['auto (on at night)','on','off'][flMode],1500);}
 document.addEventListener('keydown',e=>{if(e.repeat||e.code!=='KeyF'||mode!=='walk'||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;flCycle();});
 /* ---------- update check ---------- */
-const VER=73;
+const VER=74;
 (function(){const chk=()=>{try{if(location.protocol==='file:')return;fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/Real Farm Sim v(\d+) - Rome/.exec(t);if(m&&+m[1]>VER&&!document.getElementById('updbar')){const d=document.createElement('div');d.id='updbar';d.textContent='New version v'+m[1]+' is ready. Tap here to reload.';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#e8a21c;color:#222;padding:10px 16px;border-radius:10px;font:600 15px sans-serif;cursor:pointer';d.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());};document.body.appendChild(d);}}).catch(()=>{});}catch(e){}};setTimeout(chk,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});})();
 /* ---------- bubbler ---------- */
 function bubUpdate(dt){const o=objs.pond;if(!o||!o.bub||o.dead||o.hidden)return;const B=o.bub,up=B.on&&o.lvl>.5;
@@ -2156,10 +2156,12 @@ function renderShop(){const el=$('shop'),town=shopKind==='town';const sv=sellVal
  const items=SHOPITEMS.map((it,i)=>[it,i]).filter(a=>town?true:!a[0].t);
  el.innerHTML=`<h3>${town?'Rome Farm and Home':'Farm store'}</h3><div style="opacity:.8;margin-bottom:4px">Cash: $${inv.money.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}${carry?' (carrying '+carry+')':''}</div>
  <div class="it"><div>Sell everything<small>Eggs ${inv.eggs}, honey ${inv.honey.toFixed(1)} lb, tomatoes ${inv.tomatoes}, fish ${inv.fish}</small></div><div class="btn" id="shSell">${sv>0?'$'+sv.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'Nothing'}</div></div>`+
+ Object.keys(objs).filter(k=>objs[k]&&objs[k].imp).map(k=>`<div class="it"><div>Impound: ${objs[k].name||k}<small>Police impound. Pay the release fee to get it back at its spot.</small></div><div class="btn ${inv.money>=40?'can':'cant'}" data-imp="${k}">$40</div></div>`).join('')+
  items.map(a=>`<div class="it"><div>${a[0].n}<small>${a[0].d}</small></div><div class="btn ${inv.money>=a[0].p?'can':'cant'}" data-i="${a[1]}">$${a[0].p.toLocaleString('en-US')}</div></div>`).join('')+
  (town?'':'<div class="it" style="opacity:.8"><div>More supplies in town<small>Hens, bees, fishing gear, building kits and more. Take the truck down the highway.</small></div></div>')+
  '<div style="margin-top:8px;text-align:right"><div class="btn act" id="shClose" style="display:inline-block">Close</div></div>';
  $('shClose').onclick=()=>{el.style.display='none';};$('shSell').onclick=()=>{sell();renderShop();};
+ el.querySelectorAll('[data-imp]').forEach(b=>b.onclick=()=>{const v=objs[b.dataset.imp];if(!v||!v.imp)return;if(inv.money<40)return toast('You need $40 to release it.',2500);inv.money-=40;v.imp=0;v.hidden=false;v.x=v.home[0];v.z=v.home[1];v.rot=v.home[2];applyObj(v);toast((v.name||'Vehicle')+' released from impound. It is back at its spot.',4000);renderShop();});
  el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const it=SHOPITEMS[+b.dataset.i];if(inv.money<it.p){toast('Not enough money. Sell eggs, honey, tomatoes or fish first.');return;}const msg=it.f();if(/full\.|Your hands|already|Already/.test(msg)){toast(msg);return;}inv.money-=it.p;toast(msg,3500);b.classList.add('flash');setTimeout(renderShop,260);});}
 function closeShop(){$('shop').style.display='none';}
 
@@ -2228,7 +2230,7 @@ const AU={ctx:null,on:true,master:null,last:0,bt:2,ct:3,kt:0,stp:0,
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>AU.init(),{passive:true}));
 
 /* ================= BUILD THE FARM ================= */
-buildHouse();buildBarn();buildHangar();buildCoop();buildTreehouse();buildPond();buildGarden();buildTable();buildUTV();buildTractor();buildEbike();buildShed();buildRoads();buildStrip();buildStand();buildField();buildTruck();buildShop();buildFarmTank();buildTown();buildRings();buildHoops();buildCoon();
+buildHouse();buildBarn();buildHangar();buildCoop();buildTreehouse();buildPond();buildGarden();buildTable();buildUTV();buildTractor();buildEbike();buildShed();buildRoads();buildStrip();buildStand();buildField();buildTruck();buildShop();buildFarmTank();buildTown();try{jailBuild();}catch(e){window.__jerr=String(e);}buildRings();buildHoops();buildCoon();
 /* ================= COLLISION ================= */
 function collide(x,z,r,veh){
  for(const id in objs){const o=objs[id];if(!o.rad||o.hidden||o.dead)continue;
@@ -2464,7 +2466,7 @@ function layoutData(){const o={};for(const id in objs){const b=objs[id];o[id]=[+
 const PROT=['town','truck','tractor','utv','house','barn','hangar'];
 function loadLayout(){let sv=null;try{sv=JSON.parse(localStorage.getItem('mff_layout_v2')||'null');}catch(e){}if(!sv)sv=DEFAULT_LAYOUT;if(!sv||sv.v!==2)return false;
  (sv.customs||[]).forEach(c=>{cuid=Math.max(cuid,(+String(c.id).slice(1)||0)+1);customs.push(c);instCustom(c);});
- for(const id in sv.objs){const o=objs[id],a=sv.objs[id];if(!o)continue;o.x=a[0];o.z=a[1];o.rot=a[2];o.sx=a[3]||1;o.sy=a[4]||1;o.sz=a[5]||1;o.hidden=!!a[6]&&!PROT.includes(id);applyObj(o);if(a[7])tintObj(o,a[7]);}if(!sv.fd)addDefaultForests();return true;}
+ for(const id in sv.objs){const o=objs[id],a=sv.objs[id];if(!o)continue;o.x=a[0];o.z=a[1];o.rot=a[2];o.sx=a[3]||1;o.sy=a[4]||1;o.sz=a[5]||1;o.hidden=!!a[6]&&!PROT.includes(id);if(id==='town'){o.x=o.def[0];o.z=o.def[1];o.rot=o.def[2]||0;o.sx=o.sy=o.sz=1;}applyObj(o);if(a[7])tintObj(o,a[7]);}if(!sv.fd)addDefaultForests();return true;}
 $('mSave').onclick=()=>{try{localStorage.setItem('mff_layout_v2',JSON.stringify(layoutData()));toast('Layout saved on this device.');}catch(e){toast('Could not save in this viewer. Use Export and paste it to me.');}};
 $('mReset').onclick=()=>{customs.slice().forEach(c=>{const o=objs[c.id];if(o){o.root.dispose();delete objs[c.id];}});customs.length=0;
  for(const id in objs){const o=objs[id];o.x=o.def[0];o.z=o.def[1];o.rot=o.def[2]||0;o.sx=o.sy=o.sz=1;o.hidden=false;applyObj(o);if(o.tint)tintObj(o,'');}
