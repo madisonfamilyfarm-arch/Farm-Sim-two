@@ -84,7 +84,7 @@ body.vr #hud,body.vr #btns,body.vr #prompt,body.vr #toast,body.vr #joy{display:n
 <div id="pauseov" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.72);color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:system-ui"><div style="font-size:30px;font-weight:700">Paused</div><div class="btn act" id="pauseGo" style="min-width:140px;font-size:18px">Resume</div><div style="font-size:13px;opacity:.7">Esc or P also resumes</div></div>
 <div id="hhmenu" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:rgba(14,24,18,.92);color:#fff;padding:16px 18px;border-radius:14px;min-width:240px;max-height:80vh;overflow:auto;font-family:system-ui"></div>
 <div id="load"><h1>Real Farm Sim</h1>
- <p>Real Farm Sim v35 - Rome, Indiana</p>
+ <p>Real Farm Sim v36 - Rome, Indiana</p>
  <p id="loadmsg">Loading satellite imagery...</p>
  <p style="font-size:12px;opacity:.75">Walk: WASD / left thumb. Look: mouse / right thumb. Shift: run. E or Action: do things. Arrow keys: left and right turn the view, up and down look up and down (in vehicles and aircraft, up and down are throttle or climb). Computer keys: Z sprint toggle, 4 four-wheel drive, H headlights, B beam, X time, N sound, C and O fishing monitor, V camera. M or Build: move, resize, recolor and add buildings. Walk into the house, barn, hangar and shed. T: season. Space: brake.</p>
  <button id="go" class="hide">Start</button></div>
@@ -529,6 +529,14 @@ function buildPond(){const r=newRoot('pond');const a=22,b=14;
  o.bub={on:1,list:[],rip:null};{const bm=M('#d8f0f8',{a:.7});for(let i=0;i<16;i++){const m=sph(r,.12+(i%3)*.04,a-12,-1.3,.75,bm);m.name='dynBub';m.isPickable=false;o.bub.list.push({m,t:rnd(0,2.2),ph:rnd(0,6.28)});}
   const rp=BABYLON.MeshBuilder.CreateDisc('dynRip',{radius:1,tessellation:20},scene);const rm=M('#e6f6fa',{a:.28});put(rp,r,a-12,-.46,.75,rm);rp.rotation.x=Math.PI/2;rp.isPickable=false;o.bub.rip=rp;}
  A(near(o,a-8.5,.75,3.4),()=>'Pond bubbler: '+(o.bub.on?'on (turn it off)':'off (turn it on)'),()=>{o.bub.on=o.bub.on?0:1;toast(o.bub.on?'The bubbler hums and the pond starts to churn. Fish like the extra oxygen.':'Bubbler switched off.');try{AU.thud();}catch(e){}});
+ {const th=1.3,lx=a*.6*Math.cos(th),lz=b*.6*Math.sin(th),n=dynNode(r,lx,o.water.position.y,lz);o.tr={n,lx,lz,on:0,h:0,vh:0,ox:0,oz:0};
+  put(BABYLON.MeshBuilder.CreateTorus('trR',{diameter:6,thickness:.7,tessellation:28},scene),n,0,.05,0,M('#f2c230'));
+  put(BABYLON.MeshBuilder.CreateCylinder('trM',{diameter:5.4,height:.08,tessellation:28},scene),n,0,.1,0,M('#1b1d20'));
+  put(BABYLON.MeshBuilder.CreateCylinder('trP',{diameter:2.2,height:.12,tessellation:24},scene),n,0,.16,0,M('#e8651a'));
+  put(BABYLON.MeshBuilder.CreateCylinder('trP2',{diameter:1.2,height:.14,tessellation:24},scene),n,0,.17,0,M('#f6efe0'));
+  [0,1,2,3,4,5].forEach(q=>{const t=q*1.047;put(BABYLON.MeshBuilder.CreateCylinder('trL',{diameter:.12,height:.5,tessellation:6},scene),n,Math.cos(t)*3,-.15,Math.sin(t)*3,M('#555'));});}
+ A(()=>{if(!boatState.on||!o.tr||o.lvl<.5)return 1e9;const w=wp(o,o.tr.lx,o.tr.lz),d=Math.hypot(P.x-w[0],P.z-w[1]);return d<8?d-5:1e9;},()=>'Hop onto the water trampoline',()=>{const w=wp(o,o.tr.lx,o.tr.lz);boatState.on=false;o.moor();o.tr.on=1;o.tr.h=0;o.tr.vh=9;o.tr.ox=o.tr.oz=0;$('bGetOff').style.display='block';toast('On the trampoline! Step on the orange pad in the middle and press Action to launch.',5000);});
+ A(()=>o.tr&&o.tr.on?-1:1e9,()=>o.tr.h<.4?'Launch off the jump pad':'Wheee!',()=>{const t=o.tr;if(t.h<.4){const w=wp(o,t.lx,t.lz),on=Math.hypot(P.x-w[0],P.z-w[1])<1.3;t.vh=on?26:11;try{AU.tone(180,700,.35,.06);}catch(e){}if(!on)toast('Stand on the orange pad for the big launch.',2000);}});
  const spot=()=>{if(boatState.on)return o.lvl>.5;const w=pondLocal(o,P.x,P.z);const e=Math.hypot(w.x/o.a,w.z/o.b);return !P.deck&&o.lvl>.5&&((e<1.7&&e>.85)||w.dock);};
  A(()=>spot()&&mode==='walk'?0:1e9,()=>fs.st==='idle'?'Cast a line (look down for short casts, up for long ones)':fs.st==='wait'?'Waiting... E to reel in':'BITE! Press E now',()=>fish(o));
  // dam repair
@@ -543,7 +551,17 @@ var o_dam=null;
 function boatUpdate(dt){const o=objs.pond,B=boatState;B.ang+=dt*.055;const e=.6,ux=Math.cos(B.ang)*o.a*e,uz=Math.sin(B.ang)*o.b*e,w=wp(o,ux,uz);P.x=w[0];P.z=w[1];P.y=(o.wy||-.5)+.45;
  const tx=-Math.sin(B.ang)*o.a,tz=Math.cos(B.ang)*o.b,c=Math.cos(o.rot),sn=Math.sin(o.rot),wx=tx*c+tz*sn,wz=-tx*sn+tz*c;B.n.position.set(w[0],(o.wy||-.5)+.12+Math.sin(tClock*1.4)*.03,w[1]);B.n.rotation.y=Math.atan2(wx,wz);
  cam.position.set(P.x,P.y+1.0,P.z);cam.rotation.set(P.pitch,P.yaw,0);}
-function boatOff(){const o=objs.pond;boatState.on=false;$('bGetOff').style.display='none';const w=wp(o,o.a-4,0);P.x=w[0];P.z=w[1];P.yaw=Math.atan2(Math.cos(o.rot)*-1,Math.sin(o.rot)*1)||P.yaw;o.moor();toast('Back on the dock.');}
+function trampOff(){const o=objs.pond;o.tr.on=0;$('bGetOff').style.display='none';const w=wp(o,o.a-4,0);P.x=w[0];P.z=w[1];P.y=groundH(P.x,P.z);o.moor();toast('You paddle back to the dock.');}
+function trampUpdate(dt){const o=objs.pond,t=o.tr;if(!o||!t||!t.on)return;
+ const w=wp(o,t.lx,t.lz),wy=o.water.position.y;
+ let f=(key('KeyW')?1:0)-(key('KeyS')?1:0)+mv.y,sd=(key('KeyD')?1:0)-(key('KeyA')?1:0)+mv.x;const l=Math.hypot(f,sd);if(l>1){f/=l;sd/=l;}
+ const fx=Math.sin(P.yaw),fz=Math.cos(P.yaw),rx=Math.cos(P.yaw),rz=-Math.sin(P.yaw);t.ox+=(fx*f+rx*sd)*3*dt;t.oz+=(fz*f+rz*sd)*3*dt;const dd=Math.hypot(t.ox,t.oz);if(dd>2.3){t.ox*=2.3/dd;t.oz*=2.3/dd;}
+ P.x=w[0]+t.ox;P.z=w[1]+t.oz;
+ t.vh-=15*dt;t.h+=t.vh*dt;if(t.h<=0){t.h=0;const on=Math.hypot(t.ox,t.oz)<1.1;t.vh=on?16:7;try{AU.tone(150,320,.12,.04);}catch(e){}}
+ P.y=wy+.2+t.h;t.n.position.y=wy+(t.h<.3?-.06*Math.max(0,1-t.h/.3):0);
+ if(key('Space')&&t.h<.4){const on=Math.hypot(t.ox,t.oz)<1.3;t.vh=on?26:11;}
+ cam.position.set(P.x,P.y+1.7,P.z);cam.rotation.set(P.pitch,P.yaw,0);}
+function boatOff(){const o=objs.pond;if(o.tr&&o.tr.on){trampOff();return;}boatState.on=false;$('bGetOff').style.display='none';const w=wp(o,o.a-4,0);P.x=w[0];P.z=w[1];P.yaw=Math.atan2(Math.cos(o.rot)*-1,Math.sin(o.rot)*1)||P.yaw;o.moor();toast('Back on the dock.');}
 function pondSystem(dt){const o=objs.pond;if(!o||!o.dam)return;const d=o.dam;
  if(!d.breach){d.h-=dt*.02;d.et-=dt;if(d.et<=0){d.et=170+Math.random()*200;if(Math.random()<.55){d.h-=14+Math.random()*10;toast('Runoff is washing at the dam. Go check it.',3500);}}
   if(d.h<45&&!d.a1){d.a1=1;toast('Alert: the pond dam is eroding. Repair it soon.',6000);try{AU.alarm();}catch(e){}}
@@ -1181,11 +1199,41 @@ function depUpdate(dt){if(!dep.on)return;const n=dep.n,v=cur;dep.fl+=dt;const on
  else dep.t=Math.max(0,dep.t-dt*.3);
  if(d>380)depEnd('You lost the deputy.');}
 
+/* ---------- update check ---------- */
+const VER=36;
+(function(){const chk=()=>{try{if(location.protocol==='file:')return;fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/Real Farm Sim v(\d+) - Rome/.exec(t);if(m&&+m[1]>VER&&!document.getElementById('updbar')){const d=document.createElement('div');d.id='updbar';d.textContent='New version v'+m[1]+' is ready. Tap here to reload.';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#e8a21c;color:#222;padding:10px 16px;border-radius:10px;font:600 15px sans-serif;cursor:pointer';d.onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString());};document.body.appendChild(d);}}).catch(()=>{});}catch(e){}};setTimeout(chk,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});})();
 /* ---------- bubbler ---------- */
 function bubUpdate(dt){const o=objs.pond;if(!o||!o.bub||o.dead||o.hidden)return;const B=o.bub,up=B.on&&o.lvl>.5;
  B.list.forEach(b=>{b.m.isVisible=up;if(!up)return;b.t+=dt*.55;if(b.t>1){b.t=0;b.ph=rnd(0,6.28);}const y=-1.3+b.t*(((o.wy||-.5)+.02)+1.3);b.m.position.y=y;b.m.position.x=o.a-12+Math.sin(b.ph+b.t*7)*.22*b.t;b.m.position.z=.75+Math.cos(b.ph+b.t*5)*.22*b.t;});
  if(B.rip){B.rip.isVisible=up;if(up){const q=(tClock*.9)%1;B.rip.scaling.set(.3+q*1.6,.3+q*1.6,1);B.rip.position.y=(o.wy||-.5)+.03;}}
  if(up&&Math.random()<dt*2){const w=wp(o,o.a-12,.75);if(Math.hypot(P.x-w[0],P.z-w[1])<18){try{AU.tone(260+Math.random()*260,420+Math.random()*300,.05,.012);}catch(e){}}}}
+/* ---------- bird feeder ---------- */
+const bf={on:0,x:0,z:0,seed:1,perch:[],birds:[],sd:null};
+function bfInit(){bf.on=1;const h=objs.house||{x:-47,z:-6,rot:0};let sp=null;for(const c of [[14,-2],[14,12],[-14,12],[0,20],[18,6],[-16,-6]]){const w=wp(h,c[0],c[1]);if(!sp)sp=w;if(catOk(w[0],w[1])){sp=w;break;}}
+ bf.x=sp[0];bf.z=sp[1];const r=newRoot('feeder');
+ cyl(r,.1,2.4,0,1.2,0,M('#5a4630'));cyl(r,1.5,.06,0,1.02,0,M('#8a6a45'),0,0,1.5);cyl(r,.3,.92,0,1.5,0,M('#b7dbe6',{a:.45}));cyl(r,.7,.18,0,2.0,0,M('#a33a2a'),0,0,.05);cyl(r,.5,.08,0,1.0,0,M('#6a4a2a'));
+ [0,1.57,3.14,4.71].forEach(t=>box(r,.04,.04,.25,Math.cos(t)*.22,1.1,Math.sin(t)*.22,M('#6a4a2a'),0,t,0));
+ const sd=cyl(r,.24,.9,0,1.5,0,M('#d7a64a'));sd.name='dynSeed';bf.sd=sd;finish(r);r.position.set(bf.x,0,bf.z);
+ for(let i=0;i<6;i++){const t=i/6*6.283;bf.perch.push({x:bf.x+Math.cos(t)*.62,y:1.07,z:bf.z+Math.sin(t)*.62,t,busy:0});}
+ const cols=[['#c0272d','#7a1a1e'],['#3f6fb5','#e8ecef'],['#9a9a9a','#e8e8e8'],['#f2d02e','#6a5a2a'],['#c0272d','#7a1a1e'],['#8a6a45','#d9c9a8']];
+ cols.forEach((c,i)=>{const n=dynNode(null,0,-100,0),m=M(c[0]),m2=M(c[1]);sph(n,.16,0,0,0,m,1,.9,1.5);put(BABYLON.MeshBuilder.CreateSphere('bh',{diameter:.1,segments:6},scene),n,0,.08,.12,m);box(n,.02,.02,.045,0,.07,.18,M('#e8a21c'));box(n,.05,.015,.16,0,-.01,-.16,m2);
+  if(i===0||i===4)box(n,.02,.06,.05,0,.14,.09,m);
+  const wl=dynNode(n,-.07,.03,0),wr=dynNode(n,.07,.03,0);box(wl,.15,.012,.09,-.075,0,0,m2);box(wr,.15,.012,.09,.075,0,0,m2);
+  n.setEnabled(false);bf.birds.push({n,wl,wr,st:0,t:rnd(1,6)+i*2,p:null,x:0,y:0,z:0,tx:0,ty:0,tz:0});});}
+function bfAway(b){if(b.p){b.p.busy=0;b.p=null;}const a=Math.random()*6.283;b.tx=bf.x+Math.cos(a)*70;b.tz=bf.z+Math.sin(a)*70;b.ty=16;b.st=3;}
+function birdsUpdate(dt){if(!bf.on){if(objs.house&&cats.on)bfInit();return;}
+ bf.sd.scaling.y=Math.max(.02,bf.seed);bf.sd.position.y=1.05+.45*Math.max(.02,bf.seed);bf.sd.isVisible=bf.seed>.01;
+ const day=hour>6&&hour<19.2,dP=Math.hypot(P.x-bf.x,P.z-bf.z);
+ bf.birds.forEach(b=>{const n=b.n;
+  if(b.st===0){b.t-=dt;if(b.t<=0&&bf.seed>.01&&day){const fp=bf.perch.filter(q=>!q.busy);if(fp.length){b.p=fp[Math.floor(Math.random()*fp.length)];b.p.busy=1;const a=Math.random()*6.283;b.x=bf.x+Math.cos(a)*55;b.z=bf.z+Math.sin(a)*55;b.y=14;n.setEnabled(true);b.st=1;}else b.t=3;}else if(b.t<=0)b.t=4;return;}
+  if(b.st===1||b.st===3){const tx=b.st===1?b.p.x:b.tx,ty=b.st===1?b.p.y:b.ty,tz=b.st===1?b.p.z:b.tz,dx=tx-b.x,dy=ty-b.y,dz=tz-b.z,d=Math.hypot(dx,dy,dz),sp=b.st===1?Math.min(9,2+d*.6):9.5;
+   if(d<.12&&b.st===1){b.st=2;b.t=rnd(6,14);b.x=tx;b.y=ty;b.z=tz;n.rotation.y=b.p.t;n.rotation.x=0;b.wl.rotation.z=b.wr.rotation.z=0;}
+   else if(d<2&&b.st===3){n.setEnabled(false);b.st=0;b.t=rnd(10,40);}
+   else{b.x+=dx/d*sp*dt;b.y+=dy/d*sp*dt;b.z+=dz/d*sp*dt;n.rotation.y=Math.atan2(dx,dz);n.rotation.x=-Math.atan2(dy,Math.hypot(dx,dz))*.5;const fl=Math.sin(tClock*38+b.x)*.9;b.wl.rotation.z=fl;b.wr.rotation.z=-fl;}
+   n.position.set(b.x,b.y,b.z);return;}
+  if(b.st===2){b.t-=dt;bf.seed=Math.max(0,bf.seed-.0025*dt);n.rotation.x=Math.max(0,Math.sin(tClock*7+b.x*5))*.5;n.position.set(b.x,b.y,b.z);
+   if(dP<1.8||b.t<=0||bf.seed<=0)bfAway(b);else if(dP<22&&Math.random()<dt*.5){try{AU.tone(2600+Math.random()*900,3300+Math.random()*900,.07,.01);}catch(e){}}}});}
+A(()=>{if(!bf.on||mode!=='walk')return 1e9;const d=Math.hypot(P.x-bf.x,P.z-bf.z);return d<3?d:1e9;},()=>bf.seed<.85?'Refill the bird feeder ($3 of seed, '+Math.round(bf.seed*100)+'% left)':'The bird feeder is full',()=>{if(bf.seed>=.85)return toast('The feeder is full. Stand back and watch the birds.');if(inv.money<3)return toast('You need $3 for seed.');inv.money-=3;bf.seed=1;toast('Fresh seed. The birds will be back soon.');});
 /* ---------- farm cats ---------- */
 const cats={on:0,list:[],t:0};
 function catsInit(){cats.on=1;
@@ -1444,7 +1492,7 @@ function buildTraffic(){const cols=['#b3402b','#2f5da8','#e8e4da','#3a3d40','#d8
   bx(1.8,.7,4.4,0,.65,0,c);bx(1.6,.6,suv?2.8:2.2,0,1.25,suv?-.3:-.2,c);bx(1.62,.4,suv?2.6:2,0,1.28,suv?-.3:-.2,'#3a4a5a');for(const x of[-.9,.9])for(const z of[-1.4,1.4])bx(.25,.6,.6,x,.3,z,'#1a1a1a');
   cars.push({n,s:Math.random()*total,dir:i%2?1:-1,v:13+Math.random()*16,lane:2.7});}}
 function anim3(dt){
- hhUpdate(dt);depUpdate(dt);catsUpdate(dt);bubUpdate(dt);
+ hhUpdate(dt);depUpdate(dt);catsUpdate(dt);bubUpdate(dt);birdsUpdate(dt);
  if(barge.n){barge.x+=barge.dir*3.6*dt;if(barge.x>2800)barge.dir=-1;if(barge.x<-2800)barge.dir=1;barge.n.position.set(barge.x,0,riverMidZ(barge.x)+(barge.dir>0?60:-60));barge.n.rotation.y=barge.dir>0?0:Math.PI;
   if(!anim3.bh)anim3.bh=0;anim3.bh-=dt;if(anim3.bh<=0){anim3.bh=40+Math.random()*60;try{const d=Math.hypot(P.x-barge.x,P.z-barge.n.position.z);if(d<1400)AU.horn(Math.max(.1,1-d/1400));}catch(e){}}}
  const total=hwyCum[hwyCum.length-1];
@@ -1715,6 +1763,7 @@ function rcUpdate(dt){
 function walk(dt){
  if(!gm.on){if(key('ArrowLeft'))P.yaw-=1.9*dt;if(key('ArrowRight'))P.yaw+=1.9*dt;if(key('ArrowUp'))P.pitch=clamp(P.pitch-1.3*dt*lookSign(),-1.4,1.4);if(key('ArrowDown'))P.pitch=clamp(P.pitch+1.3*dt*lookSign(),-1.4,1.4);}
  if(boatState.on){boatUpdate(dt);return;}
+ if(objs.pond&&objs.pond.tr&&objs.pond.tr.on){trampUpdate(dt);return;}
  let f=(key('KeyW')?1:0)-(key('KeyS')?1:0)+mv.y,s=(key('KeyD')?1:0)-(key('KeyA')?1:0)+mv.x;
  const l=Math.hypot(f,s);if(l>1){f/=l;s/=l;}
  const spr=key('ShiftLeft','ShiftRight')||window.sprintOn,run=spr||l>.96&&joyId!==null;const sp=spr?16.8:run?7.5:4.2;
@@ -1972,7 +2021,7 @@ function vrUpdate(dt){if(!vr.on)return;const wr=a=>{while(a>Math.PI)a-=2*Math.PI
 scene.onBeforeRenderObservable.add(()=>{if(!vr.on)return;const t=cam.getTarget(),pos=cam.position,f=t.subtract(pos).normalize(),r=V3.Cross(V3.Up(),f).normalize();
  for(const [c,sd] of[[vrL,-1],[vrR,1]]){c.position.copyFrom(pos).addInPlace(r.scale(sd*.032));c.setTarget(c.position.add(f.scale(10)));}});
 engine.runRenderLoop(()=>scene.render());
-window.G={wp,hwyZ,dep,depStart,cats,catsInit,hhS:hwyS,hh,hhStart,hhNearHwy,cars,hovS:()=>hovS,hovInit,startHov,hov,hovAway,mudAt,mudInit,mudP:()=>mudP,gm:()=>gm,gIn,nearTree,fellTree,lt,logs,falling,felled,mowMeadows,customs,fm,BABYLON,cf,tvNext,hwyZ,setHour:h=>{hour=h;},tvNext,AU,rcJump,startRC,sk,toast,objs,P,rcs,scene,acts,GOALS,inv,cub,coon,customs,mowAt,goal,setMode:m=>{mode=m;},tilesDone:()=>tilesDone,trees:()=>treeData.length};
+window.G={bf,wp,hwyZ,dep,depStart,cats,catsInit,hhS:hwyS,hh,hhStart,hhNearHwy,cars,hovS:()=>hovS,hovInit,startHov,hov,hovAway,mudAt,mudInit,mudP:()=>mudP,gm:()=>gm,gIn,nearTree,fellTree,lt,logs,falling,felled,mowMeadows,customs,fm,BABYLON,cf,tvNext,hwyZ,setHour:h=>{hour=h;},tvNext,AU,rcJump,startRC,sk,toast,objs,P,rcs,scene,acts,GOALS,inv,cub,coon,customs,mowAt,goal,setMode:m=>{mode=m;},tilesDone:()=>tilesDone,trees:()=>treeData.length};
 }
 </script>
 <script>
